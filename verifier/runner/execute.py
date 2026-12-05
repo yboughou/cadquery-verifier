@@ -20,21 +20,17 @@ import builtins
 import contextlib
 import math
 import traceback
-from verifier.runner.sandbox import ALLOWED_MODULES, BANNED_ATTRS as BANNED_SUBMODULES
+from verifier.runner.screen import ALLOWED_MODULES, BANNED_ATTRS as BANNED_SUBMODULES
 import cadquery as cq
 
 # --------------------------------------------------------------------------
 # 1. What the script is allowed to use
 # --------------------------------------------------------------------------
 
-# Builtins a CAD script plausibly needs. Start short and add a name only when
-# a real script fails without it - every name is a possible way out.
-# (True, False and None are keywords, so they need no entry.)
 SAFE_BUILTIN_NAMES = [
     "abs", "all", "any", "bool", "dict", "enumerate", "float", "int",
     "isinstance", "len", "list", "map", "max", "min", "pow", "print",
     "range", "reversed", "round", "sorted", "str", "sum", "tuple", "zip",
-    # Exceptions a script may legitimately raise or catch.
     "Exception", "ValueError", "TypeError", "ZeroDivisionError",
 ]
 
