@@ -1,0 +1,55 @@
+import ast
+
+ALLOWED_MODULES = {"cadquery", "math"}
+BANNED_NAMES = {"open", "eval", "exec", "compile", "__import__", "globals",
+                "locals", "vars", "getattr", "setattr", "delattr",
+                "input", "breakpoint"}
+BANNED_ATTRS = {"exporters", "importers"}
+
+def _assigns_result(target) -> bool:
+    if isinstance(target, ast.Name):
+        return target.id == "result"
+    if isinstance(target, (ast.Tuple, ast.List)):
+        return any(_assigns_result(t) for t in target.elts)
+    if isinstance(target, ast.Starred):
+        return _assigns_result(target.value)
+    return False  # Subscript, Attribute: not a top-level result
+
+def screen_source(src: str) -> tuple[list[str], ast.AST | None]:
+    try:
+        tree = ast.parse(src)
+    except SyntaxError as e:
+        return [f"Syntax error at line {e.lineno}: {e.msg}"], None
+    except ValueError as e:  # e.g. null bytes in the source
+        return [f"Invalid source: {e}"], None
+
+    errors: list[str] = []
+    has_result = False
+
+    for n in ast.walk(tree):
+        line = getattr(n, "lineno", "?")
+        if isinstance(n, ast.Import):
+            for alias in n.names:
+                if alias.name.split(".")[0] not in ALLOWED_MODULES:
+                    errors.append(f"line {line}: import of '{alias.name}' is not allowed")
+        elif isinstance(n, ast.ImportFrom):
+            root = (n.module or "").split(".")[0]
+            if n.level > 0 or root not in ALLOWED_MODULES:
+                errors.append(f"line {line}: import from '{n.module}' is not allowed")
+        elif isinstance(n, ast.Name):
+            if n.id in BANNED_NAMES or n.id.startswith("__"):
+                errors.append(f"line {line}: use of '{n.id}' is not allowed")
+        elif isinstance(n, ast.Attribute):
+            if n.attr.startswith("__") or n.attr in BANNED_ATTRS:
+                errors.append(f"line {line}: access to '.{n.attr}' is not allowed")
+        elif isinstance(n, ast.Assign):
+            if any(_assigns_result(t) for t in n.targets):
+                has_result = True
+        elif isinstance(n, (ast.AnnAssign, ast.AugAssign, ast.NamedExpr)):
+            if _assigns_result(n.target):
+                has_result = True
+
+    if not has_result:
+        errors.append("script never assigns `result`")
+
+    return list(dict.fromkeys(errors)), tree  # remove duplicates, keep order

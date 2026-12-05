@@ -1,0 +1,26 @@
+[project]
+name = "cadquery-verifier"
+version = "0.1.0"
+description = "Spec-checking verifier for CadQuery text-to-CAD scripts"
+readme = "README.md"
+requires-python = ">=3.12"
+# Runtime only: this is what goes into the sandbox image.
+dependencies = [
+    "cadquery>=2.8.0",
+    "jsonschema>=4.26.0",
+    "numpy>=2.5.5",
+]
+
+# Dev tools: installed locally with `uv sync`, left out of the image with
+# `uv sync --no-dev`. Add more with `uv add --dev <name>`.
+[dependency-groups]
+dev = [
+    "hypothesis>=6.170.28",
+    "ipykernel>=7.4.0",
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+# Lets tests `import verifier` from the project root without packaging it.
+pythonpath = ["."]
+testpaths = ["tests"]
