@@ -1,1 +1,1 @@
-from verifier import screen_source
+from verifier.runner.sandbox import screen_source

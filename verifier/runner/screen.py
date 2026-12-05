@@ -42,6 +42,13 @@ def screen_source(src: str) -> tuple[list[str], ast.AST | None]:
         elif isinstance(n, ast.Attribute):
             if n.attr.startswith("__") or n.attr in BANNED_ATTRS:
                 errors.append(f"line {line}: access to '.{n.attr}' is not allowed")
+        elif isinstance(n, ast.ImportFrom):
+            root = (n.module or "").split(".")[0]
+            if n.level > 0 or root not in ALLOWED_MODULES:
+                errors.append(f"line {line}: import from '{n.module}' is not allowed")
+            for alias in n.names:
+                if alias.name == "*" or alias.name in BANNED_ATTRS:
+                    errors.append(f"line {line}: importing '{alias.name}' is not allowed")
         elif isinstance(n, ast.Assign):
             if any(_assigns_result(t) for t in n.targets):
                 has_result = True

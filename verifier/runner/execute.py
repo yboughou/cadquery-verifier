@@ -20,18 +20,12 @@ import builtins
 import contextlib
 import math
 import traceback
-
+from verifier.runner.sandbox import ALLOWED_MODULES, BANNED_ATTRS as BANNED_SUBMODULES
 import cadquery as cq
 
 # --------------------------------------------------------------------------
 # 1. What the script is allowed to use
 # --------------------------------------------------------------------------
-
-ALLOWED_MODULES = {"cadquery", "math"}
-
-# Parts of CadQuery that touch the filesystem. Blocked at import time here,
-# and as attribute names in screen_source.
-BANNED_SUBMODULES = {"exporters", "importers"}
 
 # Builtins a CAD script plausibly needs. Start short and add a name only when
 # a real script fails without it - every name is a possible way out.
