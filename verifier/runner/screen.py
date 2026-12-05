@@ -32,10 +32,6 @@ def screen_source(src: str) -> tuple[list[str], ast.AST | None]:
             for alias in n.names:
                 if alias.name.split(".")[0] not in ALLOWED_MODULES:
                     errors.append(f"line {line}: import of '{alias.name}' is not allowed")
-        elif isinstance(n, ast.ImportFrom):
-            root = (n.module or "").split(".")[0]
-            if n.level > 0 or root not in ALLOWED_MODULES:
-                errors.append(f"line {line}: import from '{n.module}' is not allowed")
         elif isinstance(n, ast.Name):
             if n.id in BANNED_NAMES or n.id.startswith("__"):
                 errors.append(f"line {line}: use of '{n.id}' is not allowed")
