@@ -28,14 +28,10 @@ def summarise(shape) -> dict:
     For now, just enough to prove the pipeline works end to end.
     """
     from verifier.geometry.gate import validity_gate
-    
-    gate = validity_gate(shape) 
-    summary = {
-        "n_solids": gate["n_solids"],
-        "volume": gate["volume"],
-    } 
 
-    return summary
+    gate = validity_gate(shape) 
+
+    return {"gate": gate, "sheet": None}
 
 def handle_job(job: dict) -> dict:
     """Run one job and return a result that is safe to pickle."""

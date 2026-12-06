@@ -6,7 +6,7 @@ import pytest
 from verifier.runner.supervisor import Supervisor
 
 BOX = "result = cq.Workplane('XY').box(100, 60, 10)\n"
-
+FAILED = "box_r = cq.Workplane().box(1,1,1).val()\nbox_r = cq.Shape.cast(box_r.wrapped.Reversed())\nresult = cq.Compound.makeCompound([box_r])"
 
 @pytest.fixture(scope="module")
 def sup():
@@ -21,10 +21,37 @@ def test_runs_in_a_different_process(sup):
     assert r["ok"], r
     assert r["worker_pid"] != os.getpid()
 
+def test_result_with_fail(sup):
+    r = sup.run(FAILED)
+    print(r)
+    assert r["summary"]["gate"] ==  {
+       'passed': False,
+       'reason': 'zero or negative volume got -1.0 (inside-out solid?)',
+        'n_solids': 1,
+       'n_shells': 1,
+       'n_wires': 6,
+       'n_faces': 6,
+        'volume': -1.0,
+       'bbox_dims': None,
+    }
+    assert "shape" not in r 
 
 def test_result_is_plain_data_with_summary(sup):
     r = sup.run(BOX)
-    assert r["summary"] == {"n_solids": 1, "volume": 60000.0}
+    assert r["summary"]["gate"] ==  {
+       'passed': True,
+       'reason': '',
+        'n_solids': 1,
+       'n_shells': 1,
+       'n_wires': 6,
+       'n_faces': 6,
+        'volume': 60000.0,
+       'bbox_dims': (
+           100.0,
+           60.0,
+           10.0,
+       ),
+    }
     assert "shape" not in r  # live CadQuery objects never cross processes
 
 
