@@ -1,7 +1,8 @@
 import cadquery as cq
+from OCP.BRep import BRep_Tool
 
 def check_validity(shape):
-    if not isinstance(box1, (cq.occ_impl.shapes.Compound)):
+    if not isinstance(shape, (cq.occ_impl.shapes.Compound)):
         return ("FAIL", "Result is not cq.occ_impl.shapes.Compound instance")
     
     solids = shape.Solids()
@@ -10,7 +11,7 @@ def check_validity(shape):
     n_wires = len(shape.Wires())
 
     if n_solids == 0:
-        return ("FAIL", f"no solid produced found {n_faces} faces and {n_wires}")
+        return ("FAIL", f"no solid produced found {n_faces} faces and {n_wires} wires")
     
     if n_solids > 1:
         return ("FAIL", f"{n_solids} separate solids; expected 1 solid (solids not touching?)")
@@ -22,11 +23,11 @@ def check_validity(shape):
         return ("FAIL", f"invalid B-Rep: kernel check failed")
     
     for shell in s.Shells():
-        if not OCP.OCP.BRep.BRep_Tool.IsClosed_s(shell.wrapped):
+        if not BRep_Tool.IsClosed_s(shell.wrapped):
             return ("FAIL", f"open shell: the solid has a gap in its surface")
     
     if vol <= 1e-6:
-        return ("FAIL", "zero or negative volume (inside-out solid?)")
+        return ("FAIL", f"zero or negative volume got {vol:2f} (inside-out solid?)")
     
     dims = (s.BoundingBox().xlen, s.BoundingBox().ylen, s.BoundingBox().zlen)
 

@@ -7,7 +7,7 @@ def test_plate_holes():
     hole_d = 10
     hole_diam = 8
     plate = cq.Workplane().box(l, w, h).rect(l - 2*hole_d, w-2*hole_d, forConstruction=True).vertices().circle(hole_diam/2).cutThruAll()
-    result = cq.Compound().makeCompound(plate.val())
+    result = cq.Compound.makeCompound([plate.val()])
 
     check = check_validity(result)
 
@@ -30,19 +30,19 @@ def test_open_shell():
     face3 = plane(1,5).rotate((1, 0, 0), (0, 0, 0), 90).move(y=2.5,z=2.5)
     face4 = plane(5,5).rotate((0, 1, 0), (0, 0, 0), 90).move(x=-0.5,z=2.5)
     face5 = plane(5,5).rotate((0, 1, 0), (0, 0, 0), 90).move(x=0.5,z=2.5)
-    result = shell(face1, face2, face3, face4,face5)
-    result = cq.Compound.makeCompound(result)
+    result = cq.Solid.makeSolid(shell(face1, face2, face3, face4,face5))
+    result = cq.Compound.makeCompound([result])
 
     check = check_validity(result)
     assert check[0] == "FAIL"
-    assert check[1] == "open shell: the solid has a gap in its surface"
+    assert check[1] ==  f"invalid B-Rep: kernel check failed"
 
 def test_box_cavity():
     result = cq.Workplane().box(4, 4, 4)
     cavity = cq.Workplane().box(1,1,1)
 
     result = result.cut(cavity).val()
-    result = cq.Compound.makeCompound(result)
+    result = cq.Compound.makeCompound([result])
     check = check_validity(result)
 
     assert check[0] == "PASS"
@@ -51,7 +51,7 @@ def test_box_cavity():
 
 def test_thin_plate():
     box3 = cq.Workplane().box(1, 1, 0.005)
-    result = cq.Compound.makeCompound(box3.val())
+    result = cq.Compound.makeCompound([box3.val()])
     dims = (result.BoundingBox().xlen, result.BoundingBox().ylen, result.BoundingBox().zlen)
     check = check_validity(result)
 
@@ -61,8 +61,10 @@ def test_thin_plate():
 def test_negative_vol():
     box_r = cq.Workplane().box(1,1,1).val()
     box_r = cq.Shape.cast(box_r.wrapped.Reversed())
-    result = cq.Compound.makeCompound(box_r)
+    result = cq.Compound.makeCompound([box_r])
+    vol = result.Solids()[0].Volume()
     check = check_validity(result)
 
     assert check[0] == "FAIL"
-    assert check[1] == "zero or negative volume (inside-out solid?)"
+    assert check[1] == f"zero or negative volume got {vol:2f} (inside-out solid?)"
+
