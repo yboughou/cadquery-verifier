@@ -58,6 +58,24 @@ def test_thin_plate():
     assert check["passed"] == "FAIL"
     assert check["reason"] == f"implausible size {dims} mm (wrong units?)"
 
+def test_long_plate():
+    box3 = cq.Workplane().box(1, 1, 20000)
+    result = cq.Compound.makeCompound([box3.val()])
+    dims = (result.BoundingBox().xlen, result.BoundingBox().ylen, result.BoundingBox().zlen)
+    check = check_validity(result)
+
+    assert check["passed"] == "FAIL"
+    assert check["reason"] == f"implausible size {dims} mm (wrong units?)"
+
+def test_no_solid():
+    no_s = cq.Workplane().rect(3,4).val()
+    result = cq.Compound.makeCompound([no_s])
+    dims = (result.BoundingBox().xlen, result.BoundingBox().ylen, result.BoundingBox().zlen)
+    check = check_validity(result)
+
+    assert check["passed"] == "FAIL"
+    assert check["reason"] == f"no solid produced found 0 faces and 1 wires"
+
 def test_negative_vol():
     box_r = cq.Workplane().box(1,1,1).val()
     box_r = cq.Shape.cast(box_r.wrapped.Reversed())
