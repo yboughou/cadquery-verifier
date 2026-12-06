@@ -16,7 +16,6 @@ The supervisor (supervisor.py) starts and stops workers. You never call
 `worker_main` yourself.
 """
 from __future__ import annotations
-from verifier.geometry.gate import validity_gate
 import os
 
 
@@ -28,11 +27,13 @@ def summarise(shape) -> dict:
         sheet = probe(shape) if gate.passed else None
     For now, just enough to prove the pipeline works end to end.
     """
+    from verifier.geometry.gate import validity_gate
+    
     gate = validity_gate(shape) 
     summary = {
         "n_solids": gate["n_solids"],
         "volume": gate["volume"],
-    } if gate.passed else None
+    } 
 
     return summary
 
