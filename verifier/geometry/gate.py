@@ -41,7 +41,7 @@ def validity_gate(shape):
         return check
 
     s = solids[0]
-    vol = s.Volume()
+    vol = round(s.Volume(), 3)
     check["volume"] = vol
     
     counter = 0
@@ -58,14 +58,14 @@ def validity_gate(shape):
         return check
 
     if vol <= 1e-6:
-        check["passed"], check["reason"] = (False, f"zero or negative volume got {vol:.2f} (inside-out solid?)")
+        check["passed"], check["reason"] = (False, f"zero or negative volume got {vol} (inside-out solid?)")
         return check
 
-    dims = (s.BoundingBox().xlen, s.BoundingBox().ylen, s.BoundingBox().zlen)
+    dims = (round(s.BoundingBox().xlen, 3), round(s.BoundingBox().ylen, 3), round(s.BoundingBox().zlen,3))
     check["bbox_dims"] = dims
     
     if max(dims) > 10000 or min(dims)<0.01:
-        dims_str = " x ".join(f"{d:.2f}" for d in dims)
+        dims_str = " x ".join(f"{d}" for d in dims)
         check["passed"], check["reason"] = (False, f"implausible size ({dims_str}) mm (wrong units?)")
         return check
 

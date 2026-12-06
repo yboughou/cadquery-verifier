@@ -64,8 +64,8 @@ def test_box_cavity():
 def test_thin_plate():
     box3 = cq.Workplane().box(1, 1, 0.005)
     result = cq.Compound.makeCompound([box3.val()])
-    dims = (result.BoundingBox().xlen, result.BoundingBox().ylen, result.BoundingBox().zlen)
-    dims_str = " x ".join(f"{d:.2f}" for d in dims)
+    dims = (round(result.BoundingBox().xlen, 3), round(result.BoundingBox().ylen, 3), round(result.BoundingBox().zlen,3))
+    dims_str = " x ".join(f"{d}" for d in dims)
     check = validity_gate(result)
 
     assert check["passed"] == False
@@ -74,8 +74,8 @@ def test_thin_plate():
 def test_long_plate():
     box3 = cq.Workplane().box(1, 1, 20000)
     result = cq.Compound.makeCompound([box3.val()])
-    dims = (result.BoundingBox().xlen, result.BoundingBox().ylen, result.BoundingBox().zlen)
-    dims_str = " x ".join(f"{d:.2f}" for d in dims)
+    dims = (round(result.BoundingBox().xlen, 3), round(result.BoundingBox().ylen, 3), round(result.BoundingBox().zlen,3))
+    dims_str = " x ".join(f"{d}" for d in dims)
     check = validity_gate(result)
 
     assert check["passed"] == False
@@ -94,9 +94,9 @@ def test_negative_vol():
     box_r = cq.Workplane().box(1,1,1).val()
     box_r = cq.Shape.cast(box_r.wrapped.Reversed())
     result = cq.Compound.makeCompound([box_r])
-    vol = result.Solids()[0].Volume()
+    vol = round(result.Solids()[0].Volume(), 3)
     check = validity_gate(result)
 
     assert check["passed"] == False
-    assert check["reason"] == f"zero or negative volume got {vol:.2f} (inside-out solid?)"
+    assert check["reason"] == f"zero or negative volume got {vol} (inside-out solid?)"
 
