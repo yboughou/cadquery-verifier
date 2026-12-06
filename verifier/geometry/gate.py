@@ -65,7 +65,8 @@ def validity_gate(shape):
     check["bbox_dims"] = dims
     
     if max(dims) > 10000 or min(dims)<0.01:
-        check["passed"], check["reason"] =  (False, f"implausible size {dims} mm (wrong units?)")
+        dims_str = " x ".join(f"{d:.2f}" for d in dims)
+        check["passed"], check["reason"] = (False, f"implausible size ({dims_str}) mm (wrong units?)")
         return check
 
     return check

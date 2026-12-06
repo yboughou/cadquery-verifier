@@ -14,6 +14,18 @@ def test_plate_holes():
     assert check["passed"] == True
     assert check["n_solids"] == 1
 
+def test_plate_holes_solid():
+    l, w, h = (100, 60, 10)
+    hole_d = 10
+    hole_diam = 8
+    plate = cq.Workplane().box(l, w, h).rect(l - 2*hole_d, w-2*hole_d, forConstruction=True).vertices().circle(hole_diam/2).cutThruAll()
+    result = plate.val().Solids()[0]
+
+    check = validity_gate(result)
+
+    assert check["passed"] == True
+    assert check["n_solids"] == 1
+
 def test_multiple_solids():
     box1 = cq.Workplane().box(1, 1, 1).val()
     box2 = cq.Workplane().center(x=4, y=4).box(2, 2, 2).val()
@@ -53,19 +65,21 @@ def test_thin_plate():
     box3 = cq.Workplane().box(1, 1, 0.005)
     result = cq.Compound.makeCompound([box3.val()])
     dims = (result.BoundingBox().xlen, result.BoundingBox().ylen, result.BoundingBox().zlen)
+    dims_str = " x ".join(f"{d:.2f}" for d in dims)
     check = validity_gate(result)
 
     assert check["passed"] == False
-    assert check["reason"] == f"implausible size {dims} mm (wrong units?)"
+    assert check["reason"] == f"implausible size ({dims_str}) mm (wrong units?)"
 
 def test_long_plate():
     box3 = cq.Workplane().box(1, 1, 20000)
     result = cq.Compound.makeCompound([box3.val()])
     dims = (result.BoundingBox().xlen, result.BoundingBox().ylen, result.BoundingBox().zlen)
+    dims_str = " x ".join(f"{d:.2f}" for d in dims)
     check = validity_gate(result)
 
     assert check["passed"] == False
-    assert check["reason"] == f"implausible size {dims} mm (wrong units?)"
+    assert check["reason"] == f"implausible size ({dims_str}) mm (wrong units?)"
 
 def test_no_solid():
     no_s = cq.Workplane().rect(3,4).val()
