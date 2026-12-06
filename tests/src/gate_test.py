@@ -1,4 +1,4 @@
-from verifier.geometry.gate import check_validity
+from verifier.geometry.gate import validity_gate
 from cadquery.func import *
 import cadquery as cq
 
@@ -9,18 +9,18 @@ def test_plate_holes():
     plate = cq.Workplane().box(l, w, h).rect(l - 2*hole_d, w-2*hole_d, forConstruction=True).vertices().circle(hole_diam/2).cutThruAll()
     result = cq.Compound.makeCompound([plate.val()])
 
-    check = check_validity(result)
+    check = validity_gate(result)
 
-    assert check["passed"] == "PASS"
+    assert check["passed"] == True
     assert check["n_solids"] == 1
 
 def test_multiple_solids():
     box1 = cq.Workplane().box(1, 1, 1).val()
     box2 = cq.Workplane().center(x=4, y=4).box(2, 2, 2).val()
     result = cq.Compound.makeCompound([box1, box2])
-    check = check_validity(result)
+    check = validity_gate(result)
     
-    assert check["passed"] == "FAIL"
+    assert check["passed"] == False
     assert check["reason"] == f"2 separate solids; expected 1 solid (solids not touching?)"
 
 def test_open_shell():
@@ -33,9 +33,9 @@ def test_open_shell():
     result = cq.Solid.makeSolid(shell(face1, face2, face3, face4,face5))
     result = cq.Compound.makeCompound([result])
 
-    check = check_validity(result)
-    assert check["passed"] == "FAIL"
-    assert check["reason"] ==  "open shell: the solid has a gap in its surface"
+    check = validity_gate(result)
+    assert check["passed"] == False
+    assert check["reason"] ==  f"open shell: 1 of 1 shells has a gap in its surface"
 
 def test_box_cavity():
     result = cq.Workplane().box(4, 4, 4)
@@ -43,9 +43,9 @@ def test_box_cavity():
 
     result = result.cut(cavity).val()
     result = cq.Compound.makeCompound([result])
-    check = check_validity(result)
+    check = validity_gate(result)
 
-    assert check["passed"] == "PASS"
+    assert check["passed"] == True
     assert check["n_shells"] == 2
 
 
@@ -53,27 +53,27 @@ def test_thin_plate():
     box3 = cq.Workplane().box(1, 1, 0.005)
     result = cq.Compound.makeCompound([box3.val()])
     dims = (result.BoundingBox().xlen, result.BoundingBox().ylen, result.BoundingBox().zlen)
-    check = check_validity(result)
+    check = validity_gate(result)
 
-    assert check["passed"] == "FAIL"
+    assert check["passed"] == False
     assert check["reason"] == f"implausible size {dims} mm (wrong units?)"
 
 def test_long_plate():
     box3 = cq.Workplane().box(1, 1, 20000)
     result = cq.Compound.makeCompound([box3.val()])
     dims = (result.BoundingBox().xlen, result.BoundingBox().ylen, result.BoundingBox().zlen)
-    check = check_validity(result)
+    check = validity_gate(result)
 
-    assert check["passed"] == "FAIL"
+    assert check["passed"] == False
     assert check["reason"] == f"implausible size {dims} mm (wrong units?)"
 
 def test_no_solid():
     no_s = cq.Workplane().rect(3,4).val()
     result = cq.Compound.makeCompound([no_s])
     dims = (result.BoundingBox().xlen, result.BoundingBox().ylen, result.BoundingBox().zlen)
-    check = check_validity(result)
+    check = validity_gate(result)
 
-    assert check["passed"] == "FAIL"
+    assert check["passed"] == False
     assert check["reason"] == f"no solid produced found 0 faces and 1 wires"
 
 def test_negative_vol():
@@ -81,8 +81,8 @@ def test_negative_vol():
     box_r = cq.Shape.cast(box_r.wrapped.Reversed())
     result = cq.Compound.makeCompound([box_r])
     vol = result.Solids()[0].Volume()
-    check = check_validity(result)
+    check = validity_gate(result)
 
-    assert check["passed"] == "FAIL"
+    assert check["passed"] == False
     assert check["reason"] == f"zero or negative volume got {vol:.2f} (inside-out solid?)"
 

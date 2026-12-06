@@ -1,10 +1,10 @@
 import cadquery as cq
 from OCP.BRep import BRep_Tool
 
-def check_validity(shape):
+def validity_gate(shape):
 
     check = {
-        "passed": "PASS",
+        "passed": True,
         "reason": "",
         "n_solids": None, 
         "n_shells": None,
@@ -19,7 +19,7 @@ def check_validity(shape):
     elif isinstance(shape, (cq.occ_impl.shapes.Solid)):
         solids = [shape]
     else:
-        check["passed"], check["reason"] = ("FAIL", "Result is not cq.occ_impl.shapes.Compound or cq.occ_impl.shapes.Solid instance")
+        check["passed"], check["reason"] = (False, "Result is not cq.occ_impl.shapes.Compound or cq.occ_impl.shapes.Solid instance")
         return check
     
     n_solids = len(solids)
@@ -33,35 +33,39 @@ def check_validity(shape):
     check["n_shells"] = n_shells
 
     if n_solids == 0:
-        check["passed"], check["reason"] = ("FAIL", f"no solid produced found {n_faces} faces and {n_wires} wires")
+        check["passed"], check["reason"] = (False, f"no solid produced found {n_faces} faces and {n_wires} wires")
         return check
 
     if n_solids > 1:
-        check["passed"], check["reason"] = ("FAIL", f"{n_solids} separate solids; expected 1 solid (solids not touching?)")
+        check["passed"], check["reason"] = (False, f"{n_solids} separate solids; expected 1 solid (solids not touching?)")
         return check
 
     s = solids[0]
     vol = s.Volume()
     check["volume"] = vol
     
+    counter = 0
     for shell in s.Shells():
         if not BRep_Tool.IsClosed_s(shell.wrapped):
-            check["passed"], check["reason"] = ("FAIL", f"open shell: the solid has a gap in its surface")
-            return check
+            counter += 1
+
+    if counter > 0:   
+        check["passed"], check["reason"] = (False, f"open shell: {counter} of {n_shells} shells has a gap in its surface")
+        return check
 
     if not s.isValid():
-        check["passed"], check["reason"] = ("FAIL", f"invalid B-Rep: kernel check failed")
+        check["passed"], check["reason"] = (False, f"invalid B-Rep: kernel check failed")
         return check
 
     if vol <= 1e-6:
-        check["passed"], check["reason"] = ("FAIL", f"zero or negative volume got {vol:.2f} (inside-out solid?)")
+        check["passed"], check["reason"] = (False, f"zero or negative volume got {vol:.2f} (inside-out solid?)")
         return check
 
     dims = (s.BoundingBox().xlen, s.BoundingBox().ylen, s.BoundingBox().zlen)
     check["bbox_dims"] = dims
     
     if max(dims) > 10000 or min(dims)<0.01:
-        check["passed"], check["reason"] =  ("FAIL", f"implausible size {dims} mm (wrong units?)")
+        check["passed"], check["reason"] =  (False, f"implausible size {dims} mm (wrong units?)")
         return check
 
     return check
