@@ -22,9 +22,8 @@ import os
 def summarise(shape) -> dict:
     """Turn a live CadQuery shape into plain data.
 
-    Placeholder until Phases 2 and 3 exist: later this becomes
         gate = validity_gate(shape)
-        sheet = probe(shape) if gate.passed else None
+        sheet = probe(shape) if gate.passed else None # TO IMPLEMENT
     For now, just enough to prove the pipeline works end to end.
     """
     from verifier.geometry.gate import validity_gate
