@@ -4,7 +4,7 @@ import pytest
 
 from verifier.dataset.normalise import (
     ALREADY_RESULT, COMPLEX_TARGET, NAME_USED_AFTER, NO_ASSIGNMENT, OK,
-    RESULT_NAME_TAKEN, SYNTAX_ERROR, normalise,
+    OK_STRIPPED, RESULT_NAME_TAKEN, SYNTAX_ERROR, normalise,
 )
 
 # CAD-Coder style: the same name reassigned down a chain, ending on a comment
@@ -72,8 +72,8 @@ def test_final_target_alias_ignores_commented_show_object():
     ("d['a'] = 1\n", COMPLEX_TARGET),
     ("*a, = [1]\n", COMPLEX_TARGET),
     ("r = 1\nr += 1\n", NAME_USED_AFTER),
-    ("r = 1; show(r)\n", NAME_USED_AFTER),                         # same line
-    ("part = 1\nshow(part)\n", NAME_USED_AFTER),
+    ("r = 1; use(r)\n", NAME_USED_AFTER),                          # same line
+    ("part = 1\nuse(part)\n", NAME_USED_AFTER),                    # not a display call
     ("part = 1\nfor i in range(2):\n    print(part)\n", NAME_USED_AFTER),   # nested later read
     ("print(result)\nr = 1\n", RESULT_NAME_TAKEN),
     ("import numpy as result\nr = 1\n", RESULT_NAME_TAKEN),
@@ -110,7 +110,7 @@ def test_stale_result_final_target_skips(src):
 def test_stale_result_append_repoints_result():
     assert normalise(STALE_RESULT[0], "append") == ("result = 1\nh = 5\nresult = h\n", OK)
     out, reason = normalise(STALE_RESULT[1], "append")
-    assert reason == OK and out.endswith("print(r)\nresult = r\n")
+    assert reason == OK_STRIPPED and out.endswith("r = r.circle(1)\nresult = r\n")
     out, reason = normalise(STALE_RESULT[2], "append")
     assert reason == OK and out.endswith("#show_object(r)\nresult = r\n")
 
@@ -128,7 +128,7 @@ def test_append_after_comment_without_newline():
 
 
 @pytest.mark.parametrize("src", [
-    "part = 1\nshow(part)\n",            # read after: fine when appending
+    "part = 1\nuse(part)\n",             # read after: fine when appending
     "r = 1\nr += 1\n",                   # augmented: r still holds the final value
     "print(result)\nr = 1\n",            # appended line comes last, so no clash
 ])
@@ -158,3 +158,49 @@ def test_output_parses_and_assigns_result(mode):
     for src in (CHAIN, ALIAS):
         out, reason = normalise(src, mode)
         assert reason == OK and assigns_result(out)
+
+
+# ------------------------------------------------------------ stripping display calls
+
+@pytest.mark.parametrize("tail", [
+    "show_object(r)",
+    "print(r)",
+    "r",                                        # bare name: CadQuery editor display
+    "show_object(r, name='part', options={'color': 'red'})",
+    "cq.exporters.export(r, 'out.stl')",
+    "show_object(r)\nprint(r)",                 # several, all display-only
+])
+def test_final_target_strips_display_tail(tail):
+    src = f"import cadquery as cq\nr = cq.Workplane().box(1, 1, 1)\n\n# Display\n{tail}\n"
+    out, reason = normalise(src)
+    assert reason == OK_STRIPPED
+    assert out == "import cadquery as cq\nresult = cq.Workplane().box(1, 1, 1)\n"
+
+
+def test_strips_same_line_display_call():
+    assert normalise("r = 1; show_object(r)\n") == ("result = 1\n", OK_STRIPPED)
+
+
+def test_append_strips_then_appends():
+    out, reason = normalise("r = 1\nshow_object(r)\n", "append")
+    assert (out, reason) == ("r = 1\nresult = r\n", OK_STRIPPED)
+
+
+def test_strip_keeps_crlf():
+    out, reason = normalise("a = 1\r\nr = a\r\nshow_object(r)\r\n")
+    assert (out, reason) == ("a = 1\r\nresult = a\r\n", OK_STRIPPED)
+
+
+@pytest.mark.parametrize("tail", [
+    "show_object(r.translate((1, 0, 0)), other)",  # another variable in the args
+    "show_object(r)\nuse(r)",                      # one non-display statement
+    "if True:\n    show_object(r)",               # not a plain expression statement
+    "save(r)",                                     # not on the allow-list
+])
+def test_final_target_does_not_strip_other_tails(tail):
+    assert normalise(f"r = 1\n{tail}\n") == (None, NAME_USED_AFTER)
+
+
+def test_commented_display_call_is_left_alone():
+    out, reason = normalise("r = 1\n# Display\n#show_object(r)")
+    assert (out, reason) == ("result = 1\n# Display\n#show_object(r)", OK)
