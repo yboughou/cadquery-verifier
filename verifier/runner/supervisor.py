@@ -1,21 +1,3 @@
-"""
-Runner, build step 3: the supervisor, which runs in YOUR process.
-
-It owns one worker process and talks to it through two queues:
-    job_queue     supervisor -> worker   {"id": ..., "src": ...}
-    result_queue  worker -> supervisor   {"type": "result", "id": ..., ...}
-
-For each script it:
-  1. screens the source here, before any CadQuery code runs,
-  2. sends the job to the worker,
-  3. waits for the result, but never forever:
-       - if the worker takes too long  -> kill it, report "timeout"
-       - if the worker dies             -> report "crash"
-  4. replaces the worker when it retires or is killed.
-
-Step 5 turns this single worker into a pool. The interface (`run`) stays
-the same, so code that uses the supervisor won't need to change.
-"""
 from __future__ import annotations
 
 import itertools
@@ -39,14 +21,6 @@ class WorkerStartError(RuntimeError):
 
 
 class Supervisor:
-    """Run scripts in a separate worker process.
-
-    Use as a context manager so the worker is always stopped:
-
-        with Supervisor() as sup:
-            report = sup.run(src)
-    """
-
     def __init__(self, timeout: float = 5.0, max_jobs: int = 200,
                  startup_timeout: float = 120.0, quiet: bool = True):
         self.timeout = timeout                  # per-job limit, seconds
@@ -60,11 +34,6 @@ class Supervisor:
     # ---- worker lifecycle --------------------------------------------------
 
     def start(self) -> None:
-        """Start a fresh worker and wait until it says it's ready.
-
-        New queues every time: if a worker is killed while writing to a
-        queue, that queue can be left corrupted, so we never reuse one.
-        """
         self._jobs = _CTX.Queue()
         self._results = _CTX.Queue()
         self._proc = _CTX.Process(
@@ -92,7 +61,6 @@ class Supervisor:
         raise WorkerStartError("worker did not become ready in time")
 
     def stop(self) -> None:
-        """Ask the worker to finish, then make sure it's gone."""
         if self._proc is None:
             return
         if self._proc.is_alive():
@@ -125,7 +93,6 @@ class Supervisor:
     # ---- running a script --------------------------------------------------
 
     def run(self, src: str, timeout: float | None = None) -> dict:
-        """Screen, run and return a plain-dict report for one script."""
         errors, _tree = screen_source(src)
         if errors:
             return {"ok": False, "stage": "screen", "error": "ScreenError",

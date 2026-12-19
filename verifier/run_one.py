@@ -1,12 +1,3 @@
-"""
-Run one CadQuery script read from stdin and print its report as JSON.
-
-    python -m verifier.run_one < script.py
-
-This is the container's entry point (see Dockerfile and run_sandboxed.sh).
-The script still goes through the full supervisor path: source screen, then
-a separate worker process with a timeout.
-"""
 from __future__ import annotations
 import json
 import sys

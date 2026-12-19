@@ -1,13 +1,3 @@
-"""
-Count normalise() reasons over a dataset, in both modes.
-
-    uv run python -m verifier.dataset.scan_normalise cad_data_train_high.json
-    uv run python -m verifier.dataset.scan_normalise path/to/CADPrompt --glob "**/Python_Code.py"
-
-A .json file is read as CAD-Coder format (code in messages[1].content).
-A directory is read as one script per file matching --glob.
---show N prints up to N skipped scripts per reason, to read by hand.
-"""
 import argparse
 import collections
 import json

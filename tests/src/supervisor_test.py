@@ -1,4 +1,3 @@
-"""Tests for runner step 3: scripts run in a separate worker process."""
 import os
 
 import pytest

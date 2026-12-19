@@ -1,19 +1,3 @@
-"""
-Runner, build step 2: execute an untrusted CadQuery script in-process with
-restricted builtins and a guarded import, then unwrap `result` into one Shape.
-
-There is no multiprocessing here yet (that is step 3). The worker process in
-step 3 will import `execute` from this module and call it once per job.
-
-Layers of protection, from weakest to strongest:
-  1. screen_source (AST check, written separately) rejects obvious misuse.
-  2. THIS module: the script only sees a short list of builtins, and its
-     `import` statements go through a gatekeeper.
-  3. The worker process limits (memory, CPU, files) - step 4.
-  4. The Docker container: no network, read-only filesystem - see Dockerfile.
-No single layer is enough on its own. Python sandboxes can always be escaped
-by a determined script; layers 3 and 4 are what contain the damage.
-"""
 from __future__ import annotations
 
 import builtins
@@ -36,13 +20,6 @@ SAFE_BUILTIN_NAMES = [
 
 
 def _guarded_import(name, globals=None, locals=None, fromlist=(), level=0):
-    """Replacement for __import__.
-
-    Every `import x` or `from x import y` statement in the script calls
-    __builtins__["__import__"] behind the scenes. If we left __import__ out of
-    the builtins entirely, even `import cadquery as cq` would fail. So we
-    provide our own version that only lets allowed modules through.
-    """
     parts = name.split(".")
     if level != 0:  # relative imports like `from . import x`
         raise ImportError("relative imports are not allowed")
@@ -59,16 +36,6 @@ def _guarded_import(name, globals=None, locals=None, fromlist=(), level=0):
 
 
 def _safe_builtins() -> dict:
-    """Build a fresh builtins dict for each job.
-
-    The script receives this dict as its __builtins__. Python looks up any
-    name the script uses that isn't defined in the script itself (print, len,
-    open, ...) in this dict, and only here. So `open` simply doesn't exist
-    for the script: using it raises NameError.
-
-    A fresh dict per job means one script can't modify the builtins and
-    affect the next job run by the same worker.
-    """
     safe = {name: getattr(builtins, name) for name in SAFE_BUILTIN_NAMES}
     safe["__import__"] = _guarded_import
     return safe
@@ -79,15 +46,6 @@ def _safe_builtins() -> dict:
 # --------------------------------------------------------------------------
 
 class _CappedWriter:
-    """A file-like object that keeps the first `limit` characters and throws
-    away the rest. A script that prints in a tight loop can't fill memory or
-    a pipe.
-
-    Note: this only captures Python-level print(). OpenCASCADE's own C++
-    messages go straight to file descriptor 1; the worker in step 3 will
-    redirect that at the OS level with os.dup2.
-    """
-
     def __init__(self, limit: int = 10_000):
         self.limit = limit
         self.parts: list[str] = []
@@ -120,15 +78,6 @@ class UnwrapError(Exception):
 
 
 def to_single_shape(obj) -> cq.Shape:
-    """Normalise whatever the script assigned to `result`.
-
-    - A Workplane holds a stack of objects (solids, but also possibly wires,
-      points or sketches). We keep the Shapes, take all their solids, and
-      combine them into one Compound. The validity gate (Phase 2) then
-      decides whether "one compound of 2 solids" is acceptable (it isn't).
-    - A Shape (Solid, Compound, ...) is used as is.
-    - Anything else is an error with a clear message.
-    """
     if isinstance(obj, cq.Workplane):
         shapes = [v for v in obj.vals() if isinstance(v, cq.Shape)]
         solids = [solid for shape in shapes for solid in shape.Solids()]
@@ -156,12 +105,6 @@ def _first_line(err: BaseException, limit: int = 200) -> str:
 
 
 def _script_line(err: BaseException) -> int | None:
-    """Line number in the script where the error happened, if any.
-
-    For a SyntaxError Python records the line directly. For a runtime error,
-    walk the traceback and pick the last frame that belongs to the script
-    (frames inside CadQuery itself are not useful to the script's author).
-    """
     if isinstance(err, SyntaxError):
         return err.lineno
     line = None
@@ -172,15 +115,6 @@ def _script_line(err: BaseException) -> int | None:
 
 
 def execute(src: str, output_limit: int = 10_000) -> dict:
-    """Run one script and return a plain dict describing what happened.
-
-    On success:  {"ok": True,  "shape": <cq.Shape>, "stdout": "..."}
-    On failure:  {"ok": False, "stage": ..., "error": ..., "message": ...,
-                  "line": ..., "stdout": "..."}
-
-    `shape` is a live CadQuery object, so this dict must NOT be sent across
-    processes as is. In step 3 the worker turns it into a fact sheet first.
-    """
     # The namespace the script runs in. Only these names exist for it,
     # plus whatever it defines itself.
     namespace = {

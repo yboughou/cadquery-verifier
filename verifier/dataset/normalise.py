@@ -1,26 +1,3 @@
-"""
-Make dataset scripts follow the script contract: the final shape is assigned
-to a variable called `result`.
-
-Two modes:
-
-  mode="final_target"  Rename the target of the last top-level assignment:
-                       `r = extrusion`  ->  `result = extrusion`.
-                       For SFT targets: the output reads like hand-written code.
-                       Skips the sample when the rename is not safe.
-
-  mode="append"        Add `result = <name>` as a new last line.
-                       For verification runs only: works on more scripts, but
-                       the extra line is not something a model should learn.
-
-Both modes first delete trailing statements that only display or export the
-shape (show_object(r), print(r), a bare `r`, cq.exporters.export(r, ...)),
-when every statement after the final assignment is one of those. The reason
-is then "ok_stripped" instead of "ok".
-
-Both modes edit the original text, never ast.unparse, so comments survive.
-normalise() returns (new_src, reason); new_src is None when skipped.
-"""
 import ast
 import re
 
@@ -129,8 +106,6 @@ def normalise(script, mode="final_target"):
 
 
 def is_display_only(stmt, name):
-    """True if `stmt` is a bare `name`, or a call on DISPLAY_CALLS whose
-    arguments use no variable other than `name` (constants are fine)."""
     if not isinstance(stmt, ast.Expr):
         return False
     v = stmt.value
@@ -144,11 +119,6 @@ def is_display_only(stmt, name):
 
 
 def uses_name(tree, name):
-    """True if `name` appears anywhere as an identifier.
-
-    Attribute names (x.result), keyword arguments (f(result=1)), strings and
-    comments are not identifiers, so they never match.
-    """
     for n in ast.walk(tree):
         if isinstance(n, ast.Name) and n.id == name:
             return True

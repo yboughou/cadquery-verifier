@@ -1,19 +1,3 @@
-"""Count which CadQuery calls a set of scripts actually uses.
-
-Static only: scripts are parsed with ast and never executed.
-
-Usage (stdlib only):
-    python usage_scan.py PATH [PATH ...] -o usage.json [--repo ~/cadquery-verifier]
-
-PATH can be
-    a directory         every *.py inside it (recursive), e.g. CADPrompt
-    a .json / .jsonl    chat format {"messages":[{"role":..,"content":..}, ..]}
-                        (CAD-Coder), or records with a code-like field
-    a .csv              needs --field NAME for the code column
-Use --field to name the code field if the automatic guess is wrong.
---repo points at your cadquery-verifier checkout so the scan also counts how
-many scripts your screen_source() accepts, and why it rejects the rest.
-"""
 import argparse, ast, collections, csv, json, re, statistics, sys
 from pathlib import Path
 
@@ -176,7 +160,6 @@ class Scan(ast.NodeVisitor):
 
 
 def chain_methods(tree, scan):
-    """Method names along each fluent chain, outermost call last."""
     seen, chains = set(), []
     for n in ast.walk(tree):
         if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and id(n) not in seen:
