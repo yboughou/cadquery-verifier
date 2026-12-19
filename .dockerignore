@@ -1,0 +1,21 @@
+# Keep the build context small and free of secrets. The Dockerfile only
+# copies pyproject.toml, uv.lock, .python-version and verifier/, but anything
+# not listed here is still sent to the Docker daemon.
+.git
+.venv
+**/__pycache__
+**/*.py[oc]
+.pytest_cache
+*.ipynb
+tests/
+dataset/
+runs/
+*.json
+!verifier/**/*.json
+
+# Secrets: never in the image.
+.env
+.env.*
+*.pem
+*.key
+id_*

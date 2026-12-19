@@ -3,7 +3,7 @@
 # this file only decides what goes INSIDE the image.
 
 # Match the Python version in .python-version.
-FROM python:3.13-slim
+FROM python:3.12-slim
 
 # Copy the uv binary from its official image. Pin the tag to the version you
 # use locally (`uv --version`) so lock files behave the same in both places.

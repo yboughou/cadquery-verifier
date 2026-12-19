@@ -4,7 +4,9 @@ ALLOWED_MODULES = {"cadquery", "math"}
 BANNED_NAMES = {"open", "eval", "exec", "compile", "__import__", "globals",
                 "locals", "vars", "getattr", "setattr", "delattr",
                 "input", "breakpoint"}
-BANNED_ATTRS = {"exporters", "importers"}
+BANNED_ATTRS = {"exporters", "importers", "save", "format", "format_map"}
+
+BANNED_ATTR_PREFIXES = ("__", "export", "import")
 
 def _assigns_result(target) -> bool:
     if isinstance(target, ast.Name):
@@ -36,7 +38,7 @@ def screen_source(src: str) -> tuple[list[str], ast.AST | None]:
             if n.id in BANNED_NAMES or n.id.startswith("__"):
                 errors.append(f"line {line}: use of '{n.id}' is not allowed")
         elif isinstance(n, ast.Attribute):
-            if n.attr.startswith("__") or n.attr in BANNED_ATTRS:
+            if n.attr.startswith(BANNED_ATTR_PREFIXES) or n.attr in BANNED_ATTRS:
                 errors.append(f"line {line}: access to '.{n.attr}' is not allowed")
         elif isinstance(n, ast.ImportFrom):
             root = (n.module or "").split(".")[0]

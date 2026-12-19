@@ -62,6 +62,29 @@ def _silence_os_level_output() -> None:
     os.dup2(devnull, 2)
 
 
+def _forbid_file_writes() -> None:
+    """OS-level backstop behind the source screen: no file may grow past 0
+    bytes. Writes to regular files then fail with EFBIG. Pipes (which the
+    queues use) and /dev/null are not regular files, so they still work.
+
+    By default, exceeding RLIMIT_FSIZE sends SIGXFSZ, which KILLS the process.
+    Ignoring it turns the write into an OSError the script sees instead, so
+    one bad script fails cleanly rather than costing us a worker.
+
+    An open(path, "w") still creates an empty file; only its contents are
+    blocked. The container's read-only filesystem covers the rest.
+
+    POSIX only: Windows has no `resource` module, so this is a no-op there.
+    """
+    try:
+        import resource
+        import signal
+    except ImportError:
+        return
+    signal.signal(signal.SIGXFSZ, signal.SIG_IGN)
+    resource.setrlimit(resource.RLIMIT_FSIZE, (0, 0))
+
+
 def worker_main(job_queue, result_queue, max_jobs: int = 200,
                 quiet: bool = True) -> None:
     """Entry point of a worker process. The supervisor passes this function
@@ -74,6 +97,9 @@ def worker_main(job_queue, result_queue, max_jobs: int = 200,
     # Pay the slow import once, before saying we're ready. That way the
     # supervisor's per-job timeout never includes start-up time.
     import verifier.runner.execute  # noqa: F401  (imports cadquery)
+
+    # After the import, so any cache CadQuery writes at start-up still works.
+    _forbid_file_writes()
 
     result_queue.put({"type": "ready", "pid": os.getpid()})
 

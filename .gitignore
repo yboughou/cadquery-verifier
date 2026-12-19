@@ -8,5 +8,10 @@ wheels/
 
 # Virtual environments
 .venv
-*.json
+
+# Generated or downloaded data. Not *.json: spec files and the prompt test
+# set are JSON and must stay tracked.
+/runs/*.json
+/dataset/
+/usage.json
 
