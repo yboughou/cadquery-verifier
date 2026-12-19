@@ -5,18 +5,17 @@ OK = "ok"
 ALREADY_RESULT = "already_result"
 SYNTAX_ERROR = "syntax_error"
 NO_ASSIGNMENT = "no_assignment"
-COMPLEX_TARGET = "complex_target"        # a, b = ...   or   a = b = ...
-NAME_USED_AFTER = "name_used_after"      # e.g. show_object(r) after the assignment
-RESULT_NAME_TAKEN = "result_name_taken"  # `result` already means something else
-OK_STRIPPED = "ok_stripped"              # ok, after deleting trailing display/export calls
+COMPLEX_TARGET = "complex_target"        
+NAME_USED_AFTER = "name_used_after"      
+RESULT_NAME_TAKEN = "result_name_taken"  
+OK_STRIPPED = "ok_stripped"              
 
-# Calls that only show or save the shape. When every statement after the final
-# assignment is one of these (or the bare name), they are deleted.
+
 DISPLAY_CALLS = {"show_object", "show", "display", "debug", "print",
                  "cq.exporters.export", "exporters.export"}
 
 MODES = ("final_target", "append")
-LINE_END = re.compile(rb"\r\n|\r|\n")    # the three line endings Python's parser accepts
+LINE_END = re.compile(rb"\r\n|\r|\n")
 
 
 def normalise(script, mode="final_target"):
@@ -43,16 +42,13 @@ def normalise(script, mode="final_target"):
             return (None, COMPLEX_TARGET)
         target = last_node.targets[0]
     elif isinstance(last_node, ast.AnnAssign) and last_node.value is None:
-        return (None, NO_ASSIGNMENT)         # `r: int` declares, assigns nothing
+        return (None, NO_ASSIGNMENT)        
     else:                                    # AnnAssign with a value, or AugAssign
         target = last_node.target
 
     if not isinstance(target, ast.Name):
         return (None, COMPLEX_TARGET)
 
-    # Contract already met only if `result` is the LAST thing assigned. If it is
-    # assigned earlier and something else comes after, `result` holds an old shape:
-    # append mode fixes that by appending; final_target skips (RESULT_NAME_TAKEN).
     if target.id == "result":
         return (script, ALREADY_RESULT)
 
@@ -66,7 +62,6 @@ def normalise(script, mode="final_target"):
     newline = first_end.group(0) if first_end else b"\n"   # keep the script's line-ending style
 
     if strip:
-        # Cut everything after the final assignment, including comments there.
         cut = linestarts[last_node.end_lineno - 1] + last_node.end_col_offset
         del script_utf[cut:]
         script_utf += newline
@@ -82,21 +77,19 @@ def normalise(script, mode="final_target"):
     # ---- final_target mode ----
 
     if isinstance(last_node, ast.AugAssign):
-        return (None, NAME_USED_AFTER)       # `result += 1` would read an unassigned name
+        return (None, NAME_USED_AFTER)       
 
-    # `result` exists but means something else (read, a function, an import...).
     if uses_name(script_ast, "result"):
         return (None, RESULT_NAME_TAKEN)
 
-    # The name must not be read after the final assignment (unless stripped above).
+
     if not strip:
         for node in trailing:
             for n in ast.walk(node):
                 if isinstance(n, ast.Name) and n.id == target.id:
                     return (None, NAME_USED_AFTER)
 
-    # Replace exactly the target's bytes. ast offsets are UTF-8 byte offsets.
-    # The target sits before the cut, so stripping did not move it.
+
     start = linestarts[target.lineno - 1] + target.col_offset
     end = linestarts[target.end_lineno - 1] + target.end_col_offset
     assert script_utf[start:end] == target.id.encode("utf-8"), "offset mismatch"
