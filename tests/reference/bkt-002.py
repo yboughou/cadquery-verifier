@@ -1,18 +1,14 @@
 import cadquery as cq
 
 # Parameters
-flange_l, flange_w, thickness = (60, 40, 3)
+flange_l, flange_w, thickness = (50, 30, 3)
 hole_clr = 10
-hole_d = 9.0
-gusset_pct = 0.75
-inner_fillet = 2.0
+hole_d = 6.6
+inner_fillet = 3.0
 
 # Hole layout
 hole_x = flange_l - (hole_clr + hole_d / 2)
-hole_points = [
-    (hole_x, flange_w / 4),
-    (hole_x, 3 * flange_w / 4),
-]
+hole_points = (hole_x, flange_w / 2)
 
 # Base flange template
 flange = (
@@ -20,24 +16,13 @@ flange = (
     .box(flange_l, flange_w, thickness, centered=False)
     .faces(">Z")
     .workplane()
-    .pushPoints(hole_points)
+    .center(*hole_points)
     .hole(hole_d)
-)
-
-# Gusset
-gusset = (
-    cq.Workplane("XZ")
-    .lineTo((flange_l - thickness) * gusset_pct, 0)
-    .lineTo(0, (flange_l - thickness) * gusset_pct)
-    .lineTo(0,0)
-    .close()
-    .extrude(-thickness)    
-    .translate((thickness, 0, thickness))
 )
 
 # Position upright flange and union
 upright = flange.rotate((0, 0, 0), (0, 1, 0), -90).translate((thickness, 0, 0))
-bracket = flange.union(upright).union(gusset)
+bracket = flange.union(upright)
 
 # Apply fillets
 result = (
