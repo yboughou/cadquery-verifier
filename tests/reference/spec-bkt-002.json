@@ -4,6 +4,7 @@
   "id": "bkt-002",
   "prompt": "Can you do me a simple angle bracket 3mm plate, legs roughly 50 mm, 30 wide. One M6 hole on each leg, centred across the width. It's for fixing a junction box to a wall.",
   "type": "L",
+  "use": "mounting",
   "mounting_leg": "base",
   "legs": [
     {"id": "base",    "holes": {"count": 1, "bolt": "M6", "symmetric_v": true}, "length": {"nominal": 50, "tol": [-5, 5]}},

@@ -3,18 +3,23 @@
   "convention": "1.0",
   "id": "bkt-003",
   "prompt": "Need a heavy-duty corner bracket to bolt a motor mounting plate onto a frame. 6 mm steel, 100 mm wide, 80 mm legs, with a gusset near each edge. 4x M10 on the base in a 2x2 pattern and 2x M10 on the upright.",
-  "type": "L",
+  "type": "L_gusset",
+  "use": "mounting",
   "mounting_leg": "base",
+  "material": {"name": "steel", "checked": false},
   "legs": [
-    {"id": "base",    "holes": {"count": 4, "bolt": "M10", "grid": [2,2]}, "length": {"nominal": 80}},
-    {"id": "upright", "holes": {"count": 2, "bolt": "M10", "symmetric_v": true}, "length": {"nominal": 80}}
+    {"id": "base",    "length": {"nominal": 80}, "holes": {"count": 4, "bolt": "M10", "layout": "grid", "rows": 2, "cols": 2}},
+    {"id": "upright", "length": {"nominal": 80}, "holes": {"count": 2, "bolt": "M10"}}
   ],
   "bends": [{"legs": ["base", "upright"], "angle": {"nominal": 90}}],
   "thickness": {"nominal": 6},
   "width": {"nominal": 100},
-  "gussets": {"count": {"nominal": 2}},
+  "gussets": {"count": {"nominal": 2}, "symmetric_v": true},
   "assumptions": [
-    "Inner fillet equal to thickness",
+    "\"Corner bracket\" with gussets means type L_gusset with a square bend",
+    "\"A gusset near each edge\" means two gussets symmetric about mid-width; exact positions are free",
+    "The base bolts to the frame (datum A); the upright carries the motor plate",
+    "Hole positions are free: the 2x2 grid is checked, symmetry is not",
     "M10 holes are clearance holes; any ISO 273 series is accepted"
   ]
 }

@@ -4,6 +4,7 @@
   "id": "bkt-001",
   "prompt": "L-bracket to hang a 5 kg pump off a 40 mm strut, two M8 holes each side, beefed up with a gusset.",
   "type": "L_gusset",
+  "use": "mounting",
   "mounting_leg": "base",
   "legs": [
     {"id": "base",    "holes": {"count": 2, "bolt": "M8"}},
@@ -14,7 +15,7 @@
   "gussets": {"count": {"nominal": 1}},
   "assumptions": [
     "M8 holes are clearance holes; any ISO 273 series is accepted",
-    "The base sits on one 40 mm face of the strut without overhang, so W <= 40"
+    "Bend line runs across the strut, so the width sits on one 40 mm face without overhang: W <= 40"
   ],
   "load": {"mass_kg": 5, "on_leg": "upright", "checked": false}
 }

@@ -2,8 +2,8 @@ import cadquery as cq
 
 # Parameters
 flange_l, flange_w, thickness = (50, 30, 3)
-hole_clr = 10
 hole_d = 6.6
+hole_clr = 1.25 * hole_d
 inner_fillet = 3.0
 
 # Hole layout
