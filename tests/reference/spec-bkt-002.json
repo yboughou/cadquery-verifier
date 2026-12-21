@@ -1,0 +1,23 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-002",
+  "prompt": "Can you do me a simple angle bracket 3mm plate, legs roughly 50 mm, 30 wide. One M6 hole on each leg, centred across the width. It's for fixing a junction box to a wall.",
+  "type": "L",
+  "mounting_leg": "base",
+  "legs": [
+    {"id": "base",    "holes": {"count": 1, "bolt": "M6", "symmetric_v": true}, "length": {"nominal": 50, "tol": [-5, 5]}},
+    {"id": "upright", "holes": {"count": 1, "bolt": "M6", "symmetric_v": true}, "length": {"nominal": 50, "tol": [-5, 5]}}
+  ],
+  "bends": [{"legs": ["base", "upright"], "angle": {"nominal": 90}}],
+  "thickness": {"nominal": 3},
+  "width": {"nominal": 30},
+  "assumptions": [
+    "\"Angle bracket\" with no angle given means a square bend (90 degrees)",
+    "\"Roughly 50 mm\" is read as 45-55 mm for each leg",
+    "M6 holes are clearance holes; any ISO 273 series is accepted",
+    "Gussets are free: \"simple\" doesn't clearly rule one out",
+    "Junction box mass estimated at 0.1-0.3 kg; 0.3 kg used as the load"
+  ],
+  "load": {"mass_kg": 0.3, "on_leg": "upright", "checked": false}
+}
