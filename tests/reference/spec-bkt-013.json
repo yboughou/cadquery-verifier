@@ -1,0 +1,61 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-013",
+  "provenance": "llm-draft",
+  "prompt": "Cantilever bracket to hold a 2kg flow sensor out from a wall. The arm should stick out 100mm, wall leg 60mm, 40 wide, 4mm plate. Two M8 into the wall one above the other, one M6 on the arm near the end to hang the sensor from.",
+  "type": "L",
+  "use": "cantilever",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 60
+      },
+      "holes": {
+        "count": 2,
+        "bolt": "M8",
+        "layout": "row_u"
+      }
+    },
+    {
+      "id": "upright",
+      "length": {
+        "nominal": 100
+      },
+      "holes": {
+        "count": 1,
+        "bolt": "M6"
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "upright"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    }
+  ],
+  "thickness": {
+    "nominal": 4
+  },
+  "width": {
+    "nominal": 40
+  },
+  "assumptions": [
+    "M8 and M6 holes are clearance holes; any ISO 273 series is accepted",
+    "The wall leg is the base (datum A); the arm is the upright",
+    "\"One above the other\" on a vertical wall leg is a row along the leg",
+    "\"Near the end\" is vague, so the arm hole's position is free"
+  ],
+  "load": {
+    "mass_kg": 2,
+    "on_leg": "upright",
+    "checked": false
+  }
+}

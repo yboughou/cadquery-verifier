@@ -1,0 +1,52 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-012",
+  "prompt": "2 x 2 inch angle bracket, 1.5 inch wide, 3/16 inch thick, one M6 hole per leg",
+  "type": "L",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 50.8
+      },
+      "holes": {
+        "count": 1,
+        "bolt": "M6"
+      }
+    },
+    {
+      "id": "upright",
+      "length": {
+        "nominal": 50.8
+      },
+      "holes": {
+        "count": 1,
+        "bolt": "M6"
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "upright"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    }
+  ],
+  "thickness": {
+    "nominal": 4.76
+  },
+  "width": {
+    "nominal": 38.1
+  },
+  "assumptions": [
+    "M6 holes are clearance holes; any ISO 273 series is accepted",
+    "Inches converted exactly: 50.8, 38.1 and 4.76 mm"
+  ]
+}

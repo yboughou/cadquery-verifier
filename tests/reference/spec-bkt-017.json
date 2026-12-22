@@ -1,0 +1,54 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-017",
+  "provenance": "llm-draft",
+  "prompt": "Heavy angle bracket 150 x 150, 100 wide, 10mm plate, three M12 holes on each leg in a row across the width.",
+  "type": "L",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 150
+      },
+      "holes": {
+        "count": 3,
+        "bolt": "M12",
+        "layout": "row_v"
+      }
+    },
+    {
+      "id": "upright",
+      "length": {
+        "nominal": 150
+      },
+      "holes": {
+        "count": 3,
+        "bolt": "M12",
+        "layout": "row_v"
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "upright"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    }
+  ],
+  "thickness": {
+    "nominal": 10
+  },
+  "width": {
+    "nominal": 100
+  },
+  "assumptions": [
+    "M12 holes are clearance holes; any ISO 273 series is accepted"
+  ]
+}

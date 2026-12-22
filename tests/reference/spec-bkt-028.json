@@ -1,0 +1,66 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-028",
+  "provenance": "llm-draft",
+  "prompt": "Heavy duty support bracket for a 50kg pump skid. Legs 200 x 200, 120 wide, 10mm plate, two gussets 10mm thick. 4x M12 on the base, 4x M12 on the upright.",
+  "type": "L_gusset",
+  "use": "support",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 200
+      },
+      "holes": {
+        "count": 4,
+        "bolt": "M12"
+      }
+    },
+    {
+      "id": "upright",
+      "length": {
+        "nominal": 200
+      },
+      "holes": {
+        "count": 4,
+        "bolt": "M12"
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "upright"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    }
+  ],
+  "thickness": {
+    "nominal": 10
+  },
+  "width": {
+    "nominal": 120
+  },
+  "gussets": {
+    "count": {
+      "nominal": 2
+    },
+    "thickness": {
+      "nominal": 10
+    }
+  },
+  "assumptions": [
+    "M12 holes are clearance holes; any ISO 273 series is accepted",
+    "Hole layouts are free"
+  ],
+  "load": {
+    "mass_kg": 50,
+    "on_leg": "upright",
+    "checked": false
+  }
+}

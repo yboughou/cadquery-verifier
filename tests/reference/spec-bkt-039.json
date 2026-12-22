@@ -1,0 +1,54 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-039",
+  "provenance": "llm-draft",
+  "prompt": "Bracket bent to 120 degrees included, for a sloped roof panel. Base 80, sloped leg 60, 50 wide, 5mm. Two M8 on the base across the width, one M8 on the sloped leg.",
+  "type": "L_angled",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 80
+      },
+      "holes": {
+        "count": 2,
+        "bolt": "M8",
+        "layout": "row_v"
+      }
+    },
+    {
+      "id": "upright",
+      "length": {
+        "nominal": 60
+      },
+      "holes": {
+        "count": 1,
+        "bolt": "M8"
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "upright"
+      ],
+      "angle": {
+        "nominal": 120
+      }
+    }
+  ],
+  "thickness": {
+    "nominal": 5
+  },
+  "width": {
+    "nominal": 50
+  },
+  "assumptions": [
+    "M8 holes are clearance holes; any ISO 273 series is accepted",
+    "The sloped leg is the upright"
+  ]
+}

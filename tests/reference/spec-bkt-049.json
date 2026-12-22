@@ -1,0 +1,72 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-049",
+  "provenance": "llm-draft",
+  "prompt": "Offset (joggle) bracket with a 50mm step. Flanges 60 each, 50 wide, 5mm, two M8 on each flange side by side.",
+  "type": "Z",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 60
+      },
+      "holes": {
+        "count": 2,
+        "bolt": "M8",
+        "layout": "row_v"
+      }
+    },
+    {
+      "id": "web",
+      "length": {
+        "nominal": 50
+      }
+    },
+    {
+      "id": "top",
+      "length": {
+        "nominal": 60
+      },
+      "holes": {
+        "count": 2,
+        "bolt": "M8",
+        "layout": "row_v"
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "web"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    },
+    {
+      "legs": [
+        "web",
+        "top"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    }
+  ],
+  "thickness": {
+    "nominal": 5
+  },
+  "width": {
+    "nominal": 50
+  },
+  "assumptions": [
+    "An offset of 50 mm is measured outside to outside, which is the web's length to its virtual sharps",
+    "M8 holes are clearance holes; any ISO 273 series is accepted",
+    "A joggle or offset bracket is type Z",
+    "\"Side by side\" means a row across the width"
+  ]
+}

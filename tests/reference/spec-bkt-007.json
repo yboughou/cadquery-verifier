@@ -1,0 +1,35 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-007",
+  "prompt": "Steel flat plate 120 x 80 x 6 with a 2x2 pattern of M10 holes to bolt a bearing block down.",
+  "type": "flat",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 120
+      },
+      "holes": {
+        "count": 4,
+        "bolt": "M10",
+        "layout": "grid",
+        "rows": 2,
+        "cols": 2
+      }
+    }
+  ],
+  "bends": [],
+  "thickness": {
+    "nominal": 6
+  },
+  "width": {
+    "nominal": 80
+  },
+  "assumptions": [
+    "M10 holes are clearance holes; any ISO 273 series is accepted",
+    "Dimensions represented in millimetres"
+  ]
+}

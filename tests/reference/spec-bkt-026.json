@@ -1,0 +1,59 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-026",
+  "provenance": "llm-draft",
+  "prompt": "4 x 4 inch gusset angle, 3 inch wide, 1/4 plate, two M10 holes per leg.",
+  "type": "L_gusset",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 101.6
+      },
+      "holes": {
+        "count": 2,
+        "bolt": "M10"
+      }
+    },
+    {
+      "id": "upright",
+      "length": {
+        "nominal": 101.6
+      },
+      "holes": {
+        "count": 2,
+        "bolt": "M10"
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "upright"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    }
+  ],
+  "thickness": {
+    "nominal": 6.35
+  },
+  "width": {
+    "nominal": 76.2
+  },
+  "gussets": {
+    "count": {
+      "nominal": 1
+    }
+  },
+  "assumptions": [
+    "M10 holes are clearance holes; any ISO 273 series is accepted",
+    "Inches converted exactly: 101.6, 76.2 and 6.35 mm",
+    "\"Gusset angle\" means an L with one gusset"
+  ]
+}

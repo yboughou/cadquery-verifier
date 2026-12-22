@@ -1,0 +1,80 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-044",
+  "provenance": "llm-draft",
+  "prompt": "Clevis style U bracket, 3mm plate, 50 wide, lugs 50 tall, 30mm gap between the lugs, a 12.5mm hole through both lugs for the pin (lined up), two M8 in the base across the width.",
+  "type": "U",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "upright_1",
+      "length": {
+        "nominal": 50
+      },
+      "holes": {
+        "count": 1,
+        "diameter": {
+          "nominal": 12.5
+        }
+      }
+    },
+    {
+      "id": "base",
+      "length": {
+        "nominal": 36
+      },
+      "holes": {
+        "count": 2,
+        "bolt": "M8",
+        "layout": "row_v"
+      }
+    },
+    {
+      "id": "upright_2",
+      "length": {
+        "nominal": 50
+      },
+      "holes": {
+        "count": 1,
+        "diameter": {
+          "nominal": 12.5
+        },
+        "coaxial_with": "upright_1"
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "upright_1",
+        "base"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    },
+    {
+      "legs": [
+        "base",
+        "upright_2"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    }
+  ],
+  "thickness": {
+    "nominal": 3
+  },
+  "width": {
+    "nominal": 50
+  },
+  "assumptions": [
+    "Inside gap 30 mm means the base's outside length is gap + 2t = 36 mm",
+    "M8 holes are clearance holes; any ISO 273 series is accepted",
+    "The pin hole is given as a diameter, so ISO 2768-m applies",
+    "\"Lined up\" means the pin holes are coaxial"
+  ]
+}

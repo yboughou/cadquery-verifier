@@ -1,0 +1,68 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-048",
+  "provenance": "llm-draft",
+  "prompt": "Z bracket to stand a sensor bracket off a wall by 30mm. Offset 30, both flanges 40 long, 30 wide, 3mm, one M6 in each flange.",
+  "type": "Z",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 40
+      },
+      "holes": {
+        "count": 1,
+        "bolt": "M6"
+      }
+    },
+    {
+      "id": "web",
+      "length": {
+        "nominal": 30
+      }
+    },
+    {
+      "id": "top",
+      "length": {
+        "nominal": 40
+      },
+      "holes": {
+        "count": 1,
+        "bolt": "M6"
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "web"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    },
+    {
+      "legs": [
+        "web",
+        "top"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    }
+  ],
+  "thickness": {
+    "nominal": 3
+  },
+  "width": {
+    "nominal": 30
+  },
+  "assumptions": [
+    "An offset of 30 mm is measured outside to outside, which is the web's length to its virtual sharps",
+    "M6 holes are clearance holes; any ISO 273 series is accepted"
+  ]
+}

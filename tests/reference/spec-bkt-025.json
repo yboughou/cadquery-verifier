@@ -1,0 +1,60 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-025",
+  "provenance": "llm-draft",
+  "prompt": "Cantilever arm with a gusset underneath. Arm 150mm long, wall plate 100 tall, 50 wide, 5mm. Two M8 into the wall along the plate, one M10 at the end of the arm.",
+  "type": "L_gusset",
+  "use": "cantilever",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 100
+      },
+      "holes": {
+        "count": 2,
+        "bolt": "M8",
+        "layout": "row_u"
+      }
+    },
+    {
+      "id": "upright",
+      "length": {
+        "nominal": 150
+      },
+      "holes": {
+        "count": 1,
+        "bolt": "M10"
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "upright"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    }
+  ],
+  "thickness": {
+    "nominal": 5
+  },
+  "width": {
+    "nominal": 50
+  },
+  "gussets": {
+    "count": {
+      "nominal": 1
+    }
+  },
+  "assumptions": [
+    "M8 and M10 holes are clearance holes; any ISO 273 series is accepted",
+    "The wall plate is the base (datum A); the arm is the upright",
+    "\"At the end of the arm\" is vague, so its position is free"
+  ]
+}

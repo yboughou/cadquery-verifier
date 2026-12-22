@@ -1,0 +1,65 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-031",
+  "provenance": "llm-draft",
+  "prompt": "Gusseted bracket to hang a 15kg control panel. 250 x 100 (250 against the wall), 80 wide, 6mm. Slotted holes in the wall leg: two M10 slots, vertical, 25mm travel.",
+  "type": "L_gusset",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 250
+      },
+      "slots": {
+        "count": 2,
+        "bolt": "M10",
+        "travel": {
+          "nominal": 25
+        },
+        "axis": "u"
+      }
+    },
+    {
+      "id": "upright",
+      "length": {
+        "nominal": 100
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "upright"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    }
+  ],
+  "thickness": {
+    "nominal": 6
+  },
+  "width": {
+    "nominal": 80
+  },
+  "gussets": {
+    "count": {
+      "nominal": 1
+    }
+  },
+  "assumptions": [
+    "The wall leg is the base (datum A)",
+    "\"Vertical\" slots on a vertical wall leg run along the leg (axis u)",
+    "Slot width is the M10 clearance diameter (any ISO 273 series)",
+    "Holes on the upright are not mentioned, so they are free"
+  ],
+  "load": {
+    "mass_kg": 15,
+    "on_leg": "upright",
+    "checked": false
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-016",
+  "provenance": "llm-draft",
+  "prompt": "L bracket with a slot in the base so I can slide it +/-10mm. Base 80, upright 60, 40 wide, 4mm. Base: one M8 slot along the base, 20mm travel, centred. Upright: two M6 holes side by side.",
+  "type": "L",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 80
+      },
+      "slots": {
+        "count": 1,
+        "bolt": "M8",
+        "travel": {
+          "nominal": 20
+        },
+        "axis": "u",
+        "symmetric_v": true
+      }
+    },
+    {
+      "id": "upright",
+      "length": {
+        "nominal": 60
+      },
+      "holes": {
+        "count": 2,
+        "bolt": "M6",
+        "layout": "row_v"
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "upright"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    }
+  ],
+  "thickness": {
+    "nominal": 4
+  },
+  "width": {
+    "nominal": 40
+  },
+  "assumptions": [
+    "Slot width is the M8 clearance diameter (any ISO 273 series)",
+    "+/-10 mm of adjustment is 20 mm of travel",
+    "M6 holes are clearance holes; any ISO 273 series is accepted"
+  ]
+}

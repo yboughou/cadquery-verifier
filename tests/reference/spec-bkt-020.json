@@ -1,0 +1,56 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-020",
+  "provenance": "llm-draft",
+  "prompt": "Right angle bracket to fix a 40mm aluminium extrusion to a wall. One M8 into the extrusion slot, one M8 into the wall. 40 x 40 legs, 40 wide, 5mm.",
+  "type": "L",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 40
+      },
+      "holes": {
+        "count": 1,
+        "bolt": "M8",
+        "symmetric_v": true
+      }
+    },
+    {
+      "id": "upright",
+      "length": {
+        "nominal": 40
+      },
+      "holes": {
+        "count": 1,
+        "bolt": "M8",
+        "symmetric_v": true
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "upright"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    }
+  ],
+  "thickness": {
+    "nominal": 5
+  },
+  "width": {
+    "nominal": 40
+  },
+  "assumptions": [
+    "M8 holes are clearance holes; any ISO 273 series is accepted",
+    "The extrusion slot is on its centreline, so the hole on that leg is centred across the 40 mm width",
+    "The wall leg is centred too, matching the extrusion leg"
+  ]
+}

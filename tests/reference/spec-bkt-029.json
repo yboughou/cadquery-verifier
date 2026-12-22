@@ -1,0 +1,58 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-029",
+  "provenance": "llm-draft",
+  "prompt": "Bracket like a normal angle bracket but with a small triangular stiffener in the corner. 50 x 50, 40 wide, 3mm, one M6 on each leg.",
+  "type": "L_gusset",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 50
+      },
+      "holes": {
+        "count": 1,
+        "bolt": "M6"
+      }
+    },
+    {
+      "id": "upright",
+      "length": {
+        "nominal": 50
+      },
+      "holes": {
+        "count": 1,
+        "bolt": "M6"
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "upright"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    }
+  ],
+  "thickness": {
+    "nominal": 3
+  },
+  "width": {
+    "nominal": 40
+  },
+  "gussets": {
+    "count": {
+      "nominal": 1
+    }
+  },
+  "assumptions": [
+    "M6 holes are clearance holes; any ISO 273 series is accepted",
+    "A triangular stiffener in the corner is a gusset, so the type is L_gusset"
+  ]
+}

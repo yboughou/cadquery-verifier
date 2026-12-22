@@ -1,0 +1,74 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-043",
+  "provenance": "llm-draft",
+  "prompt": "U-bracket to clamp around a 30mm wide sensor body. 3mm plate, uprights 40mm, 40mm wide strip. Two M5 in the base to mount it, one M4 through each upright, lined up.",
+  "type": "U",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "upright_1",
+      "length": {
+        "nominal": 40
+      },
+      "holes": {
+        "count": 1,
+        "bolt": "M4"
+      }
+    },
+    {
+      "id": "base",
+      "length": {
+        "nominal": 36
+      },
+      "holes": {
+        "count": 2,
+        "bolt": "M5"
+      }
+    },
+    {
+      "id": "upright_2",
+      "length": {
+        "nominal": 40
+      },
+      "holes": {
+        "count": 1,
+        "bolt": "M4",
+        "coaxial_with": "upright_1"
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "upright_1",
+        "base"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    },
+    {
+      "legs": [
+        "base",
+        "upright_2"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    }
+  ],
+  "thickness": {
+    "nominal": 3
+  },
+  "width": {
+    "nominal": 40
+  },
+  "assumptions": [
+    "Inside gap 30 mm means the base's outside length is gap + 2t = 36 mm",
+    "M5 and M4 holes are clearance holes; any ISO 273 series is accepted",
+    "\"Lined up\" means the upright holes are coaxial"
+  ]
+}

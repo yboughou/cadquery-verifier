@@ -1,0 +1,61 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-019",
+  "provenance": "llm-draft",
+  "prompt": "Pipe support bracket. L shape, base bolts to the floor with two M10, the upright takes an M8 U-bolt around a 60.3mm OD pipe. Upright 120 tall, base 80, 100 wide, 6mm steel.",
+  "type": "L",
+  "use": "pipe_support",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 80
+      },
+      "holes": {
+        "count": 2,
+        "bolt": "M10"
+      }
+    },
+    {
+      "id": "upright",
+      "length": {
+        "nominal": 120
+      },
+      "holes": {
+        "count": 2,
+        "bolt": "M8",
+        "layout": "row_v",
+        "pitch": {
+          "nominal": 68.3
+        }
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "upright"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    }
+  ],
+  "material": {
+    "name": "steel",
+    "checked": false
+  },
+  "thickness": {
+    "nominal": 6
+  },
+  "width": {
+    "nominal": 100
+  },
+  "assumptions": [
+    "M10 and M8 holes are clearance holes; any ISO 273 series is accepted",
+    "U-bolt legs sit either side of the pipe: hole pitch = pipe OD + bolt diameter = 60.3 + 8 = 68.3 mm, across the width"
+  ]
+}

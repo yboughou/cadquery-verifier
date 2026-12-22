@@ -1,0 +1,54 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-042",
+  "provenance": "llm-draft",
+  "prompt": "Angle bracket with the legs at 150 degrees, 100 and 100, 80 wide, 6mm, three M10 on each leg across the width.",
+  "type": "L_angled",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 100
+      },
+      "holes": {
+        "count": 3,
+        "bolt": "M10",
+        "layout": "row_v"
+      }
+    },
+    {
+      "id": "upright",
+      "length": {
+        "nominal": 100
+      },
+      "holes": {
+        "count": 3,
+        "bolt": "M10",
+        "layout": "row_v"
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "upright"
+      ],
+      "angle": {
+        "nominal": 150
+      }
+    }
+  ],
+  "thickness": {
+    "nominal": 6
+  },
+  "width": {
+    "nominal": 80
+  },
+  "assumptions": [
+    "M10 holes are clearance holes; any ISO 273 series is accepted"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-004",
+  "prompt": "Flat mending plate to join two 40x40 timber battens end to end. 100 x 40, 3mm galvanised steel, two M6 holes each end.",
+  "type": "flat",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 100
+      },
+      "holes": {
+        "count": 4,
+        "bolt": "M6"
+      }
+    }
+  ],
+  "bends": [],
+  "material": {
+    "name": "galvanised steel",
+    "checked": false
+  },
+  "thickness": {
+    "nominal": 3
+  },
+  "width": {
+    "nominal": 40
+  },
+  "assumptions": [
+    "M6 holes are clearance holes; any ISO 273 series is accepted",
+    "\"Two each end\" gives 4 holes; their exact layout is free"
+  ]
+}

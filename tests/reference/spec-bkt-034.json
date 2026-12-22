@@ -1,0 +1,64 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-034",
+  "provenance": "llm-draft",
+  "prompt": "Support bracket with a gusset for a 600mm wide shelf carrying 30kg. 300 x 250, 40 wide, 6mm. Three screws into the wall in a line, two into the shelf.",
+  "type": "L_gusset",
+  "use": "support",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 300
+      },
+      "holes": {
+        "count": 3,
+        "layout": "row_u"
+      }
+    },
+    {
+      "id": "upright",
+      "length": {
+        "nominal": 250
+      },
+      "holes": {
+        "count": 2
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "upright"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    }
+  ],
+  "thickness": {
+    "nominal": 6
+  },
+  "width": {
+    "nominal": 40
+  },
+  "gussets": {
+    "count": {
+      "nominal": 1
+    }
+  },
+  "assumptions": [
+    "No screw size is given, so hole diameters are free and only counts are checked",
+    "The wall leg is the base (datum A)",
+    "\"In a line\" on the wall leg is a row along the leg",
+    "The shelf is carried by two brackets, so each takes about 15 kg"
+  ],
+  "load": {
+    "mass_kg": 15,
+    "on_leg": "upright",
+    "checked": false
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-047",
+  "provenance": "llm-draft",
+  "prompt": "Wall bracket in a U shape to hold a 70mm wide junction box from the sides. The base screws to the wall with two M6, arms 60 long, 2mm aluminium, 50 wide, an M4 through each arm near the tip.",
+  "type": "U",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "upright_1",
+      "length": {
+        "nominal": 60
+      },
+      "holes": {
+        "count": 1,
+        "bolt": "M4"
+      }
+    },
+    {
+      "id": "base",
+      "length": {
+        "nominal": 74
+      },
+      "holes": {
+        "count": 2,
+        "bolt": "M6"
+      }
+    },
+    {
+      "id": "upright_2",
+      "length": {
+        "nominal": 60
+      },
+      "holes": {
+        "count": 1,
+        "bolt": "M4"
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "upright_1",
+        "base"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    },
+    {
+      "legs": [
+        "base",
+        "upright_2"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    }
+  ],
+  "material": {
+    "name": "aluminium",
+    "checked": false
+  },
+  "thickness": {
+    "nominal": 2
+  },
+  "width": {
+    "nominal": 50
+  },
+  "assumptions": [
+    "Inside gap 70 mm means the base's outside length is gap + 2t = 74 mm",
+    "M6 and M4 holes are clearance holes; any ISO 273 series is accepted",
+    "\"Near the tip\" is vague, so arm hole positions are free"
+  ]
+}

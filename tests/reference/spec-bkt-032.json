@@ -1,0 +1,64 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-032",
+  "provenance": "llm-draft",
+  "prompt": "Corner brace for a steel frame. Legs 100, 50 wide, 6mm, one gusset, two M10 on each leg, holes no closer than 20mm to any edge.",
+  "type": "L_gusset",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 100
+      },
+      "holes": {
+        "count": 2,
+        "bolt": "M10",
+        "edge_distance": {
+          "min": 20
+        }
+      }
+    },
+    {
+      "id": "upright",
+      "length": {
+        "nominal": 100
+      },
+      "holes": {
+        "count": 2,
+        "bolt": "M10",
+        "edge_distance": {
+          "min": 20
+        }
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "upright"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    }
+  ],
+  "thickness": {
+    "nominal": 6
+  },
+  "width": {
+    "nominal": 50
+  },
+  "gussets": {
+    "count": {
+      "nominal": 1
+    }
+  },
+  "assumptions": [
+    "M10 holes are clearance holes; any ISO 273 series is accepted",
+    "\"No closer than 20 mm to any edge\" is a stated minimum centre-to-edge distance"
+  ]
+}

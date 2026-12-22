@@ -1,0 +1,53 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-037",
+  "provenance": "llm-draft",
+  "prompt": "Angle bracket opened out to 135 degrees. Legs 60, 40 wide, 3mm, one M6 each leg.",
+  "type": "L_angled",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 60
+      },
+      "holes": {
+        "count": 1,
+        "bolt": "M6"
+      }
+    },
+    {
+      "id": "upright",
+      "length": {
+        "nominal": 60
+      },
+      "holes": {
+        "count": 1,
+        "bolt": "M6"
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "upright"
+      ],
+      "angle": {
+        "nominal": 135
+      }
+    }
+  ],
+  "thickness": {
+    "nominal": 3
+  },
+  "width": {
+    "nominal": 40
+  },
+  "assumptions": [
+    "M6 holes are clearance holes; any ISO 273 series is accepted",
+    "\"Opened out to 135 degrees\" is the included angle"
+  ]
+}

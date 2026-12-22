@@ -1,0 +1,75 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-045",
+  "provenance": "llm-draft",
+  "prompt": "Channel bracket to hold a 50mm square tube. U shape, 50 inside, sides 40 tall, 4mm plate, 60mm long along the tube. An M8 through each side (lined up) to bolt through the tube, two M10 in the bottom.",
+  "type": "U",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "upright_1",
+      "length": {
+        "nominal": 40
+      },
+      "holes": {
+        "count": 1,
+        "bolt": "M8"
+      }
+    },
+    {
+      "id": "base",
+      "length": {
+        "nominal": 58
+      },
+      "holes": {
+        "count": 2,
+        "bolt": "M10"
+      }
+    },
+    {
+      "id": "upright_2",
+      "length": {
+        "nominal": 40
+      },
+      "holes": {
+        "count": 1,
+        "bolt": "M8",
+        "coaxial_with": "upright_1"
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "upright_1",
+        "base"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    },
+    {
+      "legs": [
+        "base",
+        "upright_2"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    }
+  ],
+  "thickness": {
+    "nominal": 4
+  },
+  "width": {
+    "nominal": 60
+  },
+  "assumptions": [
+    "Inside gap 50 mm means the base's outside length is gap + 2t = 58 mm",
+    "M10 and M8 holes are clearance holes; any ISO 273 series is accepted",
+    "\"60 mm long along the tube\" is the width (parallel to the bend lines)",
+    "\"Lined up\" means the side holes are coaxial"
+  ]
+}

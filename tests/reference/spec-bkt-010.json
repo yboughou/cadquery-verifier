@@ -1,0 +1,58 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-010",
+  "prompt": "Angle bracket 75 x 75 x 50 wide, 5mm steel, two M10 holes on each leg in a line along the leg.",
+  "type": "L",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 75
+      },
+      "holes": {
+        "count": 2,
+        "bolt": "M10",
+        "layout": "row_u"
+      }
+    },
+    {
+      "id": "upright",
+      "length": {
+        "nominal": 75
+      },
+      "holes": {
+        "count": 2,
+        "bolt": "M10",
+        "layout": "row_u"
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "upright"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    }
+  ],
+  "material": {
+    "name": "steel",
+    "checked": false
+  },
+  "thickness": {
+    "nominal": 5
+  },
+  "width": {
+    "nominal": 50
+  },
+  "assumptions": [
+    "M10 holes are clearance holes; any ISO 273 series is accepted",
+    "\"Angle bracket\" with no angle given means 90 degrees"
+  ]
+}

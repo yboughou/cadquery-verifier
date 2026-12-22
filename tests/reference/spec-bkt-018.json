@@ -1,0 +1,50 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-018",
+  "provenance": "llm-draft",
+  "prompt": "can you make me a little angle bracket, something like 1 inch each way, thin, with a hole in each side for a small M4 screw",
+  "type": "L",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "min": 22.86,
+        "max": 27.94
+      },
+      "holes": {
+        "count": 1,
+        "bolt": "M4"
+      }
+    },
+    {
+      "id": "upright",
+      "length": {
+        "min": 22.86,
+        "max": 27.94
+      },
+      "holes": {
+        "count": 1,
+        "bolt": "M4"
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "upright"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    }
+  ],
+  "assumptions": [
+    "M4 holes are clearance holes; any ISO 273 series is accepted",
+    "\"Something like 1 inch\" is 25.4 mm +/-10%",
+    "\"Thin\" gives no number, so thickness is free; width is free"
+  ]
+}

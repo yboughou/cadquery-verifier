@@ -1,0 +1,50 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-038",
+  "provenance": "llm-draft",
+  "prompt": "45 degree angle bracket, 50mm legs, 30 wide, 4mm, single M6 in each leg.",
+  "type": "L_angled",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 50
+      },
+      "holes": {
+        "count": 1,
+        "bolt": "M6"
+      }
+    },
+    {
+      "id": "upright",
+      "length": {
+        "nominal": 50
+      },
+      "holes": {
+        "count": 1,
+        "bolt": "M6"
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "upright"
+      ]
+    }
+  ],
+  "thickness": {
+    "nominal": 4
+  },
+  "width": {
+    "nominal": 30
+  },
+  "assumptions": [
+    "M6 holes are clearance holes; any ISO 273 series is accepted",
+    "\"45 degree\" could mean a 45 degree included angle or a 45 degree bend (135 included); the angle is free, and only the type (not 90 degrees) is checked"
+  ]
+}

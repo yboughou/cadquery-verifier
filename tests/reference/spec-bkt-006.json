@@ -1,0 +1,35 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-006",
+  "prompt": "need a simple flat bracket about 6 inches long and 1 inch wide, 1/8 in thick, three M5 holes in a line along the length",
+  "type": "flat",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "min": 137.16,
+        "max": 167.64
+      },
+      "holes": {
+        "count": 3,
+        "bolt": "M5",
+        "layout": "row_u"
+      }
+    }
+  ],
+  "bends": [],
+  "thickness": {
+    "nominal": 3.17
+  },
+  "width": {
+    "nominal": 25.4
+  },
+  "assumptions": [
+    "M5 holes are clearance holes; any ISO 273 series is accepted",
+    "\"About 6 inches\" is 152.4 mm +/-10%",
+    "1 in = 25.4 mm and 1/8 in = 3.175 mm; a 3 mm plate is outside tolerance"
+  ]
+}

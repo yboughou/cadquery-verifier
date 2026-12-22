@@ -1,0 +1,55 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-014",
+  "provenance": "llm-draft",
+  "prompt": "Angle bracket, no holes on the upright, I'll weld that side. Base has four M6 holes in a 2x2 grid. Legs 80 x 50 (80 is the base), 60 wide, 3mm.",
+  "type": "L",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 80
+      },
+      "holes": {
+        "count": 4,
+        "bolt": "M6",
+        "layout": "grid",
+        "rows": 2,
+        "cols": 2
+      }
+    },
+    {
+      "id": "upright",
+      "length": {
+        "nominal": 50
+      },
+      "holes": {
+        "count": 0
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "upright"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    }
+  ],
+  "thickness": {
+    "nominal": 3
+  },
+  "width": {
+    "nominal": 60
+  },
+  "assumptions": [
+    "M6 holes are clearance holes; any ISO 273 series is accepted",
+    "\"No holes on the upright\" is a check: upright hole count = 0"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-009",
+  "prompt": "Small L bracket for a shelf, 40 x 40mm, 20mm wide, 2mm thick, one M4 hole on each leg.",
+  "type": "L",
+  "use": "support",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 40
+      },
+      "holes": {
+        "count": 1,
+        "bolt": "M4"
+      }
+    },
+    {
+      "id": "upright",
+      "length": {
+        "nominal": 40
+      },
+      "holes": {
+        "count": 1,
+        "bolt": "M4"
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "upright"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    }
+  ],
+  "thickness": {
+    "nominal": 2
+  },
+  "width": {
+    "nominal": 20
+  },
+  "assumptions": [
+    "M4 holes are clearance holes; any ISO 273 series is accepted",
+    "Hole positions are free"
+  ]
+}

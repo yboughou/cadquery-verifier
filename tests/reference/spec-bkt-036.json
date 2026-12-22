@@ -1,0 +1,62 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-036",
+  "provenance": "llm-draft",
+  "prompt": "Gusseted angle, 4mm plate but a 6mm gusset in the middle. 80 x 80, 70 wide, M8 holes, two per leg, keep them clear of the gusset.",
+  "type": "L_gusset",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 80
+      },
+      "holes": {
+        "count": 2,
+        "bolt": "M8"
+      }
+    },
+    {
+      "id": "upright",
+      "length": {
+        "nominal": 80
+      },
+      "holes": {
+        "count": 2,
+        "bolt": "M8"
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "upright"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    }
+  ],
+  "thickness": {
+    "nominal": 4
+  },
+  "width": {
+    "nominal": 70
+  },
+  "gussets": {
+    "count": {
+      "nominal": 1
+    },
+    "thickness": {
+      "nominal": 6
+    },
+    "symmetric_v": true
+  },
+  "assumptions": [
+    "M8 holes are clearance holes; any ISO 273 series is accepted",
+    "\"Keep them clear of the gusset\" is a design-rule concern, not a spec check"
+  ]
+}

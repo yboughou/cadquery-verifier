@@ -1,0 +1,42 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-008",
+  "prompt": "Joining plate 200 long x 50 wide x 5 thick, mild steel, slotted at both ends so I can adjust it. M8 slots, 20mm travel along the length, one at each end, centred.",
+  "type": "flat",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 200
+      },
+      "slots": {
+        "count": 2,
+        "bolt": "M8",
+        "travel": {
+          "nominal": 20
+        },
+        "axis": "u",
+        "symmetric_v": true
+      }
+    }
+  ],
+  "bends": [],
+  "material": {
+    "name": "mild steel",
+    "checked": false
+  },
+  "thickness": {
+    "nominal": 5
+  },
+  "width": {
+    "nominal": 50
+  },
+  "assumptions": [
+    "Slot width is the M8 clearance diameter (any ISO 273 series)",
+    "\"Centred\" means centred across the width",
+    "Dimensions represented in millimetres"
+  ]
+}

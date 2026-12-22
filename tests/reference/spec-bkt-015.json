@@ -1,0 +1,56 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-015",
+  "provenance": "llm-draft",
+  "prompt": "Stainless L bracket for a wet area, 316, 2.5mm, 50x50 legs, 25 wide, single M6 each leg.",
+  "type": "L",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 50
+      },
+      "holes": {
+        "count": 1,
+        "bolt": "M6"
+      }
+    },
+    {
+      "id": "upright",
+      "length": {
+        "nominal": 50
+      },
+      "holes": {
+        "count": 1,
+        "bolt": "M6"
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "upright"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    }
+  ],
+  "material": {
+    "name": "316 stainless steel",
+    "checked": false
+  },
+  "thickness": {
+    "nominal": 2.5
+  },
+  "width": {
+    "nominal": 25
+  },
+  "assumptions": [
+    "M6 holes are clearance holes; any ISO 273 series is accepted"
+  ]
+}

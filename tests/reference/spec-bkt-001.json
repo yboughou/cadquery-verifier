@@ -15,6 +15,7 @@
   "gussets": {"count": {"nominal": 1}},
   "assumptions": [
     "M8 holes are clearance holes; any ISO 273 series is accepted",
+    "No leg length specified assumed 60mm",
     "Bend line runs across the strut, so the width sits on one 40 mm face without overhang: W <= 40"
   ],
   "load": {"mass_kg": 5, "on_leg": "upright", "checked": false}

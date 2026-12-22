@@ -1,0 +1,68 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-022",
+  "provenance": "llm-draft",
+  "prompt": "Shelf bracket with a gusset for a 10kg shelf. 200mm along the wall, 150mm under the shelf, 30 wide, 4mm steel. Two M6 screws into the wall, two into the shelf.",
+  "type": "L_gusset",
+  "use": "support",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 200
+      },
+      "holes": {
+        "count": 2,
+        "bolt": "M6"
+      }
+    },
+    {
+      "id": "upright",
+      "length": {
+        "nominal": 150
+      },
+      "holes": {
+        "count": 2,
+        "bolt": "M6"
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "upright"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    }
+  ],
+  "material": {
+    "name": "steel",
+    "checked": false
+  },
+  "thickness": {
+    "nominal": 4
+  },
+  "width": {
+    "nominal": 30
+  },
+  "gussets": {
+    "count": {
+      "nominal": 1
+    }
+  },
+  "assumptions": [
+    "M6 holes are clearance holes; any ISO 273 series is accepted",
+    "The wall leg is the base (datum A); the shelf leg is the upright",
+    "\"With a gusset\" means one gusset"
+  ],
+  "load": {
+    "mass_kg": 10,
+    "on_leg": "upright",
+    "checked": false
+  }
+}

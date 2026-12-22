@@ -1,0 +1,65 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-027",
+  "provenance": "llm-draft",
+  "prompt": "Aluminium gusset bracket, 6061, 5mm. Legs 70 and 50 (70 on the base), width 60, one gusset at each edge, single M8 in the centre of each leg.",
+  "type": "L_gusset",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 70
+      },
+      "holes": {
+        "count": 1,
+        "bolt": "M8",
+        "symmetric_v": true
+      }
+    },
+    {
+      "id": "upright",
+      "length": {
+        "nominal": 50
+      },
+      "holes": {
+        "count": 1,
+        "bolt": "M8",
+        "symmetric_v": true
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "upright"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    }
+  ],
+  "material": {
+    "name": "6061 aluminium",
+    "checked": false
+  },
+  "thickness": {
+    "nominal": 5
+  },
+  "width": {
+    "nominal": 60
+  },
+  "gussets": {
+    "count": {
+      "nominal": 2
+    },
+    "symmetric_v": true
+  },
+  "assumptions": [
+    "M8 holes are clearance holes; any ISO 273 series is accepted",
+    "\"In the centre\" is read as centred across the width; position along the leg is free"
+  ]
+}

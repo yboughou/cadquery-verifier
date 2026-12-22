@@ -1,0 +1,75 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-046",
+  "provenance": "llm-draft",
+  "prompt": "Saddle type U channel, 2mm stainless, inside width 40, legs 30, 20 wide, one M5 in the base, nothing on the legs.",
+  "type": "U",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "upright_1",
+      "length": {
+        "nominal": 30
+      },
+      "holes": {
+        "count": 0
+      }
+    },
+    {
+      "id": "base",
+      "length": {
+        "nominal": 44
+      },
+      "holes": {
+        "count": 1,
+        "bolt": "M5"
+      }
+    },
+    {
+      "id": "upright_2",
+      "length": {
+        "nominal": 30
+      },
+      "holes": {
+        "count": 0
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "upright_1",
+        "base"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    },
+    {
+      "legs": [
+        "base",
+        "upright_2"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    }
+  ],
+  "material": {
+    "name": "stainless steel",
+    "checked": false
+  },
+  "thickness": {
+    "nominal": 2
+  },
+  "width": {
+    "nominal": 20
+  },
+  "assumptions": [
+    "Inside gap 40 mm means the base's outside length is gap + 2t = 44 mm",
+    "M5 holes are clearance holes; any ISO 273 series is accepted",
+    "\"Nothing on the legs\" is a check: hole count = 0 on both uprights"
+  ]
+}

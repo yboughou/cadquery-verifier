@@ -1,0 +1,54 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-005",
+  "prompt": "Mounting plate for a small PLC. 150mm by 100mm aluminium plate, 4mm thick, M5 holes in each corner, 10mm in from each edge.",
+  "type": "flat",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 150
+      },
+      "holes": {
+        "count": 4,
+        "bolt": "M5",
+        "positions": [
+          {
+            "u": 10,
+            "v": 10
+          },
+          {
+            "u": 140,
+            "v": 10
+          },
+          {
+            "u": 10,
+            "v": 90
+          },
+          {
+            "u": 140,
+            "v": 90
+          }
+        ]
+      }
+    }
+  ],
+  "bends": [],
+  "material": {
+    "name": "aluminium",
+    "checked": false
+  },
+  "thickness": {
+    "nominal": 4
+  },
+  "width": {
+    "nominal": 100
+  },
+  "assumptions": [
+    "M5 holes are clearance holes; any ISO 273 series is accepted",
+    "\"10 mm in from each edge\" fixes all four centres"
+  ]
+}

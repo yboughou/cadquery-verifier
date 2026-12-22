@@ -1,0 +1,70 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-050",
+  "provenance": "llm-draft",
+  "prompt": "Z-bracket to mount a panel 25mm proud of the frame. 2mm steel, base flange 30 with one M5, top flange 50 with two M5 along it, 25 wide.",
+  "type": "Z",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 30
+      },
+      "holes": {
+        "count": 1,
+        "bolt": "M5"
+      }
+    },
+    {
+      "id": "web",
+      "length": {
+        "nominal": 25
+      }
+    },
+    {
+      "id": "top",
+      "length": {
+        "nominal": 50
+      },
+      "holes": {
+        "count": 2,
+        "bolt": "M5",
+        "layout": "row_u"
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "web"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    },
+    {
+      "legs": [
+        "web",
+        "top"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    }
+  ],
+  "thickness": {
+    "nominal": 2
+  },
+  "width": {
+    "nominal": 25
+  },
+  "assumptions": [
+    "An offset of 25 mm is measured outside to outside, which is the web's length to its virtual sharps",
+    "M5 holes are clearance holes; any ISO 273 series is accepted",
+    "\"25 mm proud\" is the offset"
+  ]
+}

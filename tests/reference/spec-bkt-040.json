@@ -1,0 +1,53 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-040",
+  "provenance": "llm-draft",
+  "prompt": "Acute bracket, legs at 60 degrees to each other, 70 and 70, 30 wide, 3mm, one M5 per leg.",
+  "type": "L_angled",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 70
+      },
+      "holes": {
+        "count": 1,
+        "bolt": "M5"
+      }
+    },
+    {
+      "id": "upright",
+      "length": {
+        "nominal": 70
+      },
+      "holes": {
+        "count": 1,
+        "bolt": "M5"
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "upright"
+      ],
+      "angle": {
+        "nominal": 60
+      }
+    }
+  ],
+  "thickness": {
+    "nominal": 3
+  },
+  "width": {
+    "nominal": 30
+  },
+  "assumptions": [
+    "M5 holes are clearance holes; any ISO 273 series is accepted",
+    "\"At 60 degrees to each other\" is the included angle"
+  ]
+}

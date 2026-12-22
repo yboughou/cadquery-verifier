@@ -1,0 +1,63 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-011",
+  "provenance": "llm-draft",
+  "prompt": "I need a bracket to mount a relay box to a cabinet wall. L shape, legs about 60 and 40, 1.5mm aluminium, 50 wide. Two M5 on the long leg side by side, one M5 on the short leg in the middle.",
+  "type": "L",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "min": 54.0,
+        "max": 66.0
+      },
+      "holes": {
+        "count": 2,
+        "bolt": "M5",
+        "layout": "row_v"
+      }
+    },
+    {
+      "id": "upright",
+      "length": {
+        "min": 36.0,
+        "max": 44.0
+      },
+      "holes": {
+        "count": 1,
+        "bolt": "M5",
+        "symmetric_v": true
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "upright"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    }
+  ],
+  "material": {
+    "name": "aluminium",
+    "checked": false
+  },
+  "thickness": {
+    "nominal": 1.5
+  },
+  "width": {
+    "nominal": 50
+  },
+  "assumptions": [
+    "M5 holes are clearance holes; any ISO 273 series is accepted",
+    "The long leg screws to the cabinet wall, so it is the base (datum A)",
+    "\"Side by side\" means a row across the width",
+    "\"In the middle\" is read as centred across the width; position along the leg is free"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-041",
+  "provenance": "llm-draft",
+  "prompt": "Sensor mount: flat base 60 x 40 with two M5, and a tab bent up to 100 degrees (included), 50 long, with one M4 for the sensor. 2mm aluminium.",
+  "type": "L_angled",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 60
+      },
+      "holes": {
+        "count": 2,
+        "bolt": "M5"
+      }
+    },
+    {
+      "id": "upright",
+      "length": {
+        "nominal": 50
+      },
+      "holes": {
+        "count": 1,
+        "bolt": "M4"
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "upright"
+      ],
+      "angle": {
+        "nominal": 100
+      }
+    }
+  ],
+  "material": {
+    "name": "aluminium",
+    "checked": false
+  },
+  "thickness": {
+    "nominal": 2
+  },
+  "width": {
+    "nominal": 40
+  },
+  "assumptions": [
+    "M5 and M4 holes are clearance holes; any ISO 273 series is accepted",
+    "\"60 x 40\" is base length 60 by width 40; the tab shares the 40 mm width"
+  ]
+}

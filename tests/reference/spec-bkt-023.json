@@ -1,0 +1,66 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-023",
+  "provenance": "llm-draft",
+  "prompt": "Gusseted angle for a motor plate. 100 x 100 legs, 80 wide, 8mm plate, 8mm gusset in the middle, two M12 each side placed either side of the gusset.",
+  "type": "L_gusset",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 100
+      },
+      "holes": {
+        "count": 2,
+        "bolt": "M12",
+        "layout": "row_v",
+        "symmetric_v": true
+      }
+    },
+    {
+      "id": "upright",
+      "length": {
+        "nominal": 100
+      },
+      "holes": {
+        "count": 2,
+        "bolt": "M12",
+        "layout": "row_v",
+        "symmetric_v": true
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "upright"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    }
+  ],
+  "thickness": {
+    "nominal": 8
+  },
+  "width": {
+    "nominal": 80
+  },
+  "gussets": {
+    "count": {
+      "nominal": 1
+    },
+    "thickness": {
+      "nominal": 8
+    },
+    "symmetric_v": true
+  },
+  "assumptions": [
+    "M12 holes are clearance holes; any ISO 273 series is accepted",
+    "\"Either side of the gusset\" means a row across the width, symmetric about mid-width"
+  ]
+}

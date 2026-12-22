@@ -1,0 +1,65 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-030",
+  "provenance": "llm-draft",
+  "prompt": "Bent steel angle with a gusset. 5mm plate bent with a 10mm inside radius, 90 x 90, 60 wide, two M8 each leg.",
+  "type": "L_gusset",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 90
+      },
+      "holes": {
+        "count": 2,
+        "bolt": "M8"
+      }
+    },
+    {
+      "id": "upright",
+      "length": {
+        "nominal": 90
+      },
+      "holes": {
+        "count": 2,
+        "bolt": "M8"
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "upright"
+      ],
+      "angle": {
+        "nominal": 90
+      },
+      "inner_radius": {
+        "nominal": 10
+      }
+    }
+  ],
+  "material": {
+    "name": "steel",
+    "checked": false
+  },
+  "thickness": {
+    "nominal": 5
+  },
+  "width": {
+    "nominal": 60
+  },
+  "gussets": {
+    "count": {
+      "nominal": 1
+    }
+  },
+  "assumptions": [
+    "M8 holes are clearance holes; any ISO 273 series is accepted",
+    "The 10 mm inside radius is stated, so it is checked"
+  ]
+}

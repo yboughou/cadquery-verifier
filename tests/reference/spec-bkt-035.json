@@ -1,0 +1,55 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-035",
+  "provenance": "llm-draft",
+  "prompt": "Weld-on gusset bracket, no holes at all. 60 x 60, 40 wide, 6mm, one gusset.",
+  "type": "L_gusset",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 60
+      },
+      "holes": {
+        "count": 0
+      }
+    },
+    {
+      "id": "upright",
+      "length": {
+        "nominal": 60
+      },
+      "holes": {
+        "count": 0
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "upright"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    }
+  ],
+  "thickness": {
+    "nominal": 6
+  },
+  "width": {
+    "nominal": 40
+  },
+  "gussets": {
+    "count": {
+      "nominal": 1
+    }
+  },
+  "assumptions": [
+    "\"No holes at all\" is a check: hole count = 0 on both legs"
+  ]
+}

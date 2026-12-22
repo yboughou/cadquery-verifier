@@ -1,0 +1,64 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-024",
+  "provenance": "llm-draft",
+  "prompt": "Corner bracket with two gussets. 120 x 120, 150 wide, 6mm, four M10 on each leg in a 2x2 pattern between the gussets.",
+  "type": "L_gusset",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 120
+      },
+      "holes": {
+        "count": 4,
+        "bolt": "M10",
+        "layout": "grid",
+        "rows": 2,
+        "cols": 2
+      }
+    },
+    {
+      "id": "upright",
+      "length": {
+        "nominal": 120
+      },
+      "holes": {
+        "count": 4,
+        "bolt": "M10",
+        "layout": "grid",
+        "rows": 2,
+        "cols": 2
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "upright"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    }
+  ],
+  "thickness": {
+    "nominal": 6
+  },
+  "width": {
+    "nominal": 150
+  },
+  "gussets": {
+    "count": {
+      "nominal": 2
+    }
+  },
+  "assumptions": [
+    "M10 holes are clearance holes; any ISO 273 series is accepted",
+    "\"Between the gussets\" is a placement note; gusset positions are free"
+  ]
+}

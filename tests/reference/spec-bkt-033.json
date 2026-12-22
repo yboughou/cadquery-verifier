@@ -1,0 +1,61 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-033",
+  "provenance": "llm-draft",
+  "prompt": "Two-gusset bracket, gussets at least as thick as the plate. 8mm plate, 150 x 100 (base 150), 120 wide, four M12 on the base in two rows, two M12 on the upright.",
+  "type": "L_gusset",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 150
+      },
+      "holes": {
+        "count": 4,
+        "bolt": "M12"
+      }
+    },
+    {
+      "id": "upright",
+      "length": {
+        "nominal": 100
+      },
+      "holes": {
+        "count": 2,
+        "bolt": "M12"
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "upright"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    }
+  ],
+  "thickness": {
+    "nominal": 8
+  },
+  "width": {
+    "nominal": 120
+  },
+  "gussets": {
+    "count": {
+      "nominal": 2
+    },
+    "thickness": {
+      "min": 8
+    }
+  },
+  "assumptions": [
+    "M12 holes are clearance holes; any ISO 273 series is accepted",
+    "\"In two rows\" doesn't say which direction, so only the count of 4 is checked"
+  ]
+}

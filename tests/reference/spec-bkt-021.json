@@ -1,0 +1,55 @@
+{
+  "spec_version": "1.0",
+  "convention": "1.0",
+  "id": "bkt-021",
+  "provenance": "llm-draft",
+  "prompt": "Angle bracket at least 4mm thick, legs 60, width 30, two M6 on each leg along the leg.",
+  "type": "L",
+  "use": "mounting",
+  "mounting_leg": "base",
+  "legs": [
+    {
+      "id": "base",
+      "length": {
+        "nominal": 60
+      },
+      "holes": {
+        "count": 2,
+        "bolt": "M6",
+        "layout": "row_u"
+      }
+    },
+    {
+      "id": "upright",
+      "length": {
+        "nominal": 60
+      },
+      "holes": {
+        "count": 2,
+        "bolt": "M6",
+        "layout": "row_u"
+      }
+    }
+  ],
+  "bends": [
+    {
+      "legs": [
+        "base",
+        "upright"
+      ],
+      "angle": {
+        "nominal": 90
+      }
+    }
+  ],
+  "thickness": {
+    "min": 4
+  },
+  "width": {
+    "nominal": 30
+  },
+  "assumptions": [
+    "M6 holes are clearance holes; any ISO 273 series is accepted",
+    "\"At least 4 mm\" sets a minimum and no maximum"
+  ]
+}
