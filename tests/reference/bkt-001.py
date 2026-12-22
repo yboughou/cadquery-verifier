@@ -3,15 +3,13 @@ import cadquery as cq
 # Parameters
 flange_l, flange_w, thickness = (60, 40, 3)
 hole_d = 9.0
-hole_clr = 1.3 * hole_d
 gusset_pct = 0.75
 inner_fillet = 3.0
 
-# Hole layout
-hole_x = flange_l - (hole_clr + hole_d / 2)
+# Hole layout: a row along the leg, centred across the width
 hole_points = [
-    (hole_x, flange_w / 4),
-    (hole_x, 3 * flange_w / 4),
+    (20, flange_w / 2),
+    (45, flange_w / 2),
 ]
 
 # Base flange template
