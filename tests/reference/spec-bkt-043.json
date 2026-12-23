@@ -67,8 +67,35 @@
     "nominal": 40
   },
   "assumptions": [
-    "Inside gap 30 mm means the base's outside length is gap + 2t = 36 mm",
-    "M5 and M4 holes are clearance holes; any ISO 273 series is accepted",
-    "\"Lined up\" means the upright holes are coaxial"
+    {"snippet": "lined up", "field": "legs[upright_2].holes.coaxial_with", "kind": "interpretation",
+     "value": "upright_1",
+     "reason": "\"lined up\" is read as sharing one axis"},
+    {"snippet": "around a 30mm wide sensor body", "field": "legs[base].length", "kind": "derived",
+     "value": {"nominal": 36},
+     "rule": "base outside length = inside gap + 2t = 30 + 2 x 3 = 36 mm"},
+    {"snippet": "U-bracket", "field": "bends[*].angle", "kind": "interpretation",
+     "value": {"nominal": 90},
+     "reason": "no angle is given, and this bracket type is square unless the prompt says otherwise"},
+    {"snippet": "one M4 through each upright", "field": "legs[upright_1].holes.diameter", "kind": "standard",
+     "value": {"allowed": [{"nominal": 4.3, "tol": [0, 0.12]}, {"nominal": 4.5, "tol": [0, 0.18]}, {"nominal": 4.8, "tol": [0, 0.3]}]},
+     "rule": "ISO 273 clearance hole for M4, any series (fine, medium or coarse); size tolerance ISO 286 H12, H13 or H14 respectively"},
+    {"snippet": "Two M5 in the base", "field": "legs[base].holes.diameter", "kind": "standard",
+     "value": {"allowed": [{"nominal": 5.3, "tol": [0, 0.12]}, {"nominal": 5.5, "tol": [0, 0.18]}, {"nominal": 5.8, "tol": [0, 0.3]}]},
+     "rule": "ISO 273 clearance hole for M5, any series (fine, medium or coarse); size tolerance ISO 286 H12, H13 or H14 respectively"},
+    {"snippet": "one M4 through each upright", "field": "legs[upright_2].holes.diameter", "kind": "standard",
+     "value": {"allowed": [{"nominal": 4.3, "tol": [0, 0.12]}, {"nominal": 4.5, "tol": [0, 0.18]}, {"nominal": 4.8, "tol": [0, 0.3]}]},
+     "rule": "ISO 273 clearance hole for M4, any series (fine, medium or coarse); size tolerance ISO 286 H12, H13 or H14 respectively"},
+    {"snippet": "one M4 through each upright", "field": "legs[upright_1].holes.positions", "kind": "free",
+     "reason": "no hole positions given"},
+    {"snippet": "Two M5 in the base", "field": "legs[base].holes.positions", "kind": "free",
+     "reason": "no hole positions given"},
+    {"snippet": "one M4 through each upright", "field": "legs[upright_2].holes.positions", "kind": "free",
+     "reason": "only the shared axis is checked; exact positions aren't given"},
+    {"snippet": "U-bracket", "field": "construction", "kind": "free",
+     "reason": "the prompt doesn't say whether the bracket is bent or welded"},
+    {"snippet": "U-bracket", "field": "bends[*].inner_radius", "kind": "free",
+     "reason": "no inside radius given"},
+    {"snippet": "3mm plate", "field": "material", "kind": "free",
+     "reason": "no material given"}
   ]
 }

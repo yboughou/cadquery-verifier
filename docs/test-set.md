@@ -13,7 +13,7 @@
 
 U and Z (v1.1 types) make up 8 of the 50, within the limit of 10 in conventions section 16.
 
-**Provenance.** 47 specs are marked `"provenance": "llm-draft"`: Claude drafted them. Review each one and change it to `"reviewed"`. Rewrite a good share of the prompts in your own words before running baselines, because Claude is one of the models being tested and a test set written in its own style can flatter it. Report the split in the baseline README.
+**Provenance.** 39 specs are marked `"provenance": "llm-draft"`: Claude drafted them. Review each one and change it to `"reviewed"`. Rewrite a good share of the prompts in your own words before running baselines, because Claude is one of the models being tested and a test set written in its own style can flatter it. Report the split in the baseline README.
 
 **Buildable.** Every spec was checked against the design rules in conventions section 11: for each leg, at least one hole layout exists that meets edge distance, spacing and bend clearance, and keeps washers clear of the gussets. No prompt is impossible to satisfy.
 
@@ -30,7 +30,7 @@ U and Z (v1.1 types) make up 8 of the 50, within the limit of 10 in conventions 
 | bkt-009 | `L` | support | Small L bracket for a shelf, 40 x 40mm, 20mm wide, 2mm thick, one M4 hole on each leg. | Small part; support use |
 | bkt-010 | `L` | mounting | Angle bracket 75 x 75 x 50 wide, 5mm steel, two M10 holes on each leg in a line along the leg. | Row along the leg |
 | bkt-011 | `L` | mounting | I need a bracket to mount a relay box to a cabinet wall. L shape, legs about 60 and 40, 1.5mm aluminium, 50 wide. Two M5 on the long leg side by side, one M5 on the short leg in the middle. | Which leg is the base; side by side vs centred |
-| bkt-012 | `L` | mounting | 2 x 2 inch angle bracket, 1.5 inch wide, 3/16 thick, one M6 hole per leg | All-imperial dimensions |
+| bkt-012 | `L` | mounting | 2 x 2 inch angle bracket, 1.5 inch wide, 3/16 inch thick, one M6 hole per leg | All-imperial dimensions |
 | bkt-013 | `L` | cantilever | Cantilever bracket to hold a 2kg flow sensor out from a wall. The arm should stick out 100mm, wall leg 60mm, 40 wide, 4mm plate. Two M8 into the wall one above the other, one M6 on the arm near the end to hang the sensor from. | Cantilever: wall leg is the base; vague hole position |
 | bkt-014 | `L` | mounting | Angle bracket, no holes on the upright, I'll weld that side. Base has four M6 holes in a 2x2 grid. Legs 80 x 50 (80 is the base), 60 wide, 3mm. | Hole count = 0 on one leg; grid |
 | bkt-015 | `L` | mounting | Stainless L bracket for a wet area, 316, 2.5mm, 50x50 legs, 25 wide, single M6 each leg. | Material stated, not checked |

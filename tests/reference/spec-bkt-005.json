@@ -48,7 +48,14 @@
     "nominal": 100
   },
   "assumptions": [
-    "M5 holes are clearance holes; any ISO 273 series is accepted",
-    "\"10 mm in from each edge\" fixes all four centres"
+    {"snippet": "150mm by 100mm", "field": "legs[base].length", "kind": "interpretation",
+     "value": {"nominal": 150},
+     "reason": "the first, longer dimension is the length (along X); the second is the width"},
+    {"snippet": "10mm in from each edge", "field": "legs[base].holes.positions", "kind": "derived",
+     "value": [{"u": 10, "v": 10}, {"u": 140, "v": 10}, {"u": 10, "v": 90}, {"u": 140, "v": 90}],
+     "rule": "edge to hole centre = 10 mm, so u = 10 or 150 - 10, and v = 10 or 100 - 10"},
+    {"snippet": "M5 holes in each corner", "field": "legs[base].holes.diameter", "kind": "standard",
+     "value": {"allowed": [{"nominal": 5.3, "tol": [0, 0.12]}, {"nominal": 5.5, "tol": [0, 0.18]}, {"nominal": 5.8, "tol": [0, 0.3]}]},
+     "rule": "ISO 273 clearance hole for M5, any series (fine, medium or coarse); size tolerance ISO 286 H12, H13 or H14 respectively"}
   ]
 }

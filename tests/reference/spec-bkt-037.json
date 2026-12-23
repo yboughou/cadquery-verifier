@@ -47,7 +47,24 @@
     "nominal": 40
   },
   "assumptions": [
-    "M6 holes are clearance holes; any ISO 273 series is accepted",
-    "\"Opened out to 135 degrees\" is the included angle"
+    {"snippet": "Legs 60, 40 wide", "field": "units", "kind": "unit",
+     "value": "mm",
+     "rule": "a dimension given without a unit is in millimetres"},
+    {"snippet": "opened out to 135 degrees", "field": "bends[0].angle", "kind": "interpretation",
+     "value": {"nominal": 135},
+     "reason": "\"opened out\" from square means the included angle is 135 degrees"},
+    {"snippet": "one M6 each leg", "field": "legs[*].holes.diameter", "kind": "standard",
+     "value": {"allowed": [{"nominal": 6.4, "tol": [0, 0.15]}, {"nominal": 6.6, "tol": [0, 0.22]}, {"nominal": 7.0, "tol": [0, 0.36]}]},
+     "rule": "ISO 273 clearance hole for M6, any series (fine, medium or coarse); size tolerance ISO 286 H12, H13 or H14 respectively"},
+    {"snippet": "one M6 each leg", "field": "legs[*].holes.positions", "kind": "free",
+     "reason": "no hole positions given"},
+    {"snippet": "Angle bracket", "field": "construction", "kind": "free",
+     "reason": "the prompt doesn't say whether the bracket is bent or welded"},
+    {"snippet": "Angle bracket", "field": "bends[0].inner_radius", "kind": "free",
+     "reason": "no inside radius given"},
+    {"snippet": "Angle bracket", "field": "gussets", "kind": "free",
+     "reason": "the prompt neither asks for a gusset nor rules one out"},
+    {"snippet": "3mm", "field": "material", "kind": "free",
+     "reason": "no material given"}
   ]
 }

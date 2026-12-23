@@ -72,9 +72,32 @@
     "nominal": 50
   },
   "assumptions": [
-    "Inside gap 30 mm means the base's outside length is gap + 2t = 36 mm",
-    "M8 holes are clearance holes; any ISO 273 series is accepted",
-    "The pin hole is given as a diameter, so ISO 2768-m applies",
-    "\"Lined up\" means the pin holes are coaxial"
+    {"snippet": "50 wide, lugs 50 tall", "field": "units", "kind": "unit",
+     "value": "mm",
+     "rule": "a dimension given without a unit is in millimetres"},
+    {"snippet": "lined up", "field": "legs[upright_2].holes.coaxial_with", "kind": "interpretation",
+     "value": "upright_1",
+     "reason": "\"lined up\" is read as sharing one axis"},
+    {"snippet": "30mm gap between the lugs", "field": "legs[base].length", "kind": "derived",
+     "value": {"nominal": 36},
+     "rule": "base outside length = inside gap + 2t = 30 + 2 x 3 = 36 mm"},
+    {"snippet": "Clevis style U bracket", "field": "bends[*].angle", "kind": "interpretation",
+     "value": {"nominal": 90},
+     "reason": "no angle is given, and this bracket type is square unless the prompt says otherwise"},
+    {"snippet": "two M8 in the base across the width", "field": "legs[base].holes.diameter", "kind": "standard",
+     "value": {"allowed": [{"nominal": 8.4, "tol": [0, 0.15]}, {"nominal": 9.0, "tol": [0, 0.22]}, {"nominal": 10.0, "tol": [0, 0.36]}]},
+     "rule": "ISO 273 clearance hole for M8, any series (fine, medium or coarse); size tolerance ISO 286 H12, H13 or H14 respectively"},
+    {"snippet": "a 12.5mm hole through both lugs", "field": "legs[upright_1].holes.positions", "kind": "free",
+     "reason": "no hole positions given"},
+    {"snippet": "two M8 in the base across the width", "field": "legs[base].holes.positions", "kind": "free",
+     "reason": "only the row across the width is checked; exact positions aren't given"},
+    {"snippet": "a 12.5mm hole through both lugs", "field": "legs[upright_2].holes.positions", "kind": "free",
+     "reason": "only the shared axis is checked; exact positions aren't given"},
+    {"snippet": "Clevis style U bracket", "field": "construction", "kind": "free",
+     "reason": "the prompt doesn't say whether the bracket is bent or welded"},
+    {"snippet": "Clevis style U bracket", "field": "bends[*].inner_radius", "kind": "free",
+     "reason": "no inside radius given"},
+    {"snippet": "3mm plate", "field": "material", "kind": "free",
+     "reason": "no material given"}
   ]
 }

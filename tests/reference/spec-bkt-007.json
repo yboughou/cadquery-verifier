@@ -22,6 +22,10 @@
     }
   ],
   "bends": [],
+  "material": {
+    "name": "steel",
+    "checked": false
+  },
   "thickness": {
     "nominal": 6
   },
@@ -29,7 +33,16 @@
     "nominal": 80
   },
   "assumptions": [
-    "M10 holes are clearance holes; any ISO 273 series is accepted",
-    "Dimensions represented in millimetres"
+    {"snippet": "120 x 80 x 6", "field": "units", "kind": "unit",
+     "value": "mm",
+     "rule": "a dimension given without a unit is in millimetres"},
+    {"snippet": "120 x 80 x 6", "field": "legs[base].length", "kind": "interpretation",
+     "value": {"nominal": 120},
+     "reason": "the dimensions are read in the order length x width x thickness"},
+    {"snippet": "2x2 pattern of M10 holes", "field": "legs[base].holes.diameter", "kind": "standard",
+     "value": {"allowed": [{"nominal": 10.5, "tol": [0, 0.18]}, {"nominal": 11.0, "tol": [0, 0.27]}, {"nominal": 12.0, "tol": [0, 0.43]}]},
+     "rule": "ISO 273 clearance hole for M10, any series (fine, medium or coarse); size tolerance ISO 286 H12, H13 or H14 respectively"},
+    {"snippet": "2x2 pattern of M10 holes", "field": "legs[base].holes.positions", "kind": "free",
+     "reason": "only the 2x2 grid is checked; exact positions aren't given"}
   ]
 }

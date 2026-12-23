@@ -7,6 +7,7 @@
   "type": "L_angled",
   "use": "mounting",
   "mounting_leg": "base",
+  "construction": "bent",
   "legs": [
     {
       "id": "base",
@@ -51,7 +52,28 @@
     "nominal": 40
   },
   "assumptions": [
-    "M5 and M4 holes are clearance holes; any ISO 273 series is accepted",
-    "\"60 x 40\" is base length 60 by width 40; the tab shares the 40 mm width"
+    {"snippet": "60 x 40", "field": "units", "kind": "unit",
+     "value": "mm",
+     "rule": "a dimension given without a unit is in millimetres"},
+    {"snippet": "50 long", "field": "units", "kind": "unit",
+     "value": "mm",
+     "rule": "a dimension given without a unit is in millimetres"},
+    {"snippet": "flat base 60 x 40", "field": "width", "kind": "interpretation",
+     "value": {"nominal": 40},
+     "reason": "read as base length x width; the tab shares the 40 mm width"},
+    {"snippet": "two M5", "field": "legs[base].holes.diameter", "kind": "standard",
+     "value": {"allowed": [{"nominal": 5.3, "tol": [0, 0.12]}, {"nominal": 5.5, "tol": [0, 0.18]}, {"nominal": 5.8, "tol": [0, 0.3]}]},
+     "rule": "ISO 273 clearance hole for M5, any series (fine, medium or coarse); size tolerance ISO 286 H12, H13 or H14 respectively"},
+    {"snippet": "one M4 for the sensor", "field": "legs[upright].holes.diameter", "kind": "standard",
+     "value": {"allowed": [{"nominal": 4.3, "tol": [0, 0.12]}, {"nominal": 4.5, "tol": [0, 0.18]}, {"nominal": 4.8, "tol": [0, 0.3]}]},
+     "rule": "ISO 273 clearance hole for M4, any series (fine, medium or coarse); size tolerance ISO 286 H12, H13 or H14 respectively"},
+    {"snippet": "two M5", "field": "legs[base].holes.positions", "kind": "free",
+     "reason": "no hole positions given"},
+    {"snippet": "one M4 for the sensor", "field": "legs[upright].holes.positions", "kind": "free",
+     "reason": "no hole positions given"},
+    {"snippet": "Sensor mount", "field": "bends[0].inner_radius", "kind": "free",
+     "reason": "no inside radius given"},
+    {"snippet": "Sensor mount", "field": "gussets", "kind": "free",
+     "reason": "the prompt neither asks for a gusset nor rules one out"}
   ]
 }

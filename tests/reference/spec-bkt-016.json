@@ -53,8 +53,35 @@
     "nominal": 40
   },
   "assumptions": [
-    "Slot width is the M8 clearance diameter (any ISO 273 series)",
-    "+/-10 mm of adjustment is 20 mm of travel",
-    "M6 holes are clearance holes; any ISO 273 series is accepted"
+    {"snippet": "Base 80, upright 60, 40 wide", "field": "units", "kind": "unit",
+     "value": "mm",
+     "rule": "a dimension given without a unit is in millimetres"},
+    {"snippet": "20mm travel, centred", "field": "legs[base].slots.symmetric_v", "kind": "interpretation",
+     "value": true,
+     "reason": "\"centred\" is read as centred across the width"},
+    {"snippet": "two M6 holes side by side", "field": "legs[upright].holes.layout", "kind": "interpretation",
+     "value": "row_v",
+     "reason": "\"side by side\" is read as a row across the width"},
+    {"snippet": "L bracket", "field": "bends[0].angle", "kind": "interpretation",
+     "value": {"nominal": 90},
+     "reason": "no angle is given, and this bracket type is square unless the prompt says otherwise"},
+    {"snippet": "one M8 slot along the base", "field": "legs[base].slots.width", "kind": "standard",
+     "value": {"allowed": [{"nominal": 8.4, "tol": [0, 0.15]}, {"nominal": 9.0, "tol": [0, 0.22]}, {"nominal": 10.0, "tol": [0, 0.36]}]},
+     "rule": "ISO 273 clearance hole for M8, any series (fine, medium or coarse); size tolerance ISO 286 H12, H13 or H14 respectively; the slot width equals the hole diameter"},
+    {"snippet": "two M6 holes side by side", "field": "legs[upright].holes.diameter", "kind": "standard",
+     "value": {"allowed": [{"nominal": 6.4, "tol": [0, 0.15]}, {"nominal": 6.6, "tol": [0, 0.22]}, {"nominal": 7.0, "tol": [0, 0.36]}]},
+     "rule": "ISO 273 clearance hole for M6, any series (fine, medium or coarse); size tolerance ISO 286 H12, H13 or H14 respectively"},
+    {"snippet": "one M8 slot along the base", "field": "legs[base].slots.positions", "kind": "free",
+     "reason": "only centring across the width is checked; exact positions aren't given"},
+    {"snippet": "two M6 holes side by side", "field": "legs[upright].holes.positions", "kind": "free",
+     "reason": "only the row across the width is checked; exact positions aren't given"},
+    {"snippet": "L bracket", "field": "construction", "kind": "free",
+     "reason": "the prompt doesn't say whether the bracket is bent or welded"},
+    {"snippet": "L bracket", "field": "bends[0].inner_radius", "kind": "free",
+     "reason": "no inside radius given"},
+    {"snippet": "L bracket", "field": "gussets", "kind": "free",
+     "reason": "the prompt neither asks for a gusset nor rules one out"},
+    {"snippet": "4mm", "field": "material", "kind": "free",
+     "reason": "no material given"}
   ]
 }

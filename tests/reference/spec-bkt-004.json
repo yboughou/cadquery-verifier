@@ -30,7 +30,19 @@
     "nominal": 40
   },
   "assumptions": [
-    "M6 holes are clearance holes; any ISO 273 series is accepted",
-    "\"Two each end\" gives 4 holes; their exact layout is free"
+    {"snippet": "100 x 40", "field": "units", "kind": "unit",
+     "value": "mm",
+     "rule": "a dimension given without a unit is in millimetres"},
+    {"snippet": "two M6 holes each end", "field": "legs[base].holes.count", "kind": "derived",
+     "value": 4,
+     "rule": "2 holes per end x 2 ends = 4"},
+    {"snippet": "100 x 40", "field": "legs[base].length", "kind": "interpretation",
+     "value": {"nominal": 100},
+     "reason": "the first, longer dimension is the length (along X); the second is the width"},
+    {"snippet": "two M6 holes each end", "field": "legs[base].holes.diameter", "kind": "standard",
+     "value": {"allowed": [{"nominal": 6.4, "tol": [0, 0.15]}, {"nominal": 6.6, "tol": [0, 0.22]}, {"nominal": 7.0, "tol": [0, 0.36]}]},
+     "rule": "ISO 273 clearance hole for M6, any series (fine, medium or coarse); size tolerance ISO 286 H12, H13 or H14 respectively"},
+    {"snippet": "two M6 holes each end", "field": "legs[base].holes.positions", "kind": "free",
+     "reason": "no hole positions given"}
   ]
 }

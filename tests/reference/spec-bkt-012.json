@@ -40,13 +40,36 @@
     }
   ],
   "thickness": {
-    "nominal": 4.76
+    "nominal": 4.7625
   },
   "width": {
     "nominal": 38.1
   },
   "assumptions": [
-    "M6 holes are clearance holes; any ISO 273 series is accepted",
-    "Inches converted exactly: 50.8, 38.1 and 4.76 mm"
+    {"snippet": "2 x 2 inch", "field": "legs[*].length", "kind": "unit",
+     "value": {"nominal": 50.8},
+     "rule": "1 in = 25.4 mm exactly, so 2 in = 50.8 mm"},
+    {"snippet": "1.5 inch wide", "field": "width", "kind": "unit",
+     "value": {"nominal": 38.1},
+     "rule": "1 in = 25.4 mm exactly, so 1.5 in = 38.1 mm"},
+    {"snippet": "3/16 inch thick", "field": "thickness", "kind": "unit",
+     "value": {"nominal": 4.7625},
+     "rule": "1 in = 25.4 mm exactly, so 3/16 in = 4.7625 mm"},
+    {"snippet": "angle bracket", "field": "bends[0].angle", "kind": "interpretation",
+     "value": {"nominal": 90},
+     "reason": "no angle is given, and this bracket type is square unless the prompt says otherwise"},
+    {"snippet": "one M6 hole per leg", "field": "legs[*].holes.diameter", "kind": "standard",
+     "value": {"allowed": [{"nominal": 6.4, "tol": [0, 0.15]}, {"nominal": 6.6, "tol": [0, 0.22]}, {"nominal": 7.0, "tol": [0, 0.36]}]},
+     "rule": "ISO 273 clearance hole for M6, any series (fine, medium or coarse); size tolerance ISO 286 H12, H13 or H14 respectively"},
+    {"snippet": "one M6 hole per leg", "field": "legs[*].holes.positions", "kind": "free",
+     "reason": "no hole positions given"},
+    {"snippet": "angle bracket", "field": "construction", "kind": "free",
+     "reason": "the prompt doesn't say whether the bracket is bent or welded"},
+    {"snippet": "angle bracket", "field": "bends[0].inner_radius", "kind": "free",
+     "reason": "no inside radius given"},
+    {"snippet": "angle bracket", "field": "gussets", "kind": "free",
+     "reason": "the prompt neither asks for a gusset nor rules one out"},
+    {"snippet": "3/16 inch thick", "field": "material", "kind": "free",
+     "reason": "no material given"}
   ]
 }

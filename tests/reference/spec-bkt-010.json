@@ -52,7 +52,22 @@
     "nominal": 50
   },
   "assumptions": [
-    "M10 holes are clearance holes; any ISO 273 series is accepted",
-    "\"Angle bracket\" with no angle given means 90 degrees"
+    {"snippet": "75 x 75 x 50 wide", "field": "units", "kind": "unit",
+     "value": "mm",
+     "rule": "a dimension given without a unit is in millimetres"},
+    {"snippet": "Angle bracket", "field": "bends[0].angle", "kind": "interpretation",
+     "value": {"nominal": 90},
+     "reason": "no angle is given, and this bracket type is square unless the prompt says otherwise"},
+    {"snippet": "two M10 holes on each leg in a line along the leg", "field": "legs[*].holes.diameter", "kind": "standard",
+     "value": {"allowed": [{"nominal": 10.5, "tol": [0, 0.18]}, {"nominal": 11.0, "tol": [0, 0.27]}, {"nominal": 12.0, "tol": [0, 0.43]}]},
+     "rule": "ISO 273 clearance hole for M10, any series (fine, medium or coarse); size tolerance ISO 286 H12, H13 or H14 respectively"},
+    {"snippet": "two M10 holes on each leg in a line along the leg", "field": "legs[*].holes.positions", "kind": "free",
+     "reason": "only the row along the leg is checked; exact positions aren't given"},
+    {"snippet": "Angle bracket", "field": "construction", "kind": "free",
+     "reason": "the prompt doesn't say whether the bracket is bent or welded"},
+    {"snippet": "Angle bracket", "field": "bends[0].inner_radius", "kind": "free",
+     "reason": "no inside radius given"},
+    {"snippet": "Angle bracket", "field": "gussets", "kind": "free",
+     "reason": "the prompt neither asks for a gusset nor rules one out"}
   ]
 }

@@ -49,7 +49,27 @@
     "nominal": 60
   },
   "assumptions": [
-    "M6 holes are clearance holes; any ISO 273 series is accepted",
-    "\"No holes on the upright\" is a check: upright hole count = 0"
+    {"snippet": "80 x 50", "field": "units", "kind": "unit",
+     "value": "mm",
+     "rule": "a dimension given without a unit is in millimetres"},
+    {"snippet": "60 wide", "field": "units", "kind": "unit",
+     "value": "mm",
+     "rule": "a dimension given without a unit is in millimetres"},
+    {"snippet": "Angle bracket", "field": "bends[0].angle", "kind": "interpretation",
+     "value": {"nominal": 90},
+     "reason": "no angle is given, and this bracket type is square unless the prompt says otherwise"},
+    {"snippet": "four M6 holes in a 2x2 grid", "field": "legs[base].holes.diameter", "kind": "standard",
+     "value": {"allowed": [{"nominal": 6.4, "tol": [0, 0.15]}, {"nominal": 6.6, "tol": [0, 0.22]}, {"nominal": 7.0, "tol": [0, 0.36]}]},
+     "rule": "ISO 273 clearance hole for M6, any series (fine, medium or coarse); size tolerance ISO 286 H12, H13 or H14 respectively"},
+    {"snippet": "four M6 holes in a 2x2 grid", "field": "legs[base].holes.positions", "kind": "free",
+     "reason": "only the 2x2 grid is checked; exact positions aren't given"},
+    {"snippet": "I'll weld that side", "field": "construction", "kind": "free",
+     "reason": "the weld fixes the bracket to something else; it doesn't say how the bracket itself is made"},
+    {"snippet": "Angle bracket", "field": "bends[0].inner_radius", "kind": "free",
+     "reason": "no inside radius given"},
+    {"snippet": "Angle bracket", "field": "gussets", "kind": "free",
+     "reason": "the prompt neither asks for a gusset nor rules one out"},
+    {"snippet": "3mm", "field": "material", "kind": "free",
+     "reason": "no material given"}
   ]
 }

@@ -50,6 +50,23 @@
     }
   },
   "assumptions": [
-    "\"No holes at all\" is a check: hole count = 0 on both legs"
+    {"snippet": "60 x 60, 40 wide", "field": "units", "kind": "unit",
+     "value": "mm",
+     "rule": "a dimension given without a unit is in millimetres"},
+    {"snippet": "Weld-on gusset bracket", "field": "bends[0].angle", "kind": "interpretation",
+     "value": {"nominal": 90},
+     "reason": "no angle is given, and this bracket type is square unless the prompt says otherwise"},
+    {"snippet": "Weld-on", "field": "construction", "kind": "free",
+     "reason": "\"weld-on\" says how the bracket is attached, not how it is made"},
+    {"snippet": "Weld-on gusset bracket", "field": "bends[0].inner_radius", "kind": "free",
+     "reason": "no inside radius given"},
+    {"snippet": "one gusset", "field": "gussets.thickness", "kind": "free",
+     "reason": "no gusset thickness given"},
+    {"snippet": "one gusset", "field": "gussets.size", "kind": "free",
+     "reason": "no gusset leg lengths (a, b) given"},
+    {"snippet": "one gusset", "field": "gussets.positions", "kind": "free",
+     "reason": "no gusset position given"},
+    {"snippet": "6mm", "field": "material", "kind": "free",
+     "reason": "no material given"}
   ]
 }

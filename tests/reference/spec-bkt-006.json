@@ -22,14 +22,27 @@
   ],
   "bends": [],
   "thickness": {
-    "nominal": 3.17
+    "nominal": 3.175
   },
   "width": {
     "nominal": 25.4
   },
   "assumptions": [
-    "M5 holes are clearance holes; any ISO 273 series is accepted",
-    "\"About 6 inches\" is 152.4 mm +/-10%",
-    "1 in = 25.4 mm and 1/8 in = 3.175 mm; a 3 mm plate is outside tolerance"
+    {"snippet": "about 6 inches long", "field": "legs[base].length", "kind": "vague",
+     "value": {"min": 137.16, "max": 167.64},
+     "rule": "6 in = 152.4 mm; vague size: stated value ±10%"},
+    {"snippet": "1 inch wide", "field": "width", "kind": "unit",
+     "value": {"nominal": 25.4},
+     "rule": "1 in = 25.4 mm exactly, so 1 in = 25.4 mm"},
+    {"snippet": "1/8 in thick", "field": "thickness", "kind": "unit",
+     "value": {"nominal": 3.175},
+     "rule": "1 in = 25.4 mm exactly, so 1/8 in = 3.175 mm"},
+    {"snippet": "three M5 holes in a line along the length", "field": "legs[base].holes.diameter", "kind": "standard",
+     "value": {"allowed": [{"nominal": 5.3, "tol": [0, 0.12]}, {"nominal": 5.5, "tol": [0, 0.18]}, {"nominal": 5.8, "tol": [0, 0.3]}]},
+     "rule": "ISO 273 clearance hole for M5, any series (fine, medium or coarse); size tolerance ISO 286 H12, H13 or H14 respectively"},
+    {"snippet": "three M5 holes in a line along the length", "field": "legs[base].holes.positions", "kind": "free",
+     "reason": "only the row along the leg is checked; exact positions aren't given"},
+    {"snippet": "simple flat bracket", "field": "material", "kind": "free",
+     "reason": "no material given"}
   ]
 }

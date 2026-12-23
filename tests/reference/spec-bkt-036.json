@@ -56,7 +56,27 @@
     "symmetric_v": true
   },
   "assumptions": [
-    "M8 holes are clearance holes; any ISO 273 series is accepted",
-    "\"Keep them clear of the gusset\" is a design-rule concern, not a spec check"
+    {"snippet": "80 x 80, 70 wide", "field": "units", "kind": "unit",
+     "value": "mm",
+     "rule": "a dimension given without a unit is in millimetres"},
+    {"snippet": "a 6mm gusset in the middle", "field": "gussets.symmetric_v", "kind": "interpretation",
+     "value": true,
+     "reason": "\"in the middle\" is read as centred on mid-width"},
+    {"snippet": "Gusseted angle", "field": "bends[0].angle", "kind": "interpretation",
+     "value": {"nominal": 90},
+     "reason": "no angle is given, and this bracket type is square unless the prompt says otherwise"},
+    {"snippet": "M8 holes, two per leg", "field": "legs[*].holes.diameter", "kind": "standard",
+     "value": {"allowed": [{"nominal": 8.4, "tol": [0, 0.15]}, {"nominal": 9.0, "tol": [0, 0.22]}, {"nominal": 10.0, "tol": [0, 0.36]}]},
+     "rule": "ISO 273 clearance hole for M8, any series (fine, medium or coarse); size tolerance ISO 286 H12, H13 or H14 respectively"},
+    {"snippet": "keep them clear of the gusset", "field": "legs[*].holes.positions", "kind": "free",
+     "reason": "no positions given; clearance to the gusset is a design rule, not a spec check"},
+    {"snippet": "Gusseted angle", "field": "construction", "kind": "free",
+     "reason": "the prompt doesn't say whether the bracket is bent or welded"},
+    {"snippet": "Gusseted angle", "field": "bends[0].inner_radius", "kind": "free",
+     "reason": "no inside radius given"},
+    {"snippet": "6mm gusset in the middle", "field": "gussets.size", "kind": "free",
+     "reason": "no gusset leg lengths (a, b) given"},
+    {"snippet": "4mm plate", "field": "material", "kind": "free",
+     "reason": "no material given"}
   ]
 }

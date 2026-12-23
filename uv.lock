@@ -268,13 +268,13 @@ dependencies = [
     { name = "cadquery" },
     { name = "jsonschema" },
     { name = "numpy" },
-    { name = "ocp-vscode" },
 ]
 
 [package.dev-dependencies]
 dev = [
     { name = "hypothesis" },
     { name = "ipykernel" },
+    { name = "ocp-vscode" },
     { name = "pytest" },
 ]
 
@@ -283,13 +283,13 @@ requires-dist = [
     { name = "cadquery", specifier = ">=2.8.0" },
     { name = "jsonschema", specifier = ">=4.26.0" },
     { name = "numpy", specifier = ">=2.5.5" },
-    { name = "ocp-vscode", specifier = ">=4.4.0" },
 ]
 
 [package.metadata.requires-dev]
 dev = [
     { name = "hypothesis", specifier = ">=6.170.28" },
     { name = "ipykernel", specifier = ">=7.4.0" },
+    { name = "ocp-vscode", specifier = ">=4.4.0" },
     { name = "pytest", specifier = ">=9.2.0" },
 ]
 

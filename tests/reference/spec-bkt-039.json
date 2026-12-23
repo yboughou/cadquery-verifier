@@ -7,6 +7,7 @@
   "type": "L_angled",
   "use": "mounting",
   "mounting_leg": "base",
+  "construction": "bent",
   "legs": [
     {
       "id": "base",
@@ -48,7 +49,24 @@
     "nominal": 50
   },
   "assumptions": [
-    "M8 holes are clearance holes; any ISO 273 series is accepted",
-    "The sloped leg is the upright"
+    {"snippet": "Base 80, sloped leg 60, 50 wide", "field": "units", "kind": "unit",
+     "value": "mm",
+     "rule": "a dimension given without a unit is in millimetres"},
+    {"snippet": "Two M8 on the base across the width", "field": "legs[base].holes.diameter", "kind": "standard",
+     "value": {"allowed": [{"nominal": 8.4, "tol": [0, 0.15]}, {"nominal": 9.0, "tol": [0, 0.22]}, {"nominal": 10.0, "tol": [0, 0.36]}]},
+     "rule": "ISO 273 clearance hole for M8, any series (fine, medium or coarse); size tolerance ISO 286 H12, H13 or H14 respectively"},
+    {"snippet": "one M8 on the sloped leg", "field": "legs[upright].holes.diameter", "kind": "standard",
+     "value": {"allowed": [{"nominal": 8.4, "tol": [0, 0.15]}, {"nominal": 9.0, "tol": [0, 0.22]}, {"nominal": 10.0, "tol": [0, 0.36]}]},
+     "rule": "ISO 273 clearance hole for M8, any series (fine, medium or coarse); size tolerance ISO 286 H12, H13 or H14 respectively"},
+    {"snippet": "Two M8 on the base across the width", "field": "legs[base].holes.positions", "kind": "free",
+     "reason": "only the row across the width is checked; exact positions aren't given"},
+    {"snippet": "one M8 on the sloped leg", "field": "legs[upright].holes.positions", "kind": "free",
+     "reason": "no hole positions given"},
+    {"snippet": "Bracket bent to 120 degrees", "field": "bends[0].inner_radius", "kind": "free",
+     "reason": "no inside radius given"},
+    {"snippet": "Bracket bent to 120 degrees", "field": "gussets", "kind": "free",
+     "reason": "the prompt neither asks for a gusset nor rules one out"},
+    {"snippet": "5mm", "field": "material", "kind": "free",
+     "reason": "no material given"}
   ]
 }

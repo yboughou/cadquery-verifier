@@ -7,6 +7,7 @@
   "type": "L_gusset",
   "use": "mounting",
   "mounting_leg": "base",
+  "construction": "bent",
   "legs": [
     {
       "id": "base",
@@ -59,7 +60,22 @@
     }
   },
   "assumptions": [
-    "M8 holes are clearance holes; any ISO 273 series is accepted",
-    "The 10 mm inside radius is stated, so it is checked"
+    {"snippet": "90 x 90, 60 wide", "field": "units", "kind": "unit",
+     "value": "mm",
+     "rule": "a dimension given without a unit is in millimetres"},
+    {"snippet": "Bent steel angle", "field": "bends[0].angle", "kind": "interpretation",
+     "value": {"nominal": 90},
+     "reason": "no angle is given, and this bracket type is square unless the prompt says otherwise"},
+    {"snippet": "two M8 each leg", "field": "legs[*].holes.diameter", "kind": "standard",
+     "value": {"allowed": [{"nominal": 8.4, "tol": [0, 0.15]}, {"nominal": 9.0, "tol": [0, 0.22]}, {"nominal": 10.0, "tol": [0, 0.36]}]},
+     "rule": "ISO 273 clearance hole for M8, any series (fine, medium or coarse); size tolerance ISO 286 H12, H13 or H14 respectively"},
+    {"snippet": "two M8 each leg", "field": "legs[*].holes.positions", "kind": "free",
+     "reason": "no hole positions given"},
+    {"snippet": "with a gusset", "field": "gussets.thickness", "kind": "free",
+     "reason": "no gusset thickness given"},
+    {"snippet": "with a gusset", "field": "gussets.size", "kind": "free",
+     "reason": "no gusset leg lengths (a, b) given"},
+    {"snippet": "with a gusset", "field": "gussets.positions", "kind": "free",
+     "reason": "no gusset position given"}
   ]
 }

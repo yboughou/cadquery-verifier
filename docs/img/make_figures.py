@@ -69,7 +69,7 @@ def circle(cx, cy, r, fill="none", stroke=LINE, sw=1.0, dash=None):
 
 
 def box_label(x, y, s, col=DATUM):
-    return rect(x - 11, y - 11, 22, 22, fill="#FFFFFF", stroke=col, sw=1.2, rx=2) + text(x, y + 5, s, "d", "middle", fill=col)
+    return rect(x - 11, y - 11, 22, 22, fill="#FFFFFF", stroke=col, sw=1.2, rx=2) + text(x, y + 5, s, "d", "middle", style=f"fill:{col}")
 
 
 # ---------- isometric helpers ----------
@@ -275,6 +275,59 @@ def fig_datums():
             (lambda x, y: circle(x, y, 5, "#FFFFFF", INK, 1.5), "O (origin): where A, B and C meet, the virtual sharp at side C")]
     g += rect(20, 410, 640, 122, "#F8F8F6", "#E5E4DF", 1, 8) + legend_rows(36, 434, rows)
     svg("datums", 680, 545, g)
+
+
+def fig_datums_types():
+    W, t, BLUE = 40, 4, "#185FA5"
+    g = f'<defs><marker id="aru" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="{BLUE}"/></marker></defs>'
+
+    def panel(ox, oy, x0, L, H, body, marks, title, sub, cx):
+        iso, h, out = Iso(ox, oy, 2.1), H + 8, ""
+        P = iso.p
+        out += poly([P(x0, -8, 0), P(L + 10, -8, 0), P(L + 10, W + 8, 0), P(x0, W + 8, 0)], DATUM, DATUM, 0.8, 0.12)
+        out += poly([P(0, -8, -6), P(0, W + 8, -6), P(0, W + 8, h), P(0, -8, h)], ACCENT, ACCENT, 0.8, 0.14)
+        for a, b, c, d in body:
+            out += iso.box(a, b, 0, W, c, d)
+        out += poly([P(x0, 0, -6), P(L + 10, 0, -6), P(L + 10, 0, h), P(x0, 0, h)], OK, OK, 0.8, 0.08)
+        for q, n, dx, dy in [((L + 26, 0, 0), "x", 9, 9), ((0, W + 26, 0), "y", 9, 1), ((0, 0, H + (44 if x0 < -20 else 30)), "z", 0, -8)]:
+            e = P(*q)
+            out += iso.seg((0, 0, 0), q, INK, 1.1, arrow="end") + text(e[0] + dx, e[1] + dy, n, "h", "middle")
+        o = P(0, 0, 0)
+        out += circle(o[0], o[1], 4.5, "#FFFFFF", INK, 1.5)
+        # u of each leg: dot at u = 0, arrow in the direction of increasing u
+        for a, b, lab, dx, dy, anchor in marks:
+            p1, p2 = P(*a), P(*b)
+            out += line(p1[0], p1[1], p2[0], p2[1], BLUE, 2).replace("/>", ' marker-end="url(#aru)"/>') + circle(p1[0], p1[1], 3.2, BLUE, BLUE)
+            for k, l in enumerate(lab):
+                out += text((p1[0] + p2[0]) / 2 + dx, (p1[1] + p2[1]) / 2 + dy + 15 * k, l, "t", anchor, style=f"fill:{BLUE};font-weight:{600 if k else 400}")
+        q = P(L + 10, W + 8, 0)
+        out += box_label(q[0] + 8, q[1] - 10, "A")
+        q = P(0, W + 8, h)
+        out += box_label(q[0] + 2, q[1] - 8, "B", ACCENT)
+        q = P(x0, 0, -6 if x0 < -20 else h)
+        out += box_label(q[0] - 4, q[1] + (14 if x0 < -20 else -12), "C", OK)
+        return out + text(cx, 366, title, "h", "middle") + text(cx, 385, sub, "s", "middle")
+
+    e = -11  # offset of the u arrows from the part, in the y = 0 plane
+    g += panel(50, 212, -8, 80, 14, [(0, 80, 0, t)],
+               [((0, 0, e), (80, 0, e), ("base", "u = x"), -10, 20, "end")], "flat", "origin: corner of the plate", 160)
+    g += panel(400, 212, -8, 50, 40, [(0, t, 0, 40), (t, 50 - t, 0, t), (50 - t, 50, 0, 40)],
+               [((-13, 0, 0), (-13, 0, 40), ("upright_1", "u = z"), -8, -4, "end"),
+                ((0, 0, e), (50, 0, e), ("base", "u = x"), -10, 18, "end"),
+                ((50, 46, 0), (50, 46, 40), ("upright_2", "u = z"), 9, 0, "start")], "U", "origin: outside corner at bend 1", 470)
+    g += panel(740, 212, -42, 40, 40, [(-36, 0, 40 - t, 40), (0, t, 0, 40), (t, 40, 0, t)],
+               [((-11, 0, 0), (-11, 0, 40 - t - 2), ("web", "u = z"), -8, 2, "end"),
+                ((0, 0, e), (40, 0, e), ("base", "u = x"), -10, 18, "end"),
+                ((t, 20, 40), (t - 40, 20, 40), ("top", "u = t − x"), -52, -50, "end")], "Z", "origin: bend 1, not the box corner", 780)
+    y0 = 406
+    g += rect(20, y0, 900, 40, "#F8F8F6", "#E5E4DF", 1, 8)
+    for x, mk, s_ in [(42, box_label(42, y0 + 20, "A"), "z = 0, mounting face"),
+                      (212, box_label(212, y0 + 20, "B", ACCENT), "x = 0, outer face at bend 1"),
+                      (420, box_label(420, y0 + 20, "C", OK), "y = 0, side face"),
+                      (558, circle(558, y0 + 20, 5, "#FFFFFF", INK, 1.5), "origin"),
+                      (636, circle(626, y0 + 20, 3.2, BLUE, BLUE) + line(626, y0 + 20, 646, y0 + 20, BLUE, 2), "u from its zero; v = y on every leg")]:
+        g += mk + text(x + 18, y0 + 24, s_, "t")
+    svg("datums-types", 940, 460, g)
 
 
 def fig_leg_coords():
@@ -486,8 +539,8 @@ def fig_design_rules():
             (lambda x, y: line(x - 10, y, x + 12, y, WARN, 1.6, "3 3"), "Amber, r = 1.5·d₀: an edge inside warns"),
             (None, "p  hole spacing ≥ 2.2·d₀"),
             (None, "e₁, e₂  centre to edge ≥ 1.2·d₀"),
-            (None, "b  hole edge to other leg's inner face ≥ 2t + R_i"),
-            (None, "R_i ≥ t (practice for mild steel)")]
+            (None, "b  to other leg's inner face ≥ 2t + R_i (bent), 2t (welded)"),
+            (None, "R_i ≥ t, bent only (practice for mild steel)")]
     g += legend_rows(330, 70, rows, 27)
     svg("design-rules", 760, 320, g)
 
@@ -560,7 +613,7 @@ def fig_iso2768():
 
 
 if __name__ == "__main__":
-    for f in [fig_pipeline, fig_prompt_to_spec, fig_anatomy, fig_virtual_sharp, fig_types, fig_datums,
+    for f in [fig_pipeline, fig_prompt_to_spec, fig_anatomy, fig_virtual_sharp, fig_types, fig_datums, fig_datums_types,
               fig_leg_coords, fig_strut, fig_hole_detection, fig_gusset_detection, fig_fcf, fig_position_zone,
               fig_mmc_bonus, fig_iso2768, fig_design_rules]:
         f()

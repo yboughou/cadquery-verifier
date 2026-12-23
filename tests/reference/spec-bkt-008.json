@@ -35,8 +35,16 @@
     "nominal": 50
   },
   "assumptions": [
-    "Slot width is the M8 clearance diameter (any ISO 273 series)",
-    "\"Centred\" means centred across the width",
-    "Dimensions represented in millimetres"
+    {"snippet": "200 long x 50 wide x 5 thick", "field": "units", "kind": "unit",
+     "value": "mm",
+     "rule": "a dimension given without a unit is in millimetres"},
+    {"snippet": "one at each end, centred", "field": "legs[base].slots.symmetric_v", "kind": "interpretation",
+     "value": true,
+     "reason": "\"centred\" is read as centred across the width"},
+    {"snippet": "M8 slots", "field": "legs[base].slots.width", "kind": "standard",
+     "value": {"allowed": [{"nominal": 8.4, "tol": [0, 0.15]}, {"nominal": 9.0, "tol": [0, 0.22]}, {"nominal": 10.0, "tol": [0, 0.36]}]},
+     "rule": "ISO 273 clearance hole for M8, any series (fine, medium or coarse); size tolerance ISO 286 H12, H13 or H14 respectively; the slot width equals the hole diameter"},
+    {"snippet": "M8 slots", "field": "legs[base].slots.positions", "kind": "free",
+     "reason": "only centring across the width is checked; exact positions aren't given"}
   ]
 }

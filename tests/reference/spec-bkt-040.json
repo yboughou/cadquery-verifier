@@ -47,7 +47,24 @@
     "nominal": 30
   },
   "assumptions": [
-    "M5 holes are clearance holes; any ISO 273 series is accepted",
-    "\"At 60 degrees to each other\" is the included angle"
+    {"snippet": "70 and 70, 30 wide", "field": "units", "kind": "unit",
+     "value": "mm",
+     "rule": "a dimension given without a unit is in millimetres"},
+    {"snippet": "legs at 60 degrees to each other", "field": "bends[0].angle", "kind": "interpretation",
+     "value": {"nominal": 60},
+     "reason": "the angle between the legs is the included angle"},
+    {"snippet": "one M5 per leg", "field": "legs[*].holes.diameter", "kind": "standard",
+     "value": {"allowed": [{"nominal": 5.3, "tol": [0, 0.12]}, {"nominal": 5.5, "tol": [0, 0.18]}, {"nominal": 5.8, "tol": [0, 0.3]}]},
+     "rule": "ISO 273 clearance hole for M5, any series (fine, medium or coarse); size tolerance ISO 286 H12, H13 or H14 respectively"},
+    {"snippet": "one M5 per leg", "field": "legs[*].holes.positions", "kind": "free",
+     "reason": "no hole positions given"},
+    {"snippet": "Acute bracket", "field": "construction", "kind": "free",
+     "reason": "the prompt doesn't say whether the bracket is bent or welded"},
+    {"snippet": "Acute bracket", "field": "bends[0].inner_radius", "kind": "free",
+     "reason": "no inside radius given"},
+    {"snippet": "Acute bracket", "field": "gussets", "kind": "free",
+     "reason": "the prompt neither asks for a gusset nor rules one out"},
+    {"snippet": "3mm", "field": "material", "kind": "free",
+     "reason": "no material given"}
   ]
 }

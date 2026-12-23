@@ -46,7 +46,21 @@
     "nominal": 20
   },
   "assumptions": [
-    "M4 holes are clearance holes; any ISO 273 series is accepted",
-    "Hole positions are free"
+    {"snippet": "Small L bracket", "field": "bends[0].angle", "kind": "interpretation",
+     "value": {"nominal": 90},
+     "reason": "no angle is given, and this bracket type is square unless the prompt says otherwise"},
+    {"snippet": "one M4 hole on each leg", "field": "legs[*].holes.diameter", "kind": "standard",
+     "value": {"allowed": [{"nominal": 4.3, "tol": [0, 0.12]}, {"nominal": 4.5, "tol": [0, 0.18]}, {"nominal": 4.8, "tol": [0, 0.3]}]},
+     "rule": "ISO 273 clearance hole for M4, any series (fine, medium or coarse); size tolerance ISO 286 H12, H13 or H14 respectively"},
+    {"snippet": "one M4 hole on each leg", "field": "legs[*].holes.positions", "kind": "free",
+     "reason": "no hole positions given"},
+    {"snippet": "Small L bracket", "field": "construction", "kind": "free",
+     "reason": "the prompt doesn't say whether the bracket is bent or welded"},
+    {"snippet": "Small L bracket", "field": "bends[0].inner_radius", "kind": "free",
+     "reason": "no inside radius given"},
+    {"snippet": "Small L bracket", "field": "gussets", "kind": "free",
+     "reason": "the prompt neither asks for a gusset nor rules one out"},
+    {"snippet": "2mm thick", "field": "material", "kind": "free",
+     "reason": "no material given"}
   ]
 }

@@ -59,7 +59,35 @@
     "symmetric_v": true
   },
   "assumptions": [
-    "M8 holes are clearance holes; any ISO 273 series is accepted",
-    "\"In the centre\" is read as centred across the width; position along the leg is free"
+    {"snippet": "Legs 70 and 50", "field": "units", "kind": "unit",
+     "value": "mm",
+     "rule": "a dimension given without a unit is in millimetres"},
+    {"snippet": "width 60", "field": "units", "kind": "unit",
+     "value": "mm",
+     "rule": "a dimension given without a unit is in millimetres"},
+    {"snippet": "one gusset at each edge", "field": "gussets.symmetric_v", "kind": "interpretation",
+     "value": true,
+     "reason": "one gusset at each edge is a pair symmetric about mid-width"},
+    {"snippet": "in the centre of each leg", "field": "legs[*].holes.symmetric_v", "kind": "interpretation",
+     "value": true,
+     "reason": "\"in the centre\" is read as centred across the width; the position along the leg stays free"},
+    {"snippet": "Aluminium gusset bracket", "field": "bends[0].angle", "kind": "interpretation",
+     "value": {"nominal": 90},
+     "reason": "no angle is given, and this bracket type is square unless the prompt says otherwise"},
+    {"snippet": "single M8 in the centre of each leg", "field": "legs[*].holes.diameter", "kind": "standard",
+     "value": {"allowed": [{"nominal": 8.4, "tol": [0, 0.15]}, {"nominal": 9.0, "tol": [0, 0.22]}, {"nominal": 10.0, "tol": [0, 0.36]}]},
+     "rule": "ISO 273 clearance hole for M8, any series (fine, medium or coarse); size tolerance ISO 286 H12, H13 or H14 respectively"},
+    {"snippet": "single M8 in the centre of each leg", "field": "legs[*].holes.positions", "kind": "free",
+     "reason": "only centring across the width is checked; exact positions aren't given"},
+    {"snippet": "Aluminium gusset bracket", "field": "construction", "kind": "free",
+     "reason": "the prompt doesn't say whether the bracket is bent or welded"},
+    {"snippet": "Aluminium gusset bracket", "field": "bends[0].inner_radius", "kind": "free",
+     "reason": "no inside radius given"},
+    {"snippet": "one gusset at each edge", "field": "gussets.thickness", "kind": "free",
+     "reason": "no gusset thickness given"},
+    {"snippet": "one gusset at each edge", "field": "gussets.size", "kind": "free",
+     "reason": "no gusset leg lengths (a, b) given"},
+    {"snippet": "one gusset at each edge", "field": "gussets.positions", "kind": "free",
+     "reason": "only symmetry about mid-width is checked; the distance from the edges isn't given"}
   ]
 }

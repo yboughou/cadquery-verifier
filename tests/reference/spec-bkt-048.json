@@ -62,7 +62,27 @@
     "nominal": 30
   },
   "assumptions": [
-    "An offset of 30 mm is measured outside to outside, which is the web's length to its virtual sharps",
-    "M6 holes are clearance holes; any ISO 273 series is accepted"
+    {"snippet": "Offset 30, both flanges 40 long, 30 wide", "field": "units", "kind": "unit",
+     "value": "mm",
+     "rule": "a dimension given without a unit is in millimetres"},
+    {"snippet": "Offset 30", "field": "legs[web].length", "kind": "interpretation",
+     "value": {"nominal": 30},
+     "reason": "the offset is measured outside to outside, which is the web's length between its virtual sharps; the other reading is the clear gap"},
+    {"snippet": "Z bracket", "field": "bends[*].angle", "kind": "interpretation",
+     "value": {"nominal": 90},
+     "reason": "no angle is given, and this bracket type is square unless the prompt says otherwise"},
+    {"snippet": "one M6 in each flange", "field": "legs[*].holes.diameter", "kind": "standard",
+     "value": {"allowed": [{"nominal": 6.4, "tol": [0, 0.15]}, {"nominal": 6.6, "tol": [0, 0.22]}, {"nominal": 7.0, "tol": [0, 0.36]}]},
+     "rule": "ISO 273 clearance hole for M6, any series (fine, medium or coarse); size tolerance ISO 286 H12, H13 or H14 respectively"},
+    {"snippet": "one M6 in each flange", "field": "legs[*].holes.positions", "kind": "free",
+     "reason": "no hole positions given"},
+    {"snippet": "Z bracket", "field": "construction", "kind": "free",
+     "reason": "the prompt doesn't say whether the bracket is bent or welded"},
+    {"snippet": "Z bracket", "field": "bends[*].inner_radius", "kind": "free",
+     "reason": "no inside radius given"},
+    {"snippet": "Offset 30", "field": "legs[web].holes", "kind": "free",
+     "reason": "the prompt only puts holes in the flanges"},
+    {"snippet": "3mm", "field": "material", "kind": "free",
+     "reason": "no material given"}
   ]
 }

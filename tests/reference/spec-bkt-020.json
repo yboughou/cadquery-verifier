@@ -49,8 +49,35 @@
     "nominal": 40
   },
   "assumptions": [
-    "M8 holes are clearance holes; any ISO 273 series is accepted",
-    "The extrusion slot is on its centreline, so the hole on that leg is centred across the 40 mm width",
-    "The wall leg is centred too, matching the extrusion leg"
+    {"snippet": "40 x 40 legs, 40 wide", "field": "units", "kind": "unit",
+     "value": "mm",
+     "rule": "a dimension given without a unit is in millimetres"},
+    {"snippet": "one M8 into the wall", "field": "mounting_leg", "kind": "interpretation",
+     "value": "base",
+     "reason": "the wall leg is the mounting face (datum A), so it is the base; the leg on the extrusion is the upright"},
+    {"snippet": "into the extrusion slot", "field": "legs[upright].holes.symmetric_v", "kind": "interpretation",
+     "value": true,
+     "reason": "the slot runs down the centreline of a 40 mm extrusion, so the hole is centred across the 40 mm width"},
+    {"snippet": "one M8 into the wall", "field": "legs[base].holes.symmetric_v", "kind": "interpretation",
+     "value": true,
+     "reason": "the wall hole is taken to line up with the centred extrusion hole; the prompt doesn't say so"},
+    {"snippet": "one M8 into the wall", "field": "legs[base].holes.diameter", "kind": "standard",
+     "value": {"allowed": [{"nominal": 8.4, "tol": [0, 0.15]}, {"nominal": 9.0, "tol": [0, 0.22]}, {"nominal": 10.0, "tol": [0, 0.36]}]},
+     "rule": "ISO 273 clearance hole for M8, any series (fine, medium or coarse); size tolerance ISO 286 H12, H13 or H14 respectively"},
+    {"snippet": "One M8 into the extrusion slot", "field": "legs[upright].holes.diameter", "kind": "standard",
+     "value": {"allowed": [{"nominal": 8.4, "tol": [0, 0.15]}, {"nominal": 9.0, "tol": [0, 0.22]}, {"nominal": 10.0, "tol": [0, 0.36]}]},
+     "rule": "ISO 273 clearance hole for M8, any series (fine, medium or coarse); size tolerance ISO 286 H12, H13 or H14 respectively"},
+    {"snippet": "one M8 into the wall", "field": "legs[base].holes.positions", "kind": "free",
+     "reason": "only centring across the width is checked; exact positions aren't given"},
+    {"snippet": "One M8 into the extrusion slot", "field": "legs[upright].holes.positions", "kind": "free",
+     "reason": "only centring across the width is checked; exact positions aren't given"},
+    {"snippet": "Right angle bracket", "field": "construction", "kind": "free",
+     "reason": "the prompt doesn't say whether the bracket is bent or welded"},
+    {"snippet": "Right angle bracket", "field": "bends[0].inner_radius", "kind": "free",
+     "reason": "no inside radius given"},
+    {"snippet": "Right angle bracket", "field": "gussets", "kind": "free",
+     "reason": "the prompt neither asks for a gusset nor rules one out"},
+    {"snippet": "5mm", "field": "material", "kind": "free",
+     "reason": "no material given"}
   ]
 }

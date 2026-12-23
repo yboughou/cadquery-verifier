@@ -60,7 +60,36 @@
     "symmetric_v": true
   },
   "assumptions": [
-    "M12 holes are clearance holes; any ISO 273 series is accepted",
-    "\"Either side of the gusset\" means a row across the width, symmetric about mid-width"
+    {"snippet": "100 x 100 legs, 80 wide", "field": "units", "kind": "unit",
+     "value": "mm",
+     "rule": "a dimension given without a unit is in millimetres"},
+    {"snippet": "8mm gusset in the middle", "field": "gussets.symmetric_v", "kind": "interpretation",
+     "value": true,
+     "reason": "\"in the middle\" is read as centred on mid-width"},
+    {"snippet": "two M12 each side", "field": "legs[*].holes.count", "kind": "interpretation",
+     "value": 2,
+     "reason": "\"each side\" is read as each leg, giving two holes per leg"},
+    {"snippet": "either side of the gusset", "field": "legs[*].holes.layout", "kind": "interpretation",
+     "value": "row_v",
+     "reason": "one hole on each side of a central gusset is a row across the width"},
+    {"snippet": "either side of the gusset", "field": "legs[*].holes.symmetric_v", "kind": "interpretation",
+     "value": true,
+     "reason": "the pair is taken to be symmetric about the central gusset"},
+    {"snippet": "Gusseted angle", "field": "bends[0].angle", "kind": "interpretation",
+     "value": {"nominal": 90},
+     "reason": "no angle is given, and this bracket type is square unless the prompt says otherwise"},
+    {"snippet": "two M12 each side placed either side of the gusset", "field": "legs[*].holes.diameter", "kind": "standard",
+     "value": {"allowed": [{"nominal": 13.0, "tol": [0, 0.18]}, {"nominal": 13.5, "tol": [0, 0.27]}, {"nominal": 14.5, "tol": [0, 0.43]}]},
+     "rule": "ISO 273 clearance hole for M12, any series (fine, medium or coarse); size tolerance ISO 286 H12, H13 or H14 respectively"},
+    {"snippet": "two M12 each side placed either side of the gusset", "field": "legs[*].holes.positions", "kind": "free",
+     "reason": "only the row across the width and centring across the width are checked; exact positions aren't given"},
+    {"snippet": "Gusseted angle", "field": "construction", "kind": "free",
+     "reason": "the prompt doesn't say whether the bracket is bent or welded"},
+    {"snippet": "Gusseted angle", "field": "bends[0].inner_radius", "kind": "free",
+     "reason": "no inside radius given"},
+    {"snippet": "8mm gusset in the middle", "field": "gussets.size", "kind": "free",
+     "reason": "no gusset leg lengths (a, b) given"},
+    {"snippet": "8mm plate", "field": "material", "kind": "free",
+     "reason": "no material given"}
   ]
 }

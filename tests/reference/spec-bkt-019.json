@@ -55,7 +55,36 @@
     "nominal": 100
   },
   "assumptions": [
-    "M10 and M8 holes are clearance holes; any ISO 273 series is accepted",
-    "U-bolt legs sit either side of the pipe: hole pitch = pipe OD + bolt diameter = 60.3 + 8 = 68.3 mm, across the width"
+    {"snippet": "Upright 120 tall, base 80, 100 wide", "field": "units", "kind": "unit",
+     "value": "mm",
+     "rule": "a dimension given without a unit is in millimetres"},
+    {"snippet": "takes an M8 U-bolt", "field": "legs[upright].holes.count", "kind": "interpretation",
+     "value": 2,
+     "reason": "a U-bolt has two threaded legs, so it needs two holes"},
+    {"snippet": "around a 60.3mm OD pipe", "field": "legs[upright].holes.layout", "kind": "interpretation",
+     "value": "row_v",
+     "reason": "the pipe is taken to run vertically past the upright, so the U-bolt legs sit side by side across the width"},
+    {"snippet": "an M8 U-bolt around a 60.3mm OD pipe", "field": "legs[upright].holes.pitch", "kind": "derived",
+     "value": {"nominal": 68.3},
+     "rule": "U-bolt hole pitch = pipe OD + bolt diameter = 60.3 + 8 = 68.3 mm"},
+    {"snippet": "L shape", "field": "bends[0].angle", "kind": "interpretation",
+     "value": {"nominal": 90},
+     "reason": "no angle is given, and this bracket type is square unless the prompt says otherwise"},
+    {"snippet": "two M10", "field": "legs[base].holes.diameter", "kind": "standard",
+     "value": {"allowed": [{"nominal": 10.5, "tol": [0, 0.18]}, {"nominal": 11.0, "tol": [0, 0.27]}, {"nominal": 12.0, "tol": [0, 0.43]}]},
+     "rule": "ISO 273 clearance hole for M10, any series (fine, medium or coarse); size tolerance ISO 286 H12, H13 or H14 respectively"},
+    {"snippet": "an M8 U-bolt", "field": "legs[upright].holes.diameter", "kind": "standard",
+     "value": {"allowed": [{"nominal": 8.4, "tol": [0, 0.15]}, {"nominal": 9.0, "tol": [0, 0.22]}, {"nominal": 10.0, "tol": [0, 0.36]}]},
+     "rule": "ISO 273 clearance hole for M8, any series (fine, medium or coarse); size tolerance ISO 286 H12, H13 or H14 respectively"},
+    {"snippet": "two M10", "field": "legs[base].holes.positions", "kind": "free",
+     "reason": "no hole positions given"},
+    {"snippet": "an M8 U-bolt", "field": "legs[upright].holes.positions", "kind": "free",
+     "reason": "only the row across the width and the pitch are checked; exact positions aren't given"},
+    {"snippet": "L shape", "field": "construction", "kind": "free",
+     "reason": "the prompt doesn't say whether the bracket is bent or welded"},
+    {"snippet": "L shape", "field": "bends[0].inner_radius", "kind": "free",
+     "reason": "no inside radius given"},
+    {"snippet": "L shape", "field": "gussets", "kind": "free",
+     "reason": "the prompt neither asks for a gusset nor rules one out"}
   ]
 }
