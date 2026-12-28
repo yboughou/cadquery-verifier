@@ -2,7 +2,6 @@
   "spec_version": "1.0",
   "convention": "1.0",
   "id": "bkt-048",
-  "provenance": "llm-draft",
   "prompt": "Z bracket to stand a sensor bracket off a wall by 30mm. Offset 30, both flanges 40 long, 30 wide, 3mm, one M6 in each flange.",
   "type": "Z",
   "use": "mounting",

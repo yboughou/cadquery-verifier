@@ -2,7 +2,6 @@
   "spec_version": "1.0",
   "convention": "1.0",
   "id": "bkt-043",
-  "provenance": "llm-draft",
   "prompt": "U-bracket to clamp around a 30mm wide sensor body. 3mm plate, uprights 40mm, 40mm wide strip. Two M5 in the base to mount it, one M4 through each upright, lined up.",
   "type": "U",
   "use": "mounting",

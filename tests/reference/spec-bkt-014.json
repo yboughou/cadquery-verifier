@@ -2,7 +2,6 @@
   "spec_version": "1.0",
   "convention": "1.0",
   "id": "bkt-014",
-  "provenance": "llm-draft",
   "prompt": "Angle bracket, no holes on the upright, I'll weld that side. Base has four M6 holes in a 2x2 grid. Legs 80 x 50 (80 is the base), 60 wide, 3mm.",
   "type": "L",
   "use": "mounting",

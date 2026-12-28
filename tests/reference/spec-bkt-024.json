@@ -2,7 +2,6 @@
   "spec_version": "1.0",
   "convention": "1.0",
   "id": "bkt-024",
-  "provenance": "llm-draft",
   "prompt": "Corner bracket with two gussets. 120 x 120, 150 wide, 6mm, four M10 on each leg in a 2x2 pattern between the gussets.",
   "type": "L_gusset",
   "use": "mounting",

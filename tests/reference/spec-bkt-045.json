@@ -2,7 +2,6 @@
   "spec_version": "1.0",
   "convention": "1.0",
   "id": "bkt-045",
-  "provenance": "llm-draft",
   "prompt": "Channel bracket to hold a 50mm square tube. U shape, 50 inside, sides 40 tall, 4mm plate, 60mm long along the tube. An M8 through each side (lined up) to bolt through the tube, two M10 in the bottom.",
   "type": "U",
   "use": "mounting",

@@ -2,7 +2,6 @@
   "spec_version": "1.0",
   "convention": "1.0",
   "id": "bkt-041",
-  "provenance": "llm-draft",
   "prompt": "Sensor mount: flat base 60 x 40 with two M5, and a tab bent up to 100 degrees (included), 50 long, with one M4 for the sensor. 2mm aluminium.",
   "type": "L_angled",
   "use": "mounting",

@@ -2,7 +2,6 @@
   "spec_version": "1.0",
   "convention": "1.0",
   "id": "bkt-022",
-  "provenance": "llm-draft",
   "prompt": "Shelf bracket with a gusset for a 10kg shelf. 200mm along the wall, 150mm under the shelf, 30 wide, 4mm steel. Two M6 screws into the wall, two into the shelf.",
   "type": "L_gusset",
   "use": "support",
@@ -56,6 +55,9 @@
     }
   },
   "assumptions": [
+    {"snippet": "for a 10kg shelf", "field": "load.mass_kg", "kind": "interpretation",
+     "value": 5,
+     "reason": "the shelf is taken to rest on two brackets, so each carries half; not checked"},
     {"snippet": "30 wide", "field": "units", "kind": "unit",
      "value": "mm",
      "rule": "a dimension given without a unit is in millimetres"},
@@ -93,7 +95,7 @@
      "reason": "no gusset position given"}
   ],
   "load": {
-    "mass_kg": 10,
+    "mass_kg": 5,
     "on_leg": "upright",
     "checked": false
   }

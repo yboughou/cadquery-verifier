@@ -2,7 +2,6 @@
   "spec_version": "1.0",
   "convention": "1.0",
   "id": "bkt-028",
-  "provenance": "llm-draft",
   "prompt": "Heavy duty support bracket for a 50kg pump skid. Legs 200 x 200, 120 wide, 10mm plate, two gussets 10mm thick. 4x M12 on the base, 4x M12 on the upright.",
   "type": "L_gusset",
   "use": "support",

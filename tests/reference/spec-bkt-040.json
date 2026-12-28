@@ -2,7 +2,6 @@
   "spec_version": "1.0",
   "convention": "1.0",
   "id": "bkt-040",
-  "provenance": "llm-draft",
   "prompt": "Acute bracket, legs at 60 degrees to each other, 70 and 70, 30 wide, 3mm, one M5 per leg.",
   "type": "L_angled",
   "use": "mounting",

@@ -2,7 +2,6 @@
   "spec_version": "1.0",
   "convention": "1.0",
   "id": "bkt-050",
-  "provenance": "llm-draft",
   "prompt": "Z-bracket to mount a panel 25mm proud of the frame. 2mm steel, base flange 30 with one M5, top flange 50 with two M5 along it, 25 wide.",
   "type": "Z",
   "use": "mounting",

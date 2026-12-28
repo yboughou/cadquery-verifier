@@ -2,7 +2,6 @@
   "spec_version": "1.0",
   "convention": "1.0",
   "id": "bkt-047",
-  "provenance": "llm-draft",
   "prompt": "Wall bracket in a U shape to hold a 70mm wide junction box from the sides. The base screws to the wall with two M6, arms 60 long, 2mm aluminium, 50 wide, an M4 through each arm near the tip.",
   "type": "U",
   "use": "mounting",

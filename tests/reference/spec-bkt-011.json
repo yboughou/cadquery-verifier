@@ -2,7 +2,6 @@
   "spec_version": "1.0",
   "convention": "1.0",
   "id": "bkt-011",
-  "provenance": "llm-draft",
   "prompt": "I need a bracket to mount a relay box to a cabinet wall. L shape, legs about 60 and 40, 1.5mm aluminium, 50 wide. Two M5 on the long leg side by side, one M5 on the short leg in the middle.",
   "type": "L",
   "use": "mounting",

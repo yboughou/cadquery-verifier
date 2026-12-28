@@ -2,7 +2,6 @@
   "spec_version": "1.0",
   "convention": "1.0",
   "id": "bkt-034",
-  "provenance": "llm-draft",
   "prompt": "Support bracket with a gusset for a 600mm wide shelf carrying 30kg. 300 x 250, 40 wide, 6mm. Three screws into the wall in a line, two into the shelf.",
   "type": "L_gusset",
   "use": "support",

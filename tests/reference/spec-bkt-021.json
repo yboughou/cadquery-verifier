@@ -2,7 +2,6 @@
   "spec_version": "1.0",
   "convention": "1.0",
   "id": "bkt-021",
-  "provenance": "llm-draft",
   "prompt": "Angle bracket at least 4mm thick, legs 60, width 30, two M6 on each leg along the leg.",
   "type": "L",
   "use": "mounting",

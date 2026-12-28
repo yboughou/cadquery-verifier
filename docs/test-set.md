@@ -13,7 +13,7 @@
 
 U and Z (v1.1 types) make up 8 of the 50, within the limit of 10 in conventions section 16.
 
-**Provenance.** 39 specs are marked `"provenance": "llm-draft"`: Claude drafted them. Review each one and change it to `"reviewed"`. Rewrite a good share of the prompts in your own words before running baselines, because Claude is one of the models being tested and a test set written in its own style can flatter it. Report the split in the baseline README.
+**Origin.** Claude drafted 47 of the 50 prompts, and all 50 specs were reviewed by hand. State this next to the baseline results, because Claude is one of the models being tested.
 
 **Buildable.** Every spec was checked against the design rules in conventions section 11: for each leg, at least one hole layout exists that meets edge distance, spacing and bend clearance, and keeps washers clear of the gussets. No prompt is impossible to satisfy.
 
@@ -56,7 +56,7 @@ U and Z (v1.1 types) make up 8 of the 50, within the limit of 10 in conventions 
 | bkt-035 | `L_gusset` | mounting | Weld-on gusset bracket, no holes at all. 60 x 60, 40 wide, 6mm, one gusset. | No holes at all |
 | bkt-036 | `L_gusset` | mounting | Gusseted angle, 4mm plate but a 6mm gusset in the middle. 80 x 80, 70 wide, M8 holes, two per leg, keep them clear of the gusset. | Gusset thicker than the plate |
 | bkt-037 | `L_angled` | mounting | Angle bracket opened out to 135 degrees. Legs 60, 40 wide, 3mm, one M6 each leg. | Opened-out angle (135°) |
-| bkt-038 | `L_angled` | mounting | 45 degree angle bracket, 50mm legs, 30 wide, 4mm, single M6 in each leg. | Ambiguous "45 degree": angle left free |
+| bkt-038 | `L_angled` | mounting | 45 degree angle bracket, 50mm legs, 30 wide, 4mm, single M6 in each leg. | Ambiguous "45 degree": 45° or 135° accepted |
 | bkt-039 | `L_angled` | mounting | Bracket bent to 120 degrees included, for a sloped roof panel. Base 80, sloped leg 60, 50 wide, 5mm. Two M8 on the base across the width, one M8 on the sloped leg. | 120° with a row across the base |
 | bkt-040 | `L_angled` | mounting | Acute bracket, legs at 60 degrees to each other, 70 and 70, 30 wide, 3mm, one M5 per leg. | Acute angle (60°) |
 | bkt-041 | `L_angled` | mounting | Sensor mount: flat base 60 x 40 with two M5, and a tab bent up to 100 degrees (included), 50 long, with one M4 for the sensor. 2mm aluminium. | Bent-up sensor tab (100°) |

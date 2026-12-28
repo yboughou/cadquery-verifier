@@ -2,7 +2,6 @@
   "spec_version": "1.0",
   "convention": "1.0",
   "id": "bkt-037",
-  "provenance": "llm-draft",
   "prompt": "Angle bracket opened out to 135 degrees. Legs 60, 40 wide, 3mm, one M6 each leg.",
   "type": "L_angled",
   "use": "mounting",

@@ -2,7 +2,6 @@
   "spec_version": "1.0",
   "convention": "1.0",
   "id": "bkt-030",
-  "provenance": "llm-draft",
   "prompt": "Bent steel angle with a gusset. 5mm plate bent with a 10mm inside radius, 90 x 90, 60 wide, two M8 each leg.",
   "type": "L_gusset",
   "use": "mounting",

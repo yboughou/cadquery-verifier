@@ -2,7 +2,6 @@
   "spec_version": "1.0",
   "convention": "1.0",
   "id": "bkt-031",
-  "provenance": "llm-draft",
   "prompt": "Gusseted bracket to hang a 15kg control panel. 250 x 100 (250 against the wall), 80 wide, 6mm. Slotted holes in the wall leg: two M10 slots, vertical, 25mm travel.",
   "type": "L_gusset",
   "use": "mounting",

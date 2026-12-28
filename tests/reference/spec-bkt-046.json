@@ -2,7 +2,6 @@
   "spec_version": "1.0",
   "convention": "1.0",
   "id": "bkt-046",
-  "provenance": "llm-draft",
   "prompt": "Saddle type U channel, 2mm stainless, inside width 40, legs 30, 20 wide, one M5 in the base, nothing on the legs.",
   "type": "U",
   "use": "mounting",

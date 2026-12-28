@@ -33,7 +33,7 @@ This document defines how a bracket is described, measured and scored: the coord
   [7. Frame for each type](#7-frame-for-each-type)
 - **Part C: Features and tolerances**
   [8. Holes, slots and gussets](#8-holes-slots-and-gussets) ·
-  [9. GD&amp;T reference](#9-gdt-reference) ·
+  [9. GD&T reference](#9-gdt-reference) ·
   [10. Tolerances used by the checker](#10-tolerances-used-by-the-checker) ·
   [11. Design rules](#11-design-rules)
 - **Part D: Specs and checks**
@@ -415,18 +415,18 @@ d₀ is the hole diameter and t is the thickness of the leg the hole is in.
 
 ## 12. Spec format
 
-Each dimensional field takes one of three forms. A field that is absent is free, not checked, and listed as `free` in `assumptions`.
+Each dimensional field takes one of four forms. A field that is absent is free, not checked, and listed as `free` in `assumptions`.
 
 | Form                                      | Meaning                               |
 | ----------------------------------------- | ------------------------------------- |
 | `{"nominal": x}`                        | Tolerance from section 10             |
 | `{"nominal": x, "tol": [lower, upper]}` | Explicit deviations from nominal      |
 | `{"min": a, "max": b}`                  | A range; either bound may be left out |
+| `{"allowed": [...]}` | Any one of the listed values, each written as `nominal` with or without `tol`. For a prompt with two valid readings, such as "45 degree" (45° or 135° included) |
 
 | Field                                                | Notes                                                                                                                                |
 | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | `spec_version`, `convention`, `id`, `prompt` | Required                                                                                                                             |
-| `provenance`                                       | Who wrote the spec: `llm-draft` until a person has reviewed it, then `reviewed`. Baselines report which prompts were LLM-drafted |
 | `type`                                             | One of the section 4 types                                                                                                           |
 | `use`                                              | `mounting`, `support`, `cantilever` or `pipe_support`; selects the Stage 4 load case; not checked in Stage 1                 |
 | `mounting_leg`                                     | Defaults to `base`                                                                                                                 |

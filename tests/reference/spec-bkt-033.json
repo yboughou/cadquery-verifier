@@ -2,7 +2,6 @@
   "spec_version": "1.0",
   "convention": "1.0",
   "id": "bkt-033",
-  "provenance": "llm-draft",
   "prompt": "Two-gusset bracket, gussets at least as thick as the plate. 8mm plate, 150 x 100 (base 150), 120 wide, four M12 on the base in two rows, two M12 on the upright.",
   "type": "L_gusset",
   "use": "mounting",

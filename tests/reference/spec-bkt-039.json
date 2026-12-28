@@ -2,7 +2,6 @@
   "spec_version": "1.0",
   "convention": "1.0",
   "id": "bkt-039",
-  "provenance": "llm-draft",
   "prompt": "Bracket bent to 120 degrees included, for a sloped roof panel. Base 80, sloped leg 60, 50 wide, 5mm. Two M8 on the base across the width, one M8 on the sloped leg.",
   "type": "L_angled",
   "use": "mounting",

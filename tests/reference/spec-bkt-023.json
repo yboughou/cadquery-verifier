@@ -2,7 +2,6 @@
   "spec_version": "1.0",
   "convention": "1.0",
   "id": "bkt-023",
-  "provenance": "llm-draft",
   "prompt": "Gusseted angle for a motor plate. 100 x 100 legs, 80 wide, 8mm plate, 8mm gusset in the middle, two M12 each side placed either side of the gusset.",
   "type": "L_gusset",
   "use": "mounting",
