@@ -6,19 +6,19 @@ This document defines how a bracket is described, measured and scored: the coord
 
 ### At a glance
 
-| Topic             | Rule                                                                                                        |
-| ----------------- | ----------------------------------------------------------------------------------------------------------- |
-| Units | mm and degrees; a dimension given without a unit is in mm, and the spec says so |
-| Axes              | Base leg along +X, width along +Y, upright along +Z (matches `box(length, width, height)`)                |
-| Datums            | A = mounting face (z = 0), B = upright outer face (x = 0), C = side face (y = 0)                            |
-| Lengths           | Outside dimensions, measured to the **virtual sharp**                                                 |
-| Angles            | θ is the **included** angle between legs (L-bracket: 90°)                                           |
-| Features          | Located by **(u, v)** on their leg: u from the bend, v from datum C                                   |
-| Holes             | "M8 hole" means an ISO 273 clearance hole; position is checked against an Ø0.5 mm zone                     |
-| Default tolerance | ISO 2768-1 class m |
-| Construction | `bent` or `welded`; free unless the prompt says which |
-| Design rules      | Edge distance, spacing and bend clearance are warnings, scored separately from the spec                     |
-| Spec content | Only what the prompt **states** or **implies**; everything else is listed as **free** and unchecked |
+| Topic             | Rule                                                                                                                  |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Units             | mm and degrees; a dimension given without a unit is in mm, and the spec says so                                       |
+| Axes              | Base leg along +X, width along +Y, upright along +Z (matches `box(length, width, height)`)                          |
+| Datums            | A = mounting face (z = 0), B = upright outer face (x = 0), C = side face (y = 0)                                      |
+| Lengths           | Outside dimensions, measured to the **virtual sharp**                                                           |
+| Angles            | θ is the **included** angle between legs (L-bracket: 90°)                                                     |
+| Features          | Located by **(u, v)** on their leg: u from the bend, v from datum C                                             |
+| Holes             | "M8 hole" means an ISO 273 clearance hole; position is checked against an Ø0.5 mm zone                               |
+| Default tolerance | ISO 2768-1 class m                                                                                                    |
+| Construction      | `bent` or `welded`; free unless the prompt says which                                                             |
+| Design rules      | Edge distance, spacing and bend clearance are warnings, scored separately from the spec                               |
+| Spec content      | Only what the prompt **states** or **implies**; everything else is listed as **free** and unchecked |
 
 ### Contents
 
@@ -33,7 +33,7 @@ This document defines how a bracket is described, measured and scored: the coord
   [7. Frame for each type](#7-frame-for-each-type)
 - **Part C: Features and tolerances**
   [8. Holes, slots and gussets](#8-holes-slots-and-gussets) ·
-  [9. GD&T reference](#9-gdt-reference) ·
+  [9. GD&amp;T reference](#9-gdt-reference) ·
   [10. Tolerances used by the checker](#10-tolerances-used-by-the-checker) ·
   [11. Design rules](#11-design-rules)
 - **Part D: Specs and checks**
@@ -68,11 +68,11 @@ Without a spec, the only check left is "is it a valid solid", and a plain box pa
 
 ![Stated, implied and free information](img/prompt-to-spec.svg)
 
-| Kind              | Meaning                                                                                                     | In the spec                                              |
-| ----------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| **Stated**  | In the words ("3mm plate", "two M8 holes each side", "no gusset")                                           | A field, so a check                                      |
-| **Implied** | Follows from the words plus a standard or plain geometry (M8 → ISO 273 diameter; "L-bracket" → θ = 90°) | A field, plus an entry in `assumptions` saying where the value came from |
-| **Free** | Not determined by the prompt (leg lengths, R_i, hole positions) | Absent from the fields, listed in `assumptions` as `free`, not checked; the design rules still apply |
+| Kind              | Meaning                                                                                                     | In the spec                                                                                              |
+| ----------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| **Stated**  | In the words ("3mm plate", "two M8 holes each side", "no gusset")                                           | A field, so a check                                                                                      |
+| **Implied** | Follows from the words plus a standard or plain geometry (M8 → ISO 273 diameter; "L-bracket" → θ = 90°) | A field, plus an entry in `assumptions` saying where the value came from                               |
+| **Free**    | Not determined by the prompt (leg lengths, R_i, hole positions)                                             | Absent from the fields, listed in `assumptions` as `free`, not checked; the design rules still apply |
 
 **Rule:** if two competent engineers could read the prompt differently, the item is free or a written assumption. Never pick one reading silently.
 
@@ -90,15 +90,15 @@ Loads and materials are carried in the spec for Stage 4 and are not checked in S
 
 Every supported bracket is a **chain of flat legs** joined at **bends**. It can be bent from one plate or welded from several; see [Construction](#construction). Gussets stiffen bends, and holes and slots sit on legs.
 
-| Term                          | Definition                                                                                                                                    |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Leg**                 | A flat plate with an outer face and an inner face. Its length is an outside dimension, measured to the virtual sharp of each bend it joins.   |
-| **Bend** | The corner where two legs meet, whether bent or welded. It has an included angle θ, an inner radius R_i (0 for a sharp welded corner), and a direction (up or down relative to the previous leg's inner face). |
-| **Virtual sharp** | The line where the outer faces of two joined legs would meet if the bend had zero radius. On a sharp welded corner it is the real outside edge. All leg lengths are measured to it. |
-| **Width W**             | The dimension parallel to the bend lines, shared by every leg. Not necessarily the shorter side: a bracket with 40 mm legs can be 60 mm wide. |
-| **Thickness t** | The same for every leg by default. A welded bracket can give a leg its own thickness. |
-| **Gusset**              | A triangular plate of thickness t_g in the inside corner of a bend, perpendicular to the bend line.                                           |
-| **θ (included angle)** | The angle between the legs: 90° for an L. Many sheet-metal tools state the bend angle as 180° − θ instead. A spec always stores θ.       |
+| Term                          | Definition                                                                                                                                                                                                      |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Leg**                 | A flat plate with an outer face and an inner face. Its length is an outside dimension, measured to the virtual sharp of each bend it joins.                                                                     |
+| **Bend**                | The corner where two legs meet, whether bent or welded. It has an included angle θ, an inner radius R_i (0 for a sharp welded corner), and a direction (up or down relative to the previous leg's inner face). |
+| **Virtual sharp**       | The line where the outer faces of two joined legs would meet if the bend had zero radius. On a sharp welded corner it is the real outside edge. All leg lengths are measured to it.                             |
+| **Width W**             | The dimension parallel to the bend lines, shared by every leg. Not necessarily the shorter side: a bracket with 40 mm legs can be 60 mm wide.                                                                   |
+| **Thickness t**         | The same for every leg by default. A welded bracket can give a leg its own thickness.                                                                                                                           |
+| **Gusset**              | A triangular plate of thickness t_g in the inside corner of a bend, perpendicular to the bend line.                                                                                                             |
+| **θ (included angle)** | The angle between the legs: 90° for an L. Many sheet-metal tools state the bend angle as 180° − θ instead. A spec always stores θ.                                                                         |
 
 **Why the virtual sharp.** Leg lengths measured to it don't change when R_i changes, so length and radius can be checked independently. This is standard sheet-metal dimensioning.
 
@@ -106,12 +106,12 @@ Every supported bracket is a **chain of flat legs** joined at **bends**. It can 
 
 ### Construction
 
-| | `bent` | `welded` |
-|---|---|---|
-| Made from | One plate, folded | Separate plates joined at the corner |
-| Thickness | One t for every leg | Each leg can have its own t |
-| Inside corner | Radius R_i | Sharp, or a weld fillet |
-| Outside corner | Radius R_i + t, on the same centre | Sharp |
+|                           | `bent`                                           | `welded`                                         |
+| ------------------------- | -------------------------------------------------- | -------------------------------------------------- |
+| Made from                 | One plate, folded                                  | Separate plates joined at the corner               |
+| Thickness                 | One t for every leg                                | Each leg can have its own t                        |
+| Inside corner             | Radius R_i                                         | Sharp, or a weld fillet                            |
+| Outside corner            | Radius R_i + t, on the same centre                 | Sharp                                              |
 | Design rules (section 11) | R_i ≥ t; hole edge ≥ 2t + R_i from the other leg | No radius rule; hole edge ≥ 2t from the other leg |
 
 **Choosing the value:**
@@ -206,13 +206,13 @@ The L family is shown in [section 5](#5-axes-and-datums). Two things to watch on
 - **The origin isn't the minimum corner of the bounding box**, because the top flange runs into negative x. Align a part by its datum faces, never by its box corner.
 - **The top flange's bend is on the other side of the web**, so its virtual sharp is at x = t, not x = 0. With t = 3, a hole at u = 20 on the top flange is at x = 3 − 20 = −17.
 
-| Type                | Legs, in order                   | Frame                                                                                                                                                                                                                            |
-| ------------------- | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `flat`            | `[base]`                       | A = underside, B = one short edge (x = 0), plate extends +X, C at y = 0. Features: (u, v) = (x, y).                                                                                                                              |
-| `L`, `L_gusset` | `[base, upright]`              | Bend 1 is up, θ = 90°. Base along +X, upright along +Z, width along +Y.                                                                                                                                                        |
-| `L_angled`        | `[base, upright]`              | As for L, with the upright rotated about the Y axis so the included angle is θ. On the upright, u is measured along the leg.                                                                                                    |
+| Type                | Legs, in order                   | Frame                                                                                                                                                                                                                                                                                   |
+| ------------------- | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `flat`            | `[base]`                       | A = underside, B = one short edge (x = 0), plate extends +X, C at y = 0. Features: (u, v) = (x, y).                                                                                                                                                                                     |
+| `L`, `L_gusset` | `[base, upright]`              | Bend 1 is up, θ = 90°. Base along +X, upright along +Z, width along +Y.                                                                                                                                                                                                               |
+| `L_angled`        | `[base, upright]`              | As for L, with the upright rotated about the Y axis so the included angle is θ. On the upright, u is measured along the leg.                                                                                                                                                           |
 | `U`               | `[upright_1, base, upright_2]` | The base is the mounting leg (A). B is the outer face of upright_1 (x = 0). The outside length L of the base puts upright_2's outer face at x = L. Inner gap = L − 2t (or L minus both uprights' thicknesses if they differ), which is often what users state ("fits a 30 mm sensor"). |
-| `Z`               | `[base, web, top]`             | Bend 1 is up, bend 2 is down. B is the outer face of the web at bend 1 (x = 0). The base runs along +X; the top flange runs along −X with its outer face at z = H, the offset measured outside to outside.                      |
+| `Z`               | `[base, web, top]`             | Bend 1 is up, bend 2 is down. B is the outer face of the web at bend 1 (x = 0). The base runs along +X; the top flange runs along −X with its outer face at z = H, the offset measured outside to outside.                                                                             |
 
 `mounting_leg` in the spec names the leg that carries datum A. It defaults to `base`.
 
@@ -237,6 +237,20 @@ The L family is shown in [section 5](#5-axes-and-datums). Two things to watch on
 | M10  | 10.5       | 11.0         | 12.0         |
 | M12  | 13.0       | 13.5         | 14.5         |
 
+**Size tolerances** follow ISO 286. The row is chosen by the hole diameter, not the bolt size:
+
+| Hole diameter (mm) | Bolts    | Fine, H12 | Medium, H13 | Coarse, H14 |
+| ------------------ | -------- | --------- | ----------- | ----------- |
+| > 3–6             | M4, M5   | +0.12 / 0 | +0.18 / 0   | +0.30 / 0   |
+| > 6–10            | M6, M8   | +0.15 / 0 | +0.22 / 0   | +0.36 / 0   |
+| > 10–18           | M10, M12 | +0.18 / 0 | +0.27 / 0   | +0.43 / 0   |
+
+Read `+0.22 / 0` as upper limit / lower limit: the hole may be up to 0.22 mm larger than nominal and no smaller. In a spec the same tolerance is `"tol": [0, 0.22]`, lower limit first.
+
+**Accepted sizes for M8:** 8.40–8.55, 9.00–9.22 or 10.00–10.36 mm. A hole passes if it falls inside any one accepted range; sizes between the ranges fail.
+
+**Each hole is checked separately**, so holes of different series on one bracket pass.
+
 **Series named in the spec:** the diameter must lie within that series' ISO 286 tolerance, for example M8 medium = 9.0 mm, H13 (+0.22 / 0).
 
 **No series named:** any of the three passes. Prompts almost never say which.
@@ -257,15 +271,15 @@ Holes go through the leg.
 
 Other hole fields:
 
-| Field | Meaning |
-|---|---|
-| `bolt` | Bolt size, e.g. `"M8"`. Omitted when the prompt gives no size: then only the count is checked |
-| `series` | `fine`, `medium` or `coarse`, only when the prompt names one |
-| `diameter` | An explicit diameter (e.g. a 12.5 mm pin hole), checked to ISO 2768-m; used instead of `bolt` |
-| `positions` | Explicit centres, `[{"u": .., "v": ..}]` |
-| `pitch` | Centre-to-centre distance between adjacent holes in a row, when it is stated or implied (e.g. U-bolt legs: pipe OD + bolt diameter) |
-| `edge_distance` | A stated minimum centre-to-edge distance ("no closer than 20 mm to any edge"); checked as a spec item, not a design rule |
-| `coaxial_with` | The id of another leg whose hole shares this hole's axis ("lined up" holes in a U bracket) |
+| Field             | Meaning                                                                                                                             |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `bolt`          | Bolt size, e.g. `"M8"`. Omitted when the prompt gives no size: then only the count is checked                                     |
+| `series`        | `fine`, `medium` or `coarse`, only when the prompt names one                                                                  |
+| `diameter`      | An explicit diameter (e.g. a 12.5 mm pin hole), checked to ISO 2768-m; used instead of `bolt`                                     |
+| `positions`     | Explicit centres, `[{"u": .., "v": ..}]`                                                                                          |
+| `pitch`         | Centre-to-centre distance between adjacent holes in a row, when it is stated or implied (e.g. U-bolt legs: pipe OD + bolt diameter) |
+| `edge_distance` | A stated minimum centre-to-edge distance ("no closer than 20 mm to any edge"); checked as a spec item, not a design rule            |
+| `coaxial_with`  | The id of another leg whose hole shares this hole's axis ("lined up" holes in a U bracket)                                          |
 
 ### Slots
 
@@ -373,6 +387,8 @@ Precedence, highest first:
 | > 120–400           | ±0.5     | > 400                     | ±0°5′  |
 | > 400–1000          | ±0.8     |                           |           |
 
+- **Rounding allowance.** Every comparison allows an extra 0.001 mm (0.001° for angles), so a 9.0 mm hole that measures 8.9999999 still passes.
+- **Measure before meshing.** Take all sizes from the exact shape before it is meshed, tessellated or displayed. Bounding boxes read up to about 0.06 mm large afterwards.
 - Generated CAD is exact, so any miss means the model chose a different number. The general tolerance only keeps checks robust to how a dimension is measured.
 - **Vague wording** ("about 100 mm", "roughly 50") becomes a range written into the field, by default ±10%, with a `vague` entry in `assumptions`.
 - **Missing units.** "120 x 80 x 6" is read as millimetres, with a `unit` entry in `assumptions`. If the prompt's other sizes are in inches, a bare fraction such as "1/4 plate" is read as inches.
@@ -384,12 +400,12 @@ Precedence, highest first:
 
 Design rules are not prompt requirements, so they're reported as **warnings with their own score** and never count towards the spec score. They do two jobs: they flag geometry that technically meets the spec but would be a bad bracket (anti-gaming in Stage 2), and they supply the margins in the Stage 6 report.
 
-| Rule                                        | Limit                            | Source                                        |
-| ------------------------------------------- | -------------------------------- | --------------------------------------------- |
-| Hole centre to leg edge (e₁, e₂)          | ≥ 1.2·d₀, warn below 1.5·d₀ | EN 1993-1-8, Table 3.3                        |
-| Hole spacing (p)                            | ≥ 2.2·d₀                      | EN 1993-1-8, Table 3.3 (p₁; p₂ is 2.4·d₀) |
+| Rule                                        | Limit                                            | Source                                          |
+| ------------------------------------------- | ------------------------------------------------ | ----------------------------------------------- |
+| Hole centre to leg edge (e₁, e₂)          | ≥ 1.2·d₀, warn below 1.5·d₀                 | EN 1993-1-8, Table 3.3                          |
+| Hole spacing (p)                            | ≥ 2.2·d₀                                      | EN 1993-1-8, Table 3.3 (p₁; p₂ is 2.4·d₀)   |
 | Hole edge to the other leg's inner face (b) | `bent`: ≥ 2t + R_i. `welded` or free: ≥ 2t | Shop practice; sheet-metal shops use 1.5t to 3t |
-| Inner bend radius | `bent` only: R_i ≥ t | Practice for mild steel; depends on material |
+| Inner bend radius                           | `bent` only: R_i ≥ t                          | Practice for mild steel; depends on material    |
 
 d₀ is the hole diameter and t is the thickness of the leg the hole is in.
 
@@ -407,43 +423,43 @@ Each dimensional field takes one of three forms. A field that is absent is free,
 | `{"nominal": x, "tol": [lower, upper]}` | Explicit deviations from nominal      |
 | `{"min": a, "max": b}`                  | A range; either bound may be left out |
 
-| Field                                                | Notes                                                                                                                |
-| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `spec_version`, `convention`, `id`, `prompt` | Required                                                                                                             |
-| `provenance` | Who wrote the spec: `llm-draft` until a person has reviewed it, then `reviewed`. Baselines report which prompts were LLM-drafted |
-| `type`                                             | One of the section 4 types                                                                                           |
-| `use`                                              | `mounting`, `support`, `cantilever` or `pipe_support`; selects the Stage 4 load case; not checked in Stage 1 |
-| `mounting_leg` | Defaults to `base` |
-| `construction` | `bent` or `welded`; absent when free |
-| `thickness`, `width` | Apply to every leg; `legs[].thickness` overrides the thickness for one leg (`welded` only) |
-| `legs[]` | `id`, `length`, `thickness`, `holes` (count, bolt, series, layout, positions, `symmetric_v`; more in section 8), `slots` |
-| `bends[]`                                          | `legs`, `angle` (θ), `inner_radius`                                                                           |
-| `gussets`                                          | `count`, `thickness`, `a`, `b`, `positions`, `symmetric_v`                                               |
-| `volume`                                           | Optional range; sanity check and anti-gaming                                                                         |
-| `assumptions[]` | One object per value that isn't stated outright; see [below](#assumptions). Never read by the checker |
-| `load`, `material`                               | Carried for Stages 4–6; not checked in Stage 1                                                                      |
+| Field                                                | Notes                                                                                                                                |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `spec_version`, `convention`, `id`, `prompt` | Required                                                                                                                             |
+| `provenance`                                       | Who wrote the spec: `llm-draft` until a person has reviewed it, then `reviewed`. Baselines report which prompts were LLM-drafted |
+| `type`                                             | One of the section 4 types                                                                                                           |
+| `use`                                              | `mounting`, `support`, `cantilever` or `pipe_support`; selects the Stage 4 load case; not checked in Stage 1                 |
+| `mounting_leg`                                     | Defaults to `base`                                                                                                                 |
+| `construction`                                     | `bent` or `welded`; absent when free                                                                                             |
+| `thickness`, `width`                             | Apply to every leg; `legs[].thickness` overrides the thickness for one leg (`welded` only)                                       |
+| `legs[]`                                           | `id`, `length`, `thickness`, `holes` (count, bolt, series, layout, positions, `symmetric_v`; more in section 8), `slots` |
+| `bends[]`                                          | `legs`, `angle` (θ), `inner_radius`                                                                                           |
+| `gussets`                                          | `count`, `thickness`, `a`, `b`, `positions`, `symmetric_v`                                                               |
+| `volume`                                           | Optional range; sanity check and anti-gaming                                                                                         |
+| `assumptions[]`                                    | One object per value that isn't stated outright; see [below](#assumptions). Never read by the checker                                 |
+| `load`, `material`                               | Carried for Stages 4–6; not checked in Stage 1                                                                                      |
 
 ### Assumptions
 
 Each entry covers one decision. Keys always appear in this order:
 
-| Key | Required for | Content |
-|---|---|---|
-| `snippet` | Every entry | The exact words in the prompt that the entry rests on, copied verbatim. For `free`, the nearest relevant words |
-| `field` | Every entry | Path to the spec field: `width`, `legs[base].length`, `bends[0].angle`. `legs[*]` means every leg, or every leg that has holes when the path is about holes |
-| `kind` | Every entry | One of the six below |
-| `value` | All except `free` | The value in the spec field. For `standard`, the allowed values in full |
-| `rule` | `standard`, `vague`, `unit`, `derived` | The standard, convention or formula that gives the value |
-| `reason` | `interpretation`, `free` | Why this reading was chosen, or what is missing |
+| Key         | Required for                                   | Content                                                                                                                                                             |
+| ----------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `snippet` | Every entry                                    | The exact words in the prompt that the entry rests on, copied verbatim. For `free`, the nearest relevant words                                                    |
+| `field`   | Every entry                                    | Path to the spec field: `width`, `legs[base].length`, `bends[0].angle`. `legs[*]` means every leg, or every leg that has holes when the path is about holes |
+| `kind`    | Every entry                                    | One of the six below                                                                                                                                                |
+| `value`   | All except `free`                            | The value in the spec field. For `standard`, the allowed values in full                                                                                           |
+| `rule`    | `standard`, `vague`, `unit`, `derived` | The standard, convention or formula that gives the value                                                                                                            |
+| `reason`  | `interpretation`, `free`                   | Why this reading was chosen, or what is missing                                                                                                                     |
 
-| `kind` | Use it when | Example |
-|---|---|---|
-| `standard` | A standard gives the value | M8 → Ø8.4, 9.0 or 10.0 |
-| `vague` | Vague wording becomes a range | "about 60" → 54 to 66 |
-| `unit` | A unit is missing or converted | "120 x 80 x 6" → mm; 1/8 in → 3.175 mm |
-| `derived` | The value is calculated from stated ones | U base length = inside gap + 2t |
-| `interpretation` | One of several readings was picked | Which leg is the base; "in the middle" |
-| `free` | The prompt doesn't give it | R_i, hole positions, a missing thickness |
+| `kind`           | Use it when                              | Example                                  |
+| ------------------ | ---------------------------------------- | ---------------------------------------- |
+| `standard`       | A standard gives the value               | M8 → Ø8.4, 9.0 or 10.0                 |
+| `vague`          | Vague wording becomes a range            | "about 60" → 54 to 66                   |
+| `unit`           | A unit is missing or converted           | "120 x 80 x 6" → mm; 1/8 in → 3.175 mm |
+| `derived`        | The value is calculated from stated ones | U base length = inside gap + 2t          |
+| `interpretation` | One of several readings was picked       | Which leg is the base; "in the middle"   |
+| `free`           | The prompt doesn't give it               | R_i, hole positions, a missing thickness |
 
 ```json
 "assumptions": [
@@ -466,13 +482,13 @@ Each entry covers one decision. Keys always appear in this order:
 
 **Completeness.** Each of these is either in the spec or listed as `free`, so nothing goes missing silently:
 
-| Applies to | Fields |
-|---|---|
-| Every bracket | `thickness`, `width`, `material`; each leg's `length`, and its `holes` unless it has slots |
-| Every leg with holes or slots | Their size and positions |
-| Every type except `flat` | `construction`; each bend's `angle` and `inner_radius` |
-| `L`, `L_angled` | `gussets` |
-| `L_gusset` | `gussets.count`, `thickness`, `size`, and `positions` unless a single gusset is centred |
+| Applies to                    | Fields                                                                                               |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Every bracket                 | `thickness`, `width`, `material`; each leg's `length`, and its `holes` unless it has slots |
+| Every leg with holes or slots | Their size and positions                                                                             |
+| Every type except `flat`    | `construction`; each bend's `angle` and `inner_radius`                                         |
+| `L`, `L_angled`           | `gussets`                                                                                          |
+| `L_gusset`                  | `gussets.count`, `thickness`, `size`, and `positions` unless a single gusset is centred      |
 
 `load` is left out: it is recorded only when the prompt mentions one.
 
@@ -484,16 +500,16 @@ Each entry covers one decision. Keys always appear in this order:
 
 **The strut assumption is a choice.** The bracket can sit with its bend line across the strut (the width must fit: W ≤ 40) or along it (the base leg must fit, and W is free). Both are valid. This benchmark takes **across**, as the more natural way to hang a load off a strut, and records the choice in `assumptions`. A model that builds the other orientation fails `width`; the failure analysis should note that its reading was reasonable.
 
-| Information                                   | Kind                   | Check                                                           |
-| --------------------------------------------- | ---------------------- | --------------------------------------------------------------- |
-| L-bracket with a gusset                       | Stated                 | `type` L_gusset: 2 legs, 1 bend                               |
-| Square bend                                   | Implied ("L")          | θ = 90° ± ISO 2768-m                                         |
-| Two holes on each leg                         | Stated                 | hole count: base 2, upright 2                                   |
-| M8                                            | Implied (ISO 273)      | each hole Ø ∈ {8.4, 9.0, 10.0} within its series' H tolerance |
-| One gusset                                    | Stated                 | gusset count = 1                                                |
-| 40 mm strut                                   | Implied, an assumption | bend line across the strut, so W ≤ 40                          |
-| 5 kg pump                                     | Load                   | carried for Stage 4; not checked                                |
-| Leg lengths, t, construction, R_i, hole positions, gusset size and position, material | Free | design rules only |
+| Information                                                                           | Kind                   | Check                                                           |
+| ------------------------------------------------------------------------------------- | ---------------------- | --------------------------------------------------------------- |
+| L-bracket with a gusset                                                               | Stated                 | `type` L_gusset: 2 legs, 1 bend                               |
+| Square bend                                                                           | Implied ("L")          | θ = 90° ± ISO 2768-m                                         |
+| Two holes on each leg                                                                 | Stated                 | hole count: base 2, upright 2                                   |
+| M8                                                                                    | Implied (ISO 273)      | each hole Ø ∈ {8.4, 9.0, 10.0} within its series' H tolerance |
+| One gusset                                                                            | Stated                 | gusset count = 1                                                |
+| 40 mm strut                                                                           | Implied, an assumption | bend line across the strut, so W ≤ 40                          |
+| 5 kg pump                                                                             | Load                   | carried for Stage 4; not checked                                |
+| Leg lengths, t, construction, R_i, hole positions, gusset size and position, material | Free                   | design rules only                                               |
 
 ```json
 {
@@ -550,22 +566,22 @@ That gives **nine checks**: valid solid, frame, topology, bend angle, two hole c
 
 ## 14. How each check is measured
 
-| Spec field               | Check id                                                            | How it is measured                                                                  |
-| ------------------------ | ------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| (always)                 | `valid_solid`                                                     | The validity gate                                                                   |
-| (always)                 | `frame`                                                           | Datums A, B and C found where section 5 puts them                                   |
-| `type` | `topology` | Number of legs (pairs of parallel planar faces) and number of bends |
-| `construction` | `construction` | Only when `bent`: each bend has a concave inner and a convex outer cylindrical face on the same axis, with radii that differ by t. `welded` isn't checked, because a sharp corner looks the same however it is made |
-| `legs[].length`        | `leg_length.<id>`                                                 | Extent along the leg from the virtual sharp (intersection of the outer-face planes) |
-| `width`                | `width`                                                           | Extent in Y                                                                         |
-| `thickness`, `legs[].thickness` | `thickness.<id>` | Distance between the opposed planar faces, measured on each leg separately |
-| `bends[].angle`        | `bend_angle.<k>`                                                  | θ = 180° − the angle between the two legs' outer-face normals                    |
-| `bends[].inner_radius` | `bend_radius.<k>`                                                 | Radius of the concave cylindrical face along the bend (axis parallel to Y)          |
-| `legs[].holes`         | `hole_count.<id>`, `hole_diameter.<id>`, `hole_position.<id>` | Grouped cylindrical faces; see below                                                |
-| `legs[].slots`         | `slot.<id>`                                                       | Obround through-cut: width, travel, axis                                            |
-| `gussets`              | `gusset_count`, `gusset_thickness`                              | Corner-region intersection; see below                                               |
-| `volume`               | `volume`                                                          | Solid volume                                                                        |
-| (always)                 | `rule.*`                                                          | Section 11, reported separately                                                     |
+| Spec field                          | Check id                                                            | How it is measured                                                                                                                                                                                                      |
+| ----------------------------------- | ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| (always)                            | `valid_solid`                                                     | The validity gate                                                                                                                                                                                                       |
+| (always)                            | `frame`                                                           | Datums A, B and C found where section 5 puts them                                                                                                                                                                       |
+| `type`                            | `topology`                                                        | Number of legs (pairs of parallel planar faces) and number of bends                                                                                                                                                     |
+| `construction`                    | `construction`                                                    | Only when `bent`: each bend has a concave inner and a convex outer cylindrical face on the same axis, with radii that differ by t. `welded` isn't checked, because a sharp corner looks the same however it is made |
+| `legs[].length`                   | `leg_length.<id>`                                                 | Extent along the leg from the virtual sharp (intersection of the outer-face planes)                                                                                                                                     |
+| `width`                           | `width`                                                           | Extent in Y                                                                                                                                                                                                             |
+| `thickness`, `legs[].thickness` | `thickness.<id>`                                                  | Distance between the opposed planar faces, measured on each leg separately                                                                                                                                              |
+| `bends[].angle`                   | `bend_angle.<k>`                                                  | θ = 180° − the angle between the two legs' outer-face normals                                                                                                                                                        |
+| `bends[].inner_radius`            | `bend_radius.<k>`                                                 | Radius of the concave cylindrical face along the bend (axis parallel to Y)                                                                                                                                              |
+| `legs[].holes`                    | `hole_count.<id>`, `hole_diameter.<id>`, `hole_position.<id>` | Grouped cylindrical faces; see below                                                                                                                                                                                    |
+| `legs[].slots`                    | `slot.<id>`                                                       | Obround through-cut: width, travel, axis                                                                                                                                                                                |
+| `gussets`                         | `gusset_count`, `gusset_thickness`                              | Corner-region intersection; see below                                                                                                                                                                                   |
+| `volume`                          | `volume`                                                          | Solid volume                                                                                                                                                                                                            |
+| (always)                            | `rule.*`                                                          | Section 11, reported separately                                                                                                                                                                                         |
 
 ### Finding holes
 
@@ -600,11 +616,11 @@ Sheet-metal practice, not a standard: dimensioning to the virtual sharp, R_i ≥
 
 ## 16. Open decisions
 
-| Decision | Options | Decide when |
-|---|---|---|
-| Frame fallback | If `frame` fails, retry the other 23 axis-aligned orientations and score the rest against the best match, so one wrong axis doesn't zero every later check | After the first baselines |
-| Position zone size | Keep Ø0.5 mm or change it | After measuring real model output |
-| Angle tolerances | ± degrees (v1) or angularity zones in mm | If angle checks prove too loose or too strict |
-| Weld fillets | Whether a modelled weld fillet should count as R_i or be ignored | If a model ever draws one |
-| Volume range | Write one per prompt, or derive it from the bounds on free parameters | When writing the 50 specs |
-| v1.1 types in the benchmark | U and Z in at most 10 of the 50 prompts | After the L-family checks pass their tests |
+| Decision                    | Options                                                                                                                                                      | Decide when                                   |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------- |
+| Frame fallback              | If `frame` fails, retry the other 23 axis-aligned orientations and score the rest against the best match, so one wrong axis doesn't zero every later check | After the first baselines                     |
+| Position zone size          | Keep Ø0.5 mm or change it                                                                                                                                   | After measuring real model output             |
+| Angle tolerances            | ± degrees (v1) or angularity zones in mm                                                                                                                    | If angle checks prove too loose or too strict |
+| Weld fillets                | Whether a modelled weld fillet should count as R_i or be ignored                                                                                             | If a model ever draws one                     |
+| Volume range                | Write one per prompt, or derive it from the bounds on free parameters                                                                                        | When writing the 50 specs                     |
+| v1.1 types in the benchmark | U and Z in at most 10 of the 50 prompts                                                                                                                      | After the L-family checks pass their tests    |
