@@ -1,0 +1,283 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bracket spec",
+  "description": "Format of a bracket spec. Follows docs/conventions.md, section 12.",
+  "type": "object",
+  "properties": {
+    "spec_version": {"const": "1.0"},
+    "convention": {"const": "1.0"},
+    "id": {"type": "string", "pattern": "^bkt-[0-9]{3}$"},
+    "prompt": {"type": "string", "minLength": 1},
+    "type": {"enum": ["flat", "L", "L_gusset", "L_angled", "U", "Z"]},
+    "use": {"enum": ["mounting", "support", "cantilever", "pipe_support"]},
+    "mounting_leg": {"$ref": "#/$defs/leg_id"},
+    "construction": {"enum": ["bent", "welded"]},
+    "thickness": {"$ref": "#/$defs/size"},
+    "width": {"$ref": "#/$defs/size"},
+    "volume": {"$ref": "#/$defs/size"},
+    "legs": {"type": "array", "items": {"$ref": "#/$defs/leg"}},
+    "bends": {"type": "array", "items": {"$ref": "#/$defs/bend"}},
+    "gussets": {"$ref": "#/$defs/gussets"},
+    "material": {
+      "type": "object",
+      "properties": {"name": {"type": "string"}, "checked": {"const": false}},
+      "required": ["name", "checked"],
+      "additionalProperties": false
+    },
+    "load": {
+      "type": "object",
+      "properties": {
+        "mass_kg": {"type": "number", "exclusiveMinimum": 0},
+        "on_leg": {"$ref": "#/$defs/leg_id"},
+        "checked": {"const": false}
+      },
+      "required": ["mass_kg", "on_leg", "checked"],
+      "additionalProperties": false
+    },
+    "assumptions": {"type": "array", "items": {"$ref": "#/$defs/assumption"}}
+  },
+  "required": ["spec_version", "convention", "id", "prompt", "type", "legs", "bends", "assumptions"],
+  "additionalProperties": false,
+
+  "allOf": [
+    {
+      "if": {"properties": {"type": {"const": "flat"}}, "required": ["type"]},
+      "then": {
+        "properties": {
+          "legs": {"prefixItems": [{"properties": {"id": {"const": "base"}}}], "minItems": 1, "maxItems": 1},
+          "bends": {"maxItems": 0},
+          "construction": false
+        }
+      }
+    },
+    {
+      "if": {"properties": {"type": {"enum": ["L", "L_gusset", "L_angled"]}}, "required": ["type"]},
+      "then": {
+        "properties": {
+          "legs": {
+            "prefixItems": [{"properties": {"id": {"const": "base"}}}, {"properties": {"id": {"const": "upright"}}}],
+            "minItems": 2, "maxItems": 2
+          },
+          "bends": {
+            "prefixItems": [{"properties": {"legs": {"const": ["base", "upright"]}}}],
+            "minItems": 1, "maxItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {"properties": {"type": {"const": "U"}}, "required": ["type"]},
+      "then": {
+        "properties": {
+          "legs": {
+            "prefixItems": [{"properties": {"id": {"const": "upright_1"}}}, {"properties": {"id": {"const": "base"}}}, {"properties": {"id": {"const": "upright_2"}}}],
+            "minItems": 3, "maxItems": 3
+          },
+          "bends": {
+            "prefixItems": [{"properties": {"legs": {"const": ["upright_1", "base"]}}}, {"properties": {"legs": {"const": ["base", "upright_2"]}}}],
+            "minItems": 2, "maxItems": 2
+          }
+        }
+      }
+    },
+    {
+      "if": {"properties": {"type": {"const": "Z"}}, "required": ["type"]},
+      "then": {
+        "properties": {
+          "legs": {
+            "prefixItems": [{"properties": {"id": {"const": "base"}}}, {"properties": {"id": {"const": "web"}}}, {"properties": {"id": {"const": "top"}}}],
+            "minItems": 3, "maxItems": 3
+          },
+          "bends": {
+            "prefixItems": [{"properties": {"legs": {"const": ["base", "web"]}}}, {"properties": {"legs": {"const": ["web", "top"]}}}],
+            "minItems": 2, "maxItems": 2
+          }
+        }
+      }
+    },
+    {
+      "if": {"properties": {"type": {"const": "L"}}, "required": ["type"]},
+      "then": {"properties": {"bends": {"items": {"properties": {"angle": {"properties": {"nominal": {"const": 90}}, "required": ["nominal"]}}, "required": ["angle"]}}}}
+    },
+    {
+      "if": {"properties": {"type": {"const": "L_angled"}}, "required": ["type"]},
+      "then": {"properties": {"bends": {"items": {"properties": {"angle": {"properties": {"nominal": {"not": {"const": 90}}}}}}}}}
+    },
+    {
+      "if": {"properties": {"type": {"const": "L_gusset"}}, "required": ["type"]},
+      "then": {"required": ["gussets"]},
+      "else": {"properties": {"gussets": false}}
+    },
+    {
+      "if": {"properties": {"legs": {"contains": {"required": ["thickness"]}}}, "required": ["legs"]},
+      "then": {"properties": {"construction": {"const": "welded"}}, "required": ["construction"]}
+    }
+  ],
+
+  "$defs": {
+    "leg_id": {"enum": ["base", "upright", "upright_1", "upright_2", "web", "top"]},
+    "bolt": {"enum": ["M4", "M5", "M6", "M8", "M10", "M12"]},
+
+    "size": {
+      "description": "One of: nominal (+ optional tol), min and/or max, allowed.",
+      "type": "object",
+      "properties": {
+        "nominal": {"type": "number", "exclusiveMinimum": 0},
+        "tol": {
+          "description": "[lower, upper], as deviations from nominal",
+          "type": "array",
+          "prefixItems": [{"type": "number", "maximum": 0}, {"type": "number", "minimum": 0}],
+          "minItems": 2, "maxItems": 2
+        },
+        "min": {"type": "number", "minimum": 0},
+        "max": {"type": "number", "exclusiveMinimum": 0},
+        "allowed": {
+          "type": "array",
+          "minItems": 2,
+          "items": {"allOf": [{"$ref": "#/$defs/size"}, {"required": ["nominal"]}]}
+        }
+      },
+      "additionalProperties": false,
+      "oneOf": [
+        {"required": ["nominal"]},
+        {"anyOf": [{"required": ["min"]}, {"required": ["max"]}]},
+        {"required": ["allowed"]}
+      ],
+      "dependentRequired": {"tol": ["nominal"]}
+    },
+
+    "point": {
+      "type": "object",
+      "properties": {"u": {"type": "number", "minimum": 0}, "v": {"type": "number", "minimum": 0}},
+      "required": ["u", "v"],
+      "additionalProperties": false
+    },
+
+    "leg": {
+      "type": "object",
+      "properties": {
+        "id": {"$ref": "#/$defs/leg_id"},
+        "length": {"$ref": "#/$defs/size"},
+        "thickness": {"$ref": "#/$defs/size"},
+        "holes": {"$ref": "#/$defs/holes"},
+        "slots": {"$ref": "#/$defs/slots"}
+      },
+      "required": ["id"],
+      "additionalProperties": false
+    },
+
+    "holes": {
+      "type": "object",
+      "properties": {
+        "count": {"type": "integer", "minimum": 0},
+        "bolt": {"$ref": "#/$defs/bolt"},
+        "series": {"enum": ["fine", "medium", "coarse"]},
+        "diameter": {"$ref": "#/$defs/size"},
+        "layout": {"enum": ["row_u", "row_v", "grid"]},
+        "rows": {"type": "integer", "minimum": 2},
+        "cols": {"type": "integer", "minimum": 2},
+        "symmetric_v": {"const": true},
+        "positions": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/point"}},
+        "pitch": {"$ref": "#/$defs/size"},
+        "edge_distance": {"$ref": "#/$defs/size"},
+        "coaxial_with": {"$ref": "#/$defs/leg_id"},
+        "modifier": {"const": "MMC"}
+      },
+      "required": ["count"],
+      "additionalProperties": false,
+      "not": {"required": ["bolt", "diameter"]},
+      "dependentRequired": {"series": ["bolt"], "rows": ["layout"], "cols": ["layout"], "modifier": ["positions"]},
+      "allOf": [
+        {
+          "if": {"properties": {"count": {"const": 0}}, "required": ["count"]},
+          "then": {"maxProperties": 1}
+        },
+        {
+          "if": {"anyOf": [{"required": ["layout"]}, {"required": ["pitch"]}]},
+          "then": {"properties": {"count": {"minimum": 2}}}
+        },
+        {
+          "if": {"properties": {"layout": {"const": "grid"}}, "required": ["layout"]},
+          "then": {"properties": {"count": {"minimum": 4}}, "required": ["rows", "cols"]},
+          "else": {"properties": {"rows": false, "cols": false}}
+        },
+        {
+          "if": {"required": ["positions"]},
+          "then": {"properties": {"layout": false, "pitch": false}}
+        },
+        {
+          "if": {"required": ["modifier"]},
+          "then": {"anyOf": [{"required": ["series"]}, {"required": ["diameter"]}]}
+        }
+      ]
+    },
+
+    "slots": {
+      "type": "object",
+      "properties": {
+        "count": {"type": "integer", "minimum": 1},
+        "bolt": {"$ref": "#/$defs/bolt"},
+        "travel": {"$ref": "#/$defs/size"},
+        "axis": {"enum": ["u", "v"]},
+        "symmetric_v": {"const": true},
+        "positions": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/point"}}
+      },
+      "required": ["count", "bolt", "travel", "axis"],
+      "additionalProperties": false
+    },
+
+    "bend": {
+      "type": "object",
+      "properties": {
+        "legs": {"type": "array", "items": {"$ref": "#/$defs/leg_id"}, "minItems": 2, "maxItems": 2},
+        "angle": {"$ref": "#/$defs/size"},
+        "inner_radius": {"$ref": "#/$defs/size"}
+      },
+      "required": ["legs"],
+      "additionalProperties": false
+    },
+
+    "gussets": {
+      "type": "object",
+      "properties": {
+        "count": {"$ref": "#/$defs/size"},
+        "thickness": {"$ref": "#/$defs/size"},
+        "a": {"$ref": "#/$defs/size"},
+        "b": {"$ref": "#/$defs/size"},
+        "positions": {"type": "array", "minItems": 1, "items": {"type": "number", "minimum": 0}},
+        "symmetric_v": {"const": true}
+      },
+      "required": ["count"],
+      "additionalProperties": false
+    },
+
+    "assumption": {
+      "type": "object",
+      "properties": {
+        "snippet": {"type": "string", "minLength": 1},
+        "field": {
+          "type": "string",
+          "pattern": "^(units|type|mounting_leg|construction|thickness|width|volume|material|load\\.mass_kg|gussets(\\.[a-z_]+)?|legs\\[(\\*|base|upright|upright_1|upright_2|web|top)\\]\\.[a-z_]+(\\.[a-z_]+)?|bends\\[(\\*|0|1)\\]\\.(angle|inner_radius))$"
+        },
+        "kind": {"enum": ["standard", "vague", "unit", "derived", "interpretation", "free"]},
+        "value": {},
+        "rule": {"type": "string", "minLength": 1},
+        "reason": {"type": "string", "minLength": 1}
+      },
+      "required": ["snippet", "field", "kind"],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {"properties": {"kind": {"const": "free"}}, "required": ["kind"]},
+          "then": {"properties": {"value": false}},
+          "else": {"required": ["value"]}
+        },
+        {
+          "if": {"properties": {"kind": {"enum": ["interpretation", "free"]}}, "required": ["kind"]},
+          "then": {"required": ["reason"]},
+          "else": {"required": ["rule"]}
+        }
+      ]
+    }
+  }
+}

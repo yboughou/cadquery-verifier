@@ -4,10 +4,10 @@ base_length = 82.0      # mm, along X
 upright_height = 60.0   # mm, along Z
 width = 50.0            # mm, along Y
 thickness = 6.0         # mm, both plates
-gusset_size = 36.0      # mm, each leg of the triangle
+gusset_size = 40.0      # mm, each leg of the triangle
 gusset_thickness = 6.0  # mm
 hole_diameter = 9.0     # mm, clearance for M8
-hole_spacing = 28.0     # mm, between centres
+hole_spacing = 24.0     # mm, between centres
 bend_radius = 4.0       # mm, inside corner
 
 # L profile, drawn from the side and pulled across the width

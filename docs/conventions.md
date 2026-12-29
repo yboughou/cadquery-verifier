@@ -33,7 +33,7 @@ This document defines how a bracket is described, measured and scored: the coord
   [7. Frame for each type](#7-frame-for-each-type)
 - **Part C: Features and tolerances**
   [8. Holes, slots and gussets](#8-holes-slots-and-gussets) ·
-  [9. GD&T reference](#9-gdt-reference) ·
+  [9. GD&amp;T reference](#9-gdt-reference) ·
   [10. Tolerances used by the checker](#10-tolerances-used-by-the-checker) ·
   [11. Design rules](#11-design-rules)
 - **Part D: Specs and checks**
@@ -417,12 +417,12 @@ d₀ is the hole diameter and t is the thickness of the leg the hole is in.
 
 Each dimensional field takes one of four forms. A field that is absent is free, not checked, and listed as `free` in `assumptions`.
 
-| Form                                      | Meaning                               |
-| ----------------------------------------- | ------------------------------------- |
-| `{"nominal": x}`                        | Tolerance from section 10             |
-| `{"nominal": x, "tol": [lower, upper]}` | Explicit deviations from nominal      |
-| `{"min": a, "max": b}`                  | A range; either bound may be left out |
-| `{"allowed": [...]}` | Any one of the listed values, each written as `nominal` with or without `tol`. For a prompt with two valid readings, such as "45 degree" (45° or 135° included) |
+| Form                                      | Meaning                                                                                                                                                               |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `{"nominal": x}`                        | Tolerance from section 10                                                                                                                                             |
+| `{"nominal": x, "tol": [lower, upper]}` | Explicit deviations from nominal                                                                                                                                      |
+| `{"min": a, "max": b}`                  | A range; either bound may be left out                                                                                                                                 |
+| `{"allowed": [...]}`                    | Any one of the listed values, each written as `nominal` with or without `tol`. For a prompt with two valid readings, such as "45 degree" (45° or 135° included) |
 
 | Field                                                | Notes                                                                                                                                |
 | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
@@ -577,7 +577,7 @@ That gives **nine checks**: valid solid, frame, topology, bend angle, two hole c
 | `thickness`, `legs[].thickness` | `thickness.<id>`                                                  | Distance between the opposed planar faces, measured on each leg separately                                                                                                                                              |
 | `bends[].angle`                   | `bend_angle.<k>`                                                  | θ = 180° − the angle between the two legs' outer-face normals                                                                                                                                                        |
 | `bends[].inner_radius`            | `bend_radius.<k>`                                                 | Radius of the concave cylindrical face along the bend (axis parallel to Y)                                                                                                                                              |
-| `legs[].holes`                    | `hole_count.<id>`, `hole_diameter.<id>`, `hole_position.<id>` | Grouped cylindrical faces; see below                                                                                                                                                                                    |
+| `legs[].holes`                    | `hole_count.<id>`, `hole_diameter.<id>`, `hole_position.<id>` | Paired circular rims; see below                                                                                                                                                                                         |
 | `legs[].slots`                    | `slot.<id>`                                                       | Obround through-cut: width, travel, axis                                                                                                                                                                                |
 | `gussets`                         | `gusset_count`, `gusset_thickness`                              | Corner-region intersection; see below                                                                                                                                                                                   |
 | `volume`                          | `volume`                                                          | Solid volume                                                                                                                                                                                                            |
@@ -585,9 +585,33 @@ That gives **nine checks**: valid solid, frame, topology, bend angle, two hole c
 
 ### Finding holes
 
-![Grouping cylindrical faces into holes](img/hole-detection.svg)
+A hole is one opening that goes right through a leg. Whatever method the probe uses, these rules apply:
 
-Never count cylindrical faces. OCC often splits one hole into two half-faces at its seam, and the inside and outside of every bend are cylinders too. Group faces by axis, centre and radius, and count a group as a hole only if it covers 360° and is concave (material outside the cylinder).
+1. **Stepped holes are one hole.** Round sections that share an axis and touch end to end belong to the same hole. Holes on the same axis with a gap between them, as in the uprights of a U, are separate holes.
+2. **The diameter is the narrowest point,** because that is what the bolt has to pass through.
+3. **It must go right through the leg.** A blind hole doesn't count, and neither does a notch that breaks out through an edge.
+4. **The kind is recorded** as `plain`, `countersunk`, `counterbored` or `tapered`.
+
+How each kind is scored when the prompt doesn't ask for it:
+
+| Kind                              | Result                                                                                                                                                                      |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `plain`                         | Normal hole checks                                                                                                                                                          |
+| `countersunk`, `counterbored` | Same checks, using the narrowest diameter. In a thin plate a countersink can remove the whole straight part and leave a larger opening, which then fails the diameter check |
+| `tapered`                       | Counted, but fails the diameter check: with no straight part it isn't a proper bolt hole                                                                                    |
+| Blind                             | Not counted, so the hole count fails                                                                                                                                        |
+
+**Method: pair the rims.** A rim is a circular inner wire on a flat face. A plain hole has two, one on each side of the leg. Two rims are the ends of one hole when:
+
+- they share an axis,
+- each face's outward normal points away from the other rim, and
+- the point halfway between their centres is outside the solid. This rules out pegs, whose bases are also circular inner wires.
+
+When several pairs overlap on one axis, as in a counterbore, keep the longest pair as the hole and take the smallest rim as its diameter.
+
+**Don't count cylindrical faces.** One hole can be split into several, and both sides of a bend are cylinders too:
+
+![Why cylindrical faces can't be counted directly](img/hole-detection.svg)
 
 ### Finding gussets
 
