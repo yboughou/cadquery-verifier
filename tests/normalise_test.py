@@ -204,3 +204,7 @@ def test_final_target_does_not_strip_other_tails(tail):
 def test_commented_display_call_is_left_alone():
     out, reason = normalise("r = 1\n# Display\n#show_object(r)")
     assert (out, reason) == ("result = 1\n# Display\n#show_object(r)", OK)
+
+
+def test_deeply_nested_source_is_skipped():
+    assert normalise("r = " + "-" * 50_000 + "1") == (None, SYNTAX_ERROR)

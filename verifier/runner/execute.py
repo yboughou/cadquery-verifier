@@ -81,7 +81,8 @@ def to_single_shape(obj) -> cq.Shape:
     if isinstance(obj, cq.Workplane):
         shapes = [v for v in obj.vals() if isinstance(v, cq.Shape)]
         solids = [solid for shape in shapes for solid in shape.Solids()]
-        return cq.Compound.makeCompound(solids)
+        # With no solids, keep the loose faces or wires so the gate can report them.
+        return cq.Compound.makeCompound(solids or shapes)
     if isinstance(obj, cq.Assembly):
         raise UnwrapError("assemblies are not supported in v1; return a single part")
     if isinstance(obj, cq.Shape):
@@ -139,7 +140,7 @@ def execute(src: str, output_limit: int = 10_000) -> dict:
     # own stage, with its line number.
     try:
         code = compile(src, SCRIPT_FILENAME, "exec")
-    except (SyntaxError, ValueError) as err:
+    except (SyntaxError, ValueError, RecursionError, MemoryError) as err:
         return failure("compile", err)
 
     try:

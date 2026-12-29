@@ -1,5 +1,7 @@
-import argparse, ast, collections, csv, json, re, statistics, sys
+import argparse, ast, collections, csv, json, re, statistics
 from pathlib import Path
+
+from verifier.runner.screen import screen_source
 
 CODE_FIELDS = ("code", "cadquery", "cadquery_code", "completion", "output", "response", "answer", "script")
 FENCE = re.compile(r"```(?:python|py)?\s*\n(.*?)```", re.S)
@@ -32,18 +34,18 @@ def load_scripts(paths, field=None, glob="*.py"):
             files = [f for f in files if f.suffix != ".py" or f.match(glob)]
         for f in files:
             if f.suffix == ".py":
-                out.append((str(f), f.read_text(errors="replace")))
+                out.append((str(f), f.read_text(encoding="utf-8", errors="replace")))
             elif f.suffix == ".json":
-                data = json.loads(f.read_text())
+                data = json.loads(f.read_text(encoding="utf-8"))
                 data = data if isinstance(data, list) else data.get("data", [data])
                 out += [(f"{f.name}[{i}]", c) for i, r in enumerate(data) if (c := code_from_record(r, field))]
             elif f.suffix == ".jsonl":
-                for i, line in enumerate(f.open()):
+                for i, line in enumerate(f.open(encoding="utf-8")):
                     if line.strip() and (c := code_from_record(json.loads(line), field)):
                         out.append((f"{f.name}[{i}]", c))
             elif f.suffix == ".csv":
                 csv.field_size_limit(10**9)
-                for i, r in enumerate(csv.DictReader(f.open(newline=""))):
+                for i, r in enumerate(csv.DictReader(f.open(encoding="utf-8", newline=""))):
                     if c := code_from_record(r, field):
                         out.append((f"{f.name}[{i}]", c))
     return [(n, strip_fence(c)) for n, c in out]
@@ -185,14 +187,11 @@ def main():
     ap.add_argument("-o", "--out", default="usage.json")
     ap.add_argument("--field")
     ap.add_argument("--glob", default="*.py", help="which .py files to take from a directory, e.g. Python_Code.py")
-    ap.add_argument("--repo", help="cadquery-verifier checkout, to also run screen_source()")
+    ap.add_argument("--screen", action="store_true", help="also run screen_source() on every script")
     ap.add_argument("--name", default="")
     a = ap.parse_args()
 
-    screen = None
-    if a.repo:
-        sys.path.insert(0, str(Path(a.repo).expanduser()))
-        from verifier.runner.screen import screen_source as screen
+    screen = screen_source if a.screen else None
 
     scripts = load_scripts(a.paths, a.field, a.glob)
     calls, scripts_with = collections.Counter(), collections.defaultdict(set)
@@ -207,6 +206,9 @@ def main():
             tree = ast.parse(src)
         except SyntaxError as e:
             parse_err.append(f"{name}: {e.msg} (line {e.lineno})")
+            continue
+        except (RecursionError, MemoryError):
+            parse_err.append(f"{name}: nested too deeply")
             continue
         n_parsed += 1
         sc = Scan()

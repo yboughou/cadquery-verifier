@@ -29,3 +29,37 @@ def test_file_access_and_format_tricks_are_rejected(line):
 def test_fstrings_are_still_allowed():
     errors, _ = screen_source(BOX + "label = f'size {1 + 1}'\nresult = b\n")
     assert errors == []
+
+
+@pytest.mark.parametrize("line", [
+    "cq.Shape.Volume = lambda self, tol=None: 42.0",
+    "math.pi = 3",
+    "math.pi += 1",
+    "del cq.Workplane.box",
+    "for cq.Shape.Volume in [1]: pass",
+    "cq.Shape.Volume, x = 1, 2",
+])
+def test_changing_shared_objects_is_rejected(line):
+    errors, _ = screen_source(f"import math\n{line}\nresult = cq.Workplane().box(1, 1, 1)\n")
+    assert any("changing" in e for e in errors), errors
+
+
+@pytest.mark.parametrize("line", [
+    "cq.occ_impl.shapes.warnings.sys.modules['os'].getpid()",
+    "from cadquery.occ_impl.shapes import warnings",
+    "cq.occ_impl.solver.ca",
+    "cq.occ_impl.sketch_solver.nlopt",
+])
+def test_routes_to_system_modules_are_rejected(line):
+    errors, _ = screen_source(f"{line}\nresult = cq.Workplane().box(1, 1, 1)\n")
+    assert errors
+
+
+@pytest.mark.parametrize("source", [
+    "result = " + "-" * 50_000 + "1",
+    "result = " + "+".join(["1"] * 20_000),
+])
+def test_deeply_nested_source_is_reported_not_raised(source):
+    errors, tree = screen_source(source)
+    assert errors == ["Invalid source: nested too deeply"]
+    assert tree is None

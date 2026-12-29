@@ -33,7 +33,7 @@ This document defines how a bracket is described, measured and scored: the coord
   [7. Frame for each type](#7-frame-for-each-type)
 - **Part C: Features and tolerances**
   [8. Holes, slots and gussets](#8-holes-slots-and-gussets) ·
-  [9. GD&amp;T reference](#9-gdt-reference) ·
+  [9. GD&T reference](#9-gdt-reference) ·
   [10. Tolerances used by the checker](#10-tolerances-used-by-the-checker) ·
   [11. Design rules](#11-design-rules)
 - **Part D: Specs and checks**

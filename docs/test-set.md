@@ -1,6 +1,6 @@
 # Stage 1 test set
 
-50 prompt/spec pairs in `tests/reference/spec-bkt-*.json`. Specs follow [conventions.md](conventions.md).
+50 prompt/spec pairs in `benchmark/spec-bkt-*.json`. Specs follow [conventions.md](conventions.md).
 
 | Type | Count |
 |---|---|

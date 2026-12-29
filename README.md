@@ -12,9 +12,9 @@ Runs untrusted CadQuery scripts safely and reports facts about the shape each on
 ## Running a script
 
 ```sh
-uv run python -m verifier.run_one < script.py        # local
+uv run python -m verifier.run_one < script.py        # local, only for scripts you trust
 docker build -t cadquery-verifier .
-./run_sandboxed.sh < script.py                       # inside the locked-down container
+./run_sandboxed.sh < script.py                       # model output: inside the locked-down container
 ```
 
 Both read the script from stdin and print a JSON report on stdout. Both go through the full supervisor path: the source screen, then a separate worker process with a timeout.
@@ -64,10 +64,18 @@ A `.json` file is read as CAD-Coder format (code in `messages[1].content`); a di
 Count which CadQuery calls a set of scripts uses (static only, scripts are never executed):
 
 ```sh
-python usage_scan.py PATH [PATH ...] -o usage.json [--repo path/to/cadquery-verifier]
+uv run python -m verifier.dataset.usage_scan PATH [PATH ...] -o usage.json [--screen]
 ```
 
-`PATH` can be a directory (`*.py` inside it, recursive, filtered by `--glob`), a `.json`/`.jsonl` file in chat format or with a code-like field, or a `.csv` (name the code column with `--field`). `--repo` also counts how many scripts `screen_source()` accepts and why it rejects the rest.
+`PATH` can be a directory (`*.py` inside it, recursive, filtered by `--glob`), a `.json`/`.jsonl` file in chat format or with a code-like field, or a `.csv` (name the code column with `--field`). `--screen` also counts how many scripts `screen_source()` accepts and why it rejects the rest.
+
+## Benchmark
+
+`benchmark/` holds the 50 prompt/spec pairs and the hand-written reference scripts. They are the test set: keep them out of any training data. Check the specs after editing them:
+
+```sh
+uv run python -m verifier.spec.lint benchmark/spec-bkt-*.json
+```
 
 ## Tests
 

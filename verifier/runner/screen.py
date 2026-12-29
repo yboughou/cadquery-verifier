@@ -4,7 +4,10 @@ ALLOWED_MODULES = {"cadquery", "math"}
 BANNED_NAMES = {"open", "eval", "exec", "compile", "__import__", "globals",
                 "locals", "vars", "getattr", "setattr", "delattr",
                 "input", "breakpoint"}
-BANNED_ATTRS = {"exporters", "importers", "save", "format", "format_map"}
+BANNED_ATTRS = {"exporters", "importers", "save", "format", "format_map",
+                # Other modules that CadQuery has loaded. They lead to `sys`,
+                # and from there to `os`.
+                "warnings", "ca", "nlopt", "sys", "modules", "os"}
 
 BANNED_ATTR_PREFIXES = ("__", "export", "import")
 
@@ -24,6 +27,8 @@ def screen_source(src: str) -> tuple[list[str], ast.AST | None]:
         return [f"Syntax error at line {e.lineno}: {e.msg}"], None
     except ValueError as e:  # e.g. null bytes in the source
         return [f"Invalid source: {e}"], None
+    except (RecursionError, MemoryError):
+        return ["Invalid source: nested too deeply"], None
 
     errors: list[str] = []
     has_result = False
@@ -40,6 +45,10 @@ def screen_source(src: str) -> tuple[list[str], ast.AST | None]:
         elif isinstance(n, ast.Attribute):
             if n.attr.startswith(BANNED_ATTR_PREFIXES) or n.attr in BANNED_ATTRS:
                 errors.append(f"line {line}: access to '.{n.attr}' is not allowed")
+            # Scripts share one worker, so a changed module or class would
+            # still be changed when the next script runs.
+            if not isinstance(n.ctx, ast.Load):
+                errors.append(f"line {line}: changing '.{n.attr}' is not allowed")
         elif isinstance(n, ast.ImportFrom):
             root = (n.module or "").split(".")[0]
             if n.level > 0 or root not in ALLOWED_MODULES:

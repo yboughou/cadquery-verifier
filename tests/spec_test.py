@@ -1,4 +1,4 @@
-"""Every spec in tests/reference is valid, and the lint catches broken ones."""
+"""Every spec in benchmark/ is valid, and the lint catches broken ones."""
 import json
 from pathlib import Path
 
@@ -6,7 +6,7 @@ import pytest
 
 from verifier.spec.lint import lint
 
-SPECS = sorted((Path(__file__).parents[1] / "reference").glob("spec-bkt-*.json"))
+SPECS = sorted((Path(__file__).parents[1] / "benchmark").glob("spec-bkt-*.json"))
 
 
 def load(number):

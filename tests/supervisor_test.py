@@ -93,3 +93,14 @@ def test_worker_retires_after_max_jobs():
     # Jobs 1-3 on the first worker, 4-6 on the second, 7 on the third.
     assert len(set(pids)) == 3
     assert pids[0] == pids[1] == pids[2] != pids[3]
+
+
+def test_a_tampering_script_does_not_affect_the_next_one(sup):
+    r = sup.run("cq.Shape.Volume = lambda self, tol=None: 42.0\n" + BOX)
+    assert r["stage"] == "screen"
+    assert sup.run(BOX)["summary"]["gate"]["volume"] == 60_000
+
+
+def test_deeply_nested_source_does_not_stop_the_batch(sup):
+    assert sup.run("result = " + "-" * 50_000 + "1")["stage"] == "screen"
+    assert sup.run(BOX)["ok"]

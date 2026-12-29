@@ -1,6 +1,6 @@
 """Check a bracket spec: format (JSON schema), then the rules a schema can't express.
 
-    python -m verifier.spec.lint tests/reference/spec-bkt-*.json
+    python -m verifier.spec.lint benchmark/spec-bkt-*.json
 """
 import json
 import re

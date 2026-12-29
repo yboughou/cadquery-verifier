@@ -24,7 +24,7 @@ def normalise(script, mode="final_target"):
 
     try:
         script_ast = ast.parse(script)
-    except SyntaxError:
+    except (SyntaxError, RecursionError, MemoryError):
         return (None, SYNTAX_ERROR)
 
     last_node = None
