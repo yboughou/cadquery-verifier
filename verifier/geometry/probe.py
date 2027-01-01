@@ -3,6 +3,11 @@ def round_vec(vec):
     vec = tuple(map(round_3, vec.toTuple()))
     return vec
 
+def fix_sign(axis):
+    first = next(x for x in axis if x != 0)
+    sign = 1 if first > 0 else -1
+    return tuple(sign * x + 0.0 for x in axis)   # + 0.0 turns -0.0 into 0
+
 def is_circle(edges):
     if any(e.geomType() != "CIRCLE" for e in edges):
         return False
@@ -36,9 +41,9 @@ def save(current, holes):
         return
     start, end = current[0]["centre"], current[-1]["centre"]
     holes.append({
-        "diameter": 2 * min(h["radius"] for h in current),
-        "length": (end - start).Length,
-        "axis": round_vec(current[0]["normal"]),
+        "diameter": round(2 * min(h["radius"] for h in current), 3),
+        "length": round((end - start).Length, 3),
+        "axis": fix_sign(round_vec(current[0]["normal"])),
         "centre": round_vec((start + end) / 2),
     })
 
@@ -88,4 +93,4 @@ def find_holes(shape):
 
         save(current, holes)
 
-    return holes
+    return sorted(holes, key=lambda h: (h["centre"], h["axis"]))

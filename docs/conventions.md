@@ -33,7 +33,7 @@ This document defines how a bracket is described, measured and scored: the coord
   [7. Frame for each type](#7-frame-for-each-type)
 - **Part C: Features and tolerances**
   [8. Holes, slots and gussets](#8-holes-slots-and-gussets) ·
-  [9. GD&T reference](#9-gdt-reference) ·
+  [9. GD&amp;T reference](#9-gdt-reference) ·
   [10. Tolerances used by the checker](#10-tolerances-used-by-the-checker) ·
   [11. Design rules](#11-design-rules)
 - **Part D: Specs and checks**
@@ -601,13 +601,23 @@ How each kind is scored when the prompt doesn't ask for it:
 | `tapered`                       | Counted, but fails the diameter check: with no straight part it isn't a proper bolt hole                                                                                    |
 | Blind                             | Not counted, so the hole count fails                                                                                                                                        |
 
-**Method: pair the rims.** A rim is a circular inner wire on a flat face. A plain hole has two, one on each side of the leg. Two rims are the ends of one hole when:
 
-- they share an axis,
-- each face's outward normal points away from the other rim, and
-- the point halfway between their centres is outside the solid. This rules out pegs, whose bases are also circular inner wires.
+**Method: walk along the axis.** A rim is a circular inner wire on a flat face. A plain hole has two, one on each side of the leg.
 
-When several pairs overlap on one axis, as in a counterbore, keep the longest pair as the hole and take the smallest rim as its diameter.
+1. Group the rims that share an axis. Their radii don't have to match.
+2. Sort each group by position along the axis.
+3. Label each rim by its face's outward normal: pointing back along the axis is an **entry**, pointing forward is an **exit**.
+4. Walk along the group. A new hole starts when an exit is followed by an entry (open space, as between the legs of a U), or when there is solid material between two neighbouring rims.
+5. Keep a hole only if it starts with an entry and ends with an exit. Blind holes and pegs fail this.
+
+The diameter is the smallest rim in the hole, and the length runs from the first rim to the last.
+
+| Shape                                     | Rims along the axis      | Holes |
+| ----------------------------------------- | ------------------------ | ----- |
+| Plain or countersunk hole                 | entry, exit              | 1     |
+| Counterbored hole                         | entry, exit, exit        | 1     |
+| Same hole in both legs of a U             | entry, exit, entry, exit | 2     |
+| Blind holes from both sides, back to back | entry, solid, exit       | 0     |
 
 **Don't count cylindrical faces.** One hole can be split into several, and both sides of a bend are cylinders too:
 

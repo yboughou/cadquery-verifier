@@ -1,9 +1,9 @@
 from __future__ import annotations
 import os
-from verifier.geometry.probe import find_holes 
 
 def summarise(shape) -> dict:
     from verifier.geometry.gate import validity_gate
+    from verifier.geometry.probe import find_holes 
 
     gate = validity_gate(shape) 
 
