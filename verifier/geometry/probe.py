@@ -1,3 +1,8 @@
+def round_vec(vec):
+    round_3 = lambda r: round(r,3)
+    tuple(map(round_3, vec.toTuple()))
+    return vec
+
 def is_circle(edges):
     if any(e.geomType() != "CIRCLE" for e in edges):
         return False
@@ -33,8 +38,8 @@ def save(current, holes):
     holes.append({
         "diameter": 2 * min(h["radius"] for h in current),
         "length": (end - start).Length,
-        "axis": current[0]["normal"],
-        "centre": (start + end) / 2,
+        "axis": round_vec(current[0]["normal"]),
+        "centre": round_vec((start + end) / 2),
     })
 
 def is_blocked(shape, a, b, steps=20):
