@@ -1,6 +1,6 @@
 def round_vec(vec):
     round_3 = lambda r: round(r,3)
-    tuple(map(round_3, vec.toTuple()))
+    vec = tuple(map(round_3, vec.toTuple()))
     return vec
 
 def is_circle(edges):

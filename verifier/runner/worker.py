@@ -1,13 +1,13 @@
 from __future__ import annotations
 import os
-
+from verifier.geometry.probe import find_holes 
 
 def summarise(shape) -> dict:
     from verifier.geometry.gate import validity_gate
 
     gate = validity_gate(shape) 
 
-    return {"gate": gate, "sheet": None}
+    return {"gate": gate, "sheet": {"holes": find_holes(shape)} if gate["passed"] else None}
 
 def handle_job(job: dict) -> dict:
     # Imported here, not at the top of the file, so that importing this module
